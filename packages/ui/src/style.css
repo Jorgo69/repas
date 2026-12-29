@@ -1,11 +1,112 @@
 /**
  * @ Author: Ibra Le Jorgo
- * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 21:06
- * @ Description: Jetons de couleur communs, en clair et en sombre. Aucun écran n'écrit une couleur en dur.
+ * @ Description: Jetons de couleur et de texte communs, en clair et en sombre. Aucun écran n'écrit une couleur en dur.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mardi 29 Décembre 2026 21:14
  */
-@theme {
+@theme inline {
+  /* Aucune couleur par défaut de Tailwind : seulement les nôtres */
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-link: var(--link);
+  --color-maize: var(--maize);
+  --color-on-maize: var(--on-maize);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-page: var(--page);
+  --color-block: var(--block);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-ok: var(--ok);
+  --color-ok-block: var(--ok-block);
+  --color-error: var(--error);
+  --color-error-block: var(--error-block);
+  --color-wait-block: var(--wait-block);
+
+  /* Rien sous 14 px */
+  --text-*: initial;
+  --text-help: 0.875rem;
+  --text-help--line-height: 1.4;
+  --text-base: 1rem;
+  --text-base--line-height: 1.45;
+  --text-sub: 1.125rem;
+  --text-sub--line-height: 1.35;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.25;
+
+  --radius-control: 12px;
+  --radius-card: 16px;
+}
+
+:root {
+  color-scheme: light;
+  --action: #7a1445;
+  --action-hover: #5e0d34;
+  --on-action: #ffffff;
+  --link: #7a1445;
+  --maize: #f2b705;
+  --on-maize: #2b1220;
+  --ink: #2b1220;
+  --soft: #6b5560;
+  --page: #ffffff;
+  --block: #f7f2f5;
+  --line: #dccfd6;
+  --edge: #8a7480;
+  --ok: #14713d;
+  --ok-block: #e4f3ea;
+  --error: #b3261e;
+  --error-block: #fbe9e7;
+  --wait-block: #fff4cc;
+}
+
+/* Sombre : mêmes noms, autres valeurs. Le thème choisi est posé sur <html data-theme> au démarrage. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --action: #b8306f;
+  --action-hover: #c5387a;
+  --link: #f29bc1;
+  --ink: #f8eef3;
+  --soft: #c4aeb9;
+  --page: #1b0d15;
+  --block: #2a1721;
+  --line: #4a3340;
+  --edge: #8f7683;
+  --ok: #1e7f48;
+  --ok-block: #17301f;
+  --error: #ff9c92;
+  --error-block: #3d1916;
+  --wait-block: #3a2e08;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, Roboto, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  :focus-visible {
+    outline: 3px solid var(--maize);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0ms !important;
+      animation-duration: 3s !important;
+    }
+  }
 }

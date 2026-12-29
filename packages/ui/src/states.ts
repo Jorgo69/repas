@@ -1,0 +1,28 @@
+/**
+ * @ Author: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Create Time: Mardi 29 Décembre 2026 21:10
+ * @ Description: Les états d'une commande, d'un compte et d'un retrait : leur mot, leur couleur et leur icône, à un seul endroit.
+ */
+
+import { Bike, Check, ChefHat, CircleAlert, Clock, X } from '@lucide/vue'
+import type { Component } from 'vue'
+
+export type Tone = 'neutral' | 'ok' | 'wait' | 'error' | 'action'
+interface State { label: string; tone: Tone; icon: Component }
+
+export const STATES = {
+  pending_payment: { label: 'À payer', tone: 'wait', icon: Clock },
+  paid: { label: 'Payée', tone: 'ok', icon: Check },
+  preparing: { label: 'En préparation', tone: 'wait', icon: ChefHat },
+  on_the_way: { label: 'En route', tone: 'action', icon: Bike },
+  delivered: { label: 'Livrée', tone: 'ok', icon: Check },
+  cancelled: { label: 'Annulée', tone: 'error', icon: X },
+  to_review: { label: 'À vérifier', tone: 'wait', icon: Clock },
+  approved: { label: 'Validé', tone: 'ok', icon: Check },
+  to_fix: { label: 'À corriger', tone: 'error', icon: CircleAlert },
+  requested: { label: 'Demandé', tone: 'wait', icon: Clock },
+  sent: { label: 'Versé', tone: 'ok', icon: Check },
+} satisfies Record<string, State>
+
+export type StateName = keyof typeof STATES

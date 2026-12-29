@@ -8,7 +8,14 @@ Code des composants.
 | `cx.test.ts` | Assemblage des classes. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `cx.ts` | Assemble des classes Tailwind : la dernière l'emporte quand deux se contredisent. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `index.ts` | Porte d'entrée des composants communs. | Ibra Le Jorgo | 29 Décembre 2026 |
-| `style.css` | Jetons de couleur communs, en clair et en sombre. Aucun écran n'écrit une couleur en dur. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `money.ts` | Écrit et lit les montants en francs CFA : toujours des entiers, sans centimes. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `phone.ts` | Numéros de téléphone : vérification et écriture. Le Bénin est le pays par défaut. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `states.ts` | Les états d'une commande, d'un compte et d'un retrait : leur mot, leur couleur et leur icône, à un seul endroit. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `style.css` | Jetons de couleur et de texte communs, en clair et en sombre. Aucun écran n'écrit une couleur en dur. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `theme.ts` | Thème clair ou sombre : suit le téléphone, sauf si la personne a choisi. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `toast.ts` | Notifications courtes, avec une action possible comme « Annuler ». Une seule à la fois. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `values.test.ts` | Montants, numéros, semaine, et contraste des couleurs dans les deux thèmes. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `week.ts` | Les jours de la semaine, du lundi au dimanche, et leurs deux rôles : commander, recevoir. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->
 
 ## Historique
