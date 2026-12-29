@@ -3,7 +3,9 @@
 Ce qui sert à tous les modules. Ne dépend d'aucun module.
 
 <!-- inventaire : écrit par scripts/readmes.mjs -->
-Aucun fichier signé ici : voir les sous-dossiers.
+| Fichier | Rôle | Auteur | Date |
+|---|---|---|---|
+| `SharedServiceProvider.php` | Branche ce qui sert à tous les modules : réglages, tables communes et limites d'appels. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->
 
 ## Historique

@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:07
  *
  * @ Description: Confie chaque commande à la classe qui la traite.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 21:32
  */
 
 declare(strict_types=1);
@@ -46,11 +52,14 @@ final class CommandBus
     {
         $commandClass = $command::class;
 
-        if (! isset($this->handlers[$commandClass])) {
+        // Sans association écrite, la classe voisine : Handlers\\…Handler
+        $handlerClass = $this->handlers[$commandClass] ?? str_replace('\\Commands\\', '\\Handlers\\', $commandClass).'Handler';
+        if (! class_exists($handlerClass)) {
             throw new RuntimeException("No handler registered for: {$commandClass}");
         }
 
-        $handler = $this->container->make($this->handlers[$commandClass]);
+        /** @var CommandHandler $handler */
+        $handler = $this->container->make($handlerClass);
 
         return $handler->handle($command);
     }

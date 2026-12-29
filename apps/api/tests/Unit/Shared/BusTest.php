@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:06
  *
  * @ Description: Bus : la bonne classe reçoit la commande, et une commande oubliée se voit tout de suite.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 21:32
  */
 
 declare(strict_types=1);
@@ -51,6 +57,6 @@ it('confie chaque demande à sa classe', function (): void {
 });
 
 it('refuse une demande sans classe associée', function (): void {
-    expect(fn () => (new CommandBus(app()))->dispatch(new AddOne(1)))->toThrow(RuntimeException::class)
-        ->and(fn () => (new QueryBus(app()))->dispatch(new GiveTwo))->toThrow(RuntimeException::class);
+    expect(fn () => (new CommandBus(app()))->dispatch(new class implements Command {}))->toThrow(RuntimeException::class)
+        ->and(fn () => (new QueryBus(app()))->dispatch(new class implements Query {}))->toThrow(RuntimeException::class);
 });

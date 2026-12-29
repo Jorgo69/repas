@@ -17,7 +17,8 @@
     "readmes": "node scripts/readmes.mjs",
     "lint": "eslint . --max-warnings 0",
     "types": "npm run types --workspaces --if-present",
-    "test": "vitest run --maxWorkers=2"
+    "test": "vitest run --maxWorkers=2",
+    "contrat": "bash scripts/contrat.sh"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

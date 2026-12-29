@@ -69,6 +69,11 @@ return [
 
     'timezone' => 'UTC',
 
+    // Serveurs d'entrée de confiance : eux seuls peuvent annoncer l'adresse du visiteur
+    'trusted_proxies' => array_values(array_filter(explode(',', (string) env('TRUSTED_PROXIES', '')))),
+
+    'web_url' => env('WEB_URL', 'http://localhost:3000'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
