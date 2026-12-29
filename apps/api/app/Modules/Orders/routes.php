@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mercredi 30 Décembre 2026 00:14
+ * @ Modified time: Mercredi 30 Décembre 2026 00:30
  */
 
 declare(strict_types=1);
@@ -21,6 +21,7 @@ declare(strict_types=1);
 use App\Modules\Orders\Controllers\CourierController;
 use App\Modules\Orders\Controllers\CourierLinkController;
 use App\Modules\Orders\Controllers\OrderController;
+use App\Modules\Orders\Controllers\PrivateOrderController;
 use App\Modules\Orders\Controllers\ShopChangeController;
 use App\Modules\Orders\Controllers\ShopOrderController;
 use App\Modules\Orders\Controllers\TeamOrderController;
@@ -42,6 +43,7 @@ Route::controller(TrackingChangeController::class)->prefix('tracking/{token}')->
 Route::post('team/orders/{id}/cancel', [TeamOrderController::class, 'cancel'])->whereUuid('id')->middleware(['auth:staff', 'role:support'])->name('team.orders.cancel');
 Route::prefix('my-shop')->name('my-shop.')->middleware('auth:user')->group(function (): void {
     Route::get('sales/{id}/orders', [ShopOrderController::class, 'index'])->whereUuid('id')->name('sales.orders');
+    Route::post('sales/{id}/orders', [PrivateOrderController::class, 'store'])->whereUuid('id')->middleware('throttle:private-order')->name('sales.orders.store');
     Route::post('sales/{id}/start-cooking', [ShopOrderController::class, 'cook'])->whereUuid('id')->name('sales.start-cooking');
     Route::post('sales/{id}/courier-links', [CourierLinkController::class, 'store'])->whereUuid('id')->name('courier-links.store');
     Route::delete('courier-links/{id}', [CourierLinkController::class, 'destroy'])->whereUuid('id')->name('courier-links.destroy');

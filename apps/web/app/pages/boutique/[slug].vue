@@ -5,7 +5,7 @@
   @ Description: Page fixe d'une boutique, avec ses ventes ouvertes.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 00:14
+  @ Modified time: Mercredi 30 Décembre 2026 00:30
 -->
 <script setup lang="ts">
 import { useShopsShow } from '@repas/contracts'
@@ -21,6 +21,7 @@ useSeoMeta({ title: () => shop.value?.name ?? 'Boutique', description: () => (sh
   <QueryState :pending="isPending" :error @retry="refetch()">
     <template v-if="shop">
       <header class="flex items-center gap-4"><span v-if="shop.photo" class="size-18 shrink-0 overflow-hidden rounded-card"><UiPhoto :photo="shop.photo" alt="" sizes="72px" /></span><div><h1 class="text-title font-bold">{{ shop.name }}</h1><p class="text-soft">{{ shop.city }}</p><SaleShopRating :rating="shop.rating" /></div></header>
+      <SaleFollowShop :shop />
       <template v-if="!shop.sales.length"><UiNotice>Pas de vente en ce moment.</UiNotice><SaleNextSale :next="shop.next_sale" /></template>
       <section v-for="sale in shop.sales" :key="sale.slug" class="grid gap-3">
         <h2 class="text-sub font-bold">Commandez avant {{ sayMoment(sale.closes_at) }}</h2>

@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mercredi 30 Décembre 2026 00:01
   @ Description: Donner son avis, jamais obligatoire.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 00:30
 -->
 <script setup lang="ts">
 import { trackingRatingStore, useAction } from '@repas/contracts'
@@ -24,7 +27,7 @@ const send = useAction(async () => {
   <UiCard>
     <form class="grid gap-3" @submit.prevent="send.run()">
       <fieldset>
-        <legend class="font-bold">C’était comment, chez {{ shop }} ?</legend>
+        <legend class="font-bold">{{ shop }} : c’était comment ?</legend>
         <div class="flex items-center">
           <label v-for="n in 5" :key="n" class="grid size-12 cursor-pointer place-items-center rounded-control has-focus-visible:outline-3 has-focus-visible:outline-action"><input v-model="score" type="radio" name="note" :value="n" class="sr-only" /><Star :size="28" :class="n <= score ? 'fill-current text-action' : 'text-soft'" aria-hidden="true" /><span class="sr-only">{{ n }} sur 5, {{ WORDS[n] }}</span></label>
           <span class="ml-2 font-semibold" aria-hidden="true">{{ WORDS[score] }}</span>

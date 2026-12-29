@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mercredi 30 Décembre 2026 00:14
+ * @ Modified time: Mercredi 30 Décembre 2026 00:30
  */
 
 declare(strict_types=1);
@@ -31,6 +31,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 /**
  * @property string $id
@@ -45,6 +46,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $receiver_name
  * @property string|null $receiver_phone
  * @property string $mode
+ * @property bool $is_entered_by_shop
  * @property string|null $place_description
  * @property string|null $landmark_id
  * @property float|null $latitude
@@ -80,7 +82,7 @@ final class Order extends Model
     protected $casts = [
         'status' => OrderStatus::class, 'rules' => 'array', 'reserved_until' => 'immutable_datetime', 'paid_at' => 'immutable_datetime', 'delivered_at' => 'immutable_datetime', 'released_at' => 'immutable_datetime', 'call_requested_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime',
         'handover_code_encrypted' => 'encrypted', 'latitude' => 'float', 'longitude' => 'float',
-        'dishes_amount' => 'integer', 'delivery_amount' => 'integer', 'payment_fee_amount' => 'integer', 'total_amount' => 'integer', 'commission_amount' => 'integer', 'shop_amount' => 'integer',
+        'is_entered_by_shop' => 'boolean', 'dishes_amount' => 'integer', 'delivery_amount' => 'integer', 'payment_fee_amount' => 'integer', 'total_amount' => 'integer', 'commission_amount' => 'integer', 'shop_amount' => 'integer',
     ];
 
     /** @return BelongsTo<Sale, $this> */
@@ -113,6 +115,12 @@ final class Order extends Model
         $day = static fn (CarbonImmutable $date): string => $date->setTimezone(Calendar::ZONE)->toDateString();
 
         return $this->status === OrderStatus::ToPay || ($this->status === OrderStatus::Paid && ($this->sale->closes_at->isFuture() || $day($this->sale->opens_at) === $day($this->slot->starts_at)));
+    }
+
+    /** Saisie par la vendeuse : le client n'a pas encore accepté les conditions. */
+    public function mustAccept(): bool
+    {
+        return $this->is_entered_by_shop && $this->status === OrderStatus::ToPay && DB::table('consents')->where('order_id', $this->id)->doesntExist();
     }
 
     /** Modifiable au même prix, jusqu'à l'heure limite. */

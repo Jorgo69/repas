@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:38
   @ Description: Page publique d'une vente : les plats, jusqu'à quand commander, quand recevoir.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 00:30
 -->
 <script setup lang="ts">
 import { UiButton, UiCard, UiNotice, UiPhoto, UiPill, money } from '@repas/ui'
@@ -38,7 +41,7 @@ useSeoMeta({
         <SaleShopLine :shop="sale.shop" />
         <p v-if="sale.state === 'open'" class="rounded-control bg-maize px-3.5 py-2.5 font-bold text-on-maize">Commandez avant {{ sayMoment(sale.closes_at) }}</p>
         <UiNotice v-else tone="wait">{{ STATES[sale.state] }}</UiNotice>
-        <SaleNextSale v-if="sale.state !== 'open'" :next="sale.next_sale" />
+        <template v-if="sale.state !== 'open'"><SaleNextSale :next="sale.next_sale" /><SaleFollowShop :shop="sale.shop" /></template>
         <ul><li v-for="slot in sale.slots" :key="slot.id">{{ sale.allows_delivery ? 'Livré' : 'À retirer' }} {{ saySlot(slot) }}</li></ul>
         <p v-if="sale.allows_delivery && sale.allows_pickup" class="text-soft">Vous pouvez aussi venir chercher votre plat.</p>
       </header>
@@ -49,7 +52,7 @@ useSeoMeta({
             <div class="grid gap-1.5 p-3.5">
               <div class="flex items-start justify-between gap-3"><h2 class="text-sub font-bold">{{ dish.name }}</h2><b class="text-sub tabular-nums">{{ money(dish.price) }}</b></div>
               <p v-if="dish.description" class="text-soft">{{ dish.description }}</p>
-              <UiPill v-if="dish.left === 0" class="w-fit">Épuisé</UiPill>
+              <template v-if="dish.left === 0"><UiPill class="w-fit">Épuisé</UiPill><SaleWaitDish v-if="sale.state === 'open'" :dish /></template>
               <p v-else-if="dish.left <= 10" class="font-semibold">Il en reste {{ dish.left }}</p>
               <UiButton v-if="sale.state === 'open' && dish.left > 0" :label="`Choisir ${dish.name}`" variant="secondary" @click="composing = dish">Choisir</UiButton>
             </div>

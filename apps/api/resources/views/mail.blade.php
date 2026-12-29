@@ -8,4 +8,8 @@
 @if ($url)
 <p style="margin:20px 0 0"><a href="{{ $url }}" style="display:inline-block;background:#7A1445;color:#fff;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:12px">{{ $action }}</a></p>
 @endif
-</div></div></body></html>
+</div>
+@if ($stopUrl)
+<p style="font-size:14px;text-align:center;margin:16px 0 0"><a href="{{ $stopUrl }}" style="color:#7A1445">Ne plus recevoir ces emails</a></p>
+@endif
+</div></body></html>

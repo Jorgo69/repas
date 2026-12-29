@@ -5,7 +5,7 @@
   @ Description: Une vente : où elle en est, la partager, l'arrêter, la changer seulement cette semaine.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 00:14
+  @ Modified time: Mercredi 30 Décembre 2026 00:30
 -->
 <script setup lang="ts">
 import { myShopSalesOpen, myShopSalesPause, myShopSalesSoldOutOptions, myShopSalesUpdate, myShopWeeklyPlansSkip, useAction, type MyShopSalesStoreBody } from '@repas/contracts'
@@ -79,6 +79,7 @@ async function submit(body: MyShopSalesStoreBody): Promise<void> {
       <UiNotice v-if="sale.status === 'draft'" tone="wait">L’heure limite est passée avant l’ouverture. Choisissez de nouvelles dates.</UiNotice>
       <UiNotice v-else-if="upcoming && shop?.status !== 'approved'" tone="wait">Elle s’ouvrira dès que votre compte est validé.</UiNotice>
       <UiButton v-if="Object.keys(taken).length && !upcoming" :href="`/ma-boutique/ventes/${id}/commandes`" block>Voir les commandes</UiButton>
+      <UiButton v-if="sale.status === 'open'" variant="secondary" :href="`/ma-boutique/ventes/${id}/saisir`" block>Saisir une commande reçue en privé</UiButton>
       <ShopShareSale v-if="sale.status === 'open'" :slug="sale.slug" :text="`${sale.dishes.map((dish) => dish.name).join(', ')} : commandez avant ${sayMoment(sale.closes_at)}`" />
       <section class="grid gap-3">
         <h2 class="text-sub font-bold">Plats</h2>

@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 23:08
   @ Description: Où livrer : une indication toujours, un repère ou la position pour le prix, et le prix tout de suite.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 00:30
 -->
 <script setup lang="ts">
 import { errorMessage, useDeliveryQuotesStore } from '@repas/contracts'
@@ -10,7 +13,7 @@ import { UiChoice, UiInput, UiNotice, UiPhoneInput, money } from '@repas/ui'
 import type { Position } from '../place/LocateButton.vue'
 
 export interface OrderPlace { description: string; landmark: { id: string; name: string } | null; position: Position | null; for_other: boolean; receiver_name: string; receiver_phone: string }
-const props = defineProps<{ saleSlug: string; field: (name: string) => string | null; canPickup: boolean }>()
+const props = defineProps<{ saleSlug: string; field: (name: string) => string | null; canPickup: boolean; byShop?: boolean }>()
 const place = defineModel<OrderPlace>({ required: true })
 /** Prix trouvé ; rien tant que le lieu manque ou s'il est trop loin */
 const price = defineModel<number | null>('price', { required: true })
@@ -27,15 +30,16 @@ watch(() => [place.value.position, place.value.landmark?.id], () => {
 <template>
   <div class="grid gap-4">
     <UiInput v-model="place.description" label="Où livrer ?" help="Portail bleu, en face de la pharmacie…" multiline :maxlength="300" :error="field('place.description')" />
-    <PlaceLocateButton v-model="place.position" />
-    <PlaceLandmarkPicker v-if="!place.position" v-model="place.landmark" label="Ou un repère connu, tout près" :error="field('place.landmark_id')" />
+    <!-- Saisi par la vendeuse : sa position n'est pas celle du client -->
+    <PlaceLocateButton v-if="!byShop" v-model="place.position" />
+    <PlaceLandmarkPicker v-if="!place.position" v-model="place.landmark" :label="byShop ? 'Un repère connu, tout près' : 'Ou un repère connu, tout près'" :error="field('place.landmark_id')" />
     <div role="status">
       <p v-if="isPending" class="text-soft">Calcul du prix…</p>
       <UiNotice v-else-if="error" tone="error">{{ errorMessage(error) }}</UiNotice>
-      <UiNotice v-else-if="quote && quote.price === null" tone="error">C’est trop loin pour cette vendeuse.{{ canPickup ? ' Vous pouvez venir chercher votre plat.' : '' }}</UiNotice>
+      <UiNotice v-else-if="quote && quote.price === null" tone="error">{{ byShop ? 'C’est trop loin pour vos livraisons.' : 'C’est trop loin pour cette vendeuse.' }}{{ canPickup && !byShop ? ' Vous pouvez venir chercher votre plat.' : '' }}</UiNotice>
       <p v-else-if="quote" class="font-semibold">Livraison : {{ money(quote.price ?? 0) }}</p>
     </div>
-    <UiChoice v-model="place.for_other" type="switch" label="C’est pour une autre personne" />
+    <UiChoice v-if="!byShop" v-model="place.for_other" type="switch" label="C’est pour une autre personne" />
     <template v-if="place.for_other">
       <UiInput v-model="place.receiver_name" label="Son nom" :maxlength="80" :error="field('receiver.name')" />
       <UiPhoneInput v-model="place.receiver_phone" label="Son numéro" :error="field('receiver.phone')" />

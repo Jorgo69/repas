@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mercredi 30 Décembre 2026 00:14
+ * @ Modified time: Mercredi 30 Décembre 2026 00:30
  */
 
 declare(strict_types=1);
@@ -44,6 +44,7 @@ final class SettingCatalog
             'withdrawal_hours' => $int('Argent', 'Délai annoncé pour un retrait', 24, 1, 168, 'h'),
             'payout_account_wait_hours' => $int('Argent', 'Attente après un nouveau numéro de retrait', 24, 0, 168, 'h'),
             'reservation_minutes' => $int('Commandes', 'Durée d’une réservation', 10, 3, 60, 'min'),
+            'private_reservation_minutes' => $int('Commandes', 'Temps pour payer une commande saisie par la vendeuse', 120, 15, 1440, 'min'),
             'min_order_minutes' => $int('Commandes', 'Temps minimum entre la fermeture et la première remise', 60, 0, 1440, 'min'),
             'date_answer_hours' => $int('Commandes', 'Délai de réponse à une nouvelle date', 12, 1, 72, 'h'),
             'auto_release_hours' => $int('Commandes', 'Livraison déclarée sans code : attente avant de libérer l’argent', 24, 0, 168, 'h'),

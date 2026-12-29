@@ -51,9 +51,9 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | Appel | Fait |
 |---|---|
 | `POST /orders` | crée la commande et réserve 10 minutes |
-| `POST /tracking/{token}/payments` | lance ou relance le paiement ; `url` vide si c'est déjà payé |
+| `POST /tracking/{token}/payments` | lance ou relance le paiement ; `url` vide si c'est déjà payé ; `accept_terms` si la vendeuse a saisi la commande |
 | `POST /tracking/{token}/payment-check` | demande à l'agrégateur l'état réel du paiement |
-| `GET /tracking/{token}` | étapes, total, code de remise |
+| `GET /tracking/{token}` | étapes, total, code de remise ; une fois finie, `reorder` : le panier prêt à recommander |
 | `PATCH /tracking/{token}` | lieu, créneau ou options au même prix |
 | `PUT /tracking/{token}/position` | ajoute son GPS |
 | `POST /tracking/{token}/cancel` | annule à temps ; l'équipe s'occupe du remboursement |
@@ -83,7 +83,8 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `POST /sales/{id}/open` · `pause` · `cancel` | ouvre · met en pause · annule avec la raison |
 | `PUT /sales/{id}/sold-out-options` | options épuisées |
 | `GET /sales/{id}/orders` | commandes payées et livreurs ; le téléphone en tire le total à cuisiner et les étiquettes, même sans réseau |
-| `POST /sales/{id}/orders` | saisit une commande reçue en privé ; le client reçoit le lien pour payer |
+| `POST /sales/{id}/orders` | saisit une commande reçue en privé ; le client seul reçoit le lien pour payer |
+| `GET /followers` | nombre d'abonnés, jamais leurs adresses |
 | `POST /sales/{id}/start-cooking` | passe les commandes en préparation |
 | `POST /orders/{id}/ready` · `handover` · `absent` · `called` · `unblock-code` | prête · remise · absent · client rappelé · 5 nouveaux essais |
 | `POST /orders/{id}/cancel` | annule une commande |
@@ -185,7 +186,8 @@ Valeurs de départ, réglables. Une limite dépassée répond `429` avec le dél
 | Envoi de pièce ou de photo | 20 par heure, 5 Mo, images seulement | remplir l'espace |
 | Aide, réclamation, « Demander sa position » | 5 par commande et par jour | messages en masse |
 | Signaler | 1 par contenu, 10 par appareil et par jour | faire masquer une concurrente |
-| Suivre, « Prévenez-moi » | 10 par appareil et par heure | emails à des inconnus |
+| Commande saisie par la vendeuse | 30 par heure, 5 par numéro | SMS à des inconnus |
+| Suivre, « Prévenez-moi » | 10 par appareil, 5 par email, par heure | emails à des inconnus |
 | Pages publiques et recherche | 120 par minute et par adresse internet | copie du site ; large, car des téléphones partagent la même adresse |
 | Confirmation FedaPay | aucune limite, signature obligatoire | ne perdre aucun paiement |
 

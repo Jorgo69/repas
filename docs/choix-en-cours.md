@@ -60,3 +60,10 @@
 | 2026-12-29 | 10 | Délai pour se plaindre | 21 jours, réglable | assez long, sans laisser l'argent en suspens pour toujours |
 | 2026-12-29 | 10 | Avis | une commande reçue, un avis, prénom seul ; jamais sur sa propre boutique | pas de faux avis |
 | 2026-12-29 | 10 | Action refusée à mi-chemin | rien n'est gardé en base ; le compteur du code de connexion vit hors de la base | une erreur ne laisse jamais une moitié d'action |
+| 2026-12-29 | 11 | Commande saisie par la vendeuse | le lien part au client seul, par email, sinon SMS ; la vendeuse ne le voit pas | il ouvre le code de remise : elle pourrait se libérer l'argent sans livrer |
+| 2026-12-29 | 11 | Temps pour payer cette commande | 2 h, réglable, sans dépasser l'heure limite de la vente | le client doit d'abord lire son message |
+| 2026-12-29 | 11 | Accord aux conditions | donné par le client, avant de payer | personne n'accepte à la place d'un autre |
+| 2026-12-29 | 11 | « Prévenez-moi » | tous ceux qui attendent sont prévenus ensemble, une fois | décision 17 : le premier qui paie l'obtient |
+| 2026-12-29 | 11 | Déjà abonné | même réponse à l'écran que pour un nouveau | on ne peut pas savoir qui suit qui |
+| 2026-12-29 | 11 | Vieux lien de confirmation | ne marche plus après un arrêt | un arrêt reste un arrêt |
+| 2026-12-29 | 11 | Recommander | les plats encore au menu, composés pareil ; prix du jour | un choix épuisé écarte le plat, et on le dit |

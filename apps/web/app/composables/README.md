@@ -11,6 +11,7 @@ Fonctions partagées par les pages.
 | `offline.ts` | Travailler sans réseau : garder la dernière lecture, faire attendre les actions, ouvrir la page. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `orders.ts` | Commandes payées d'une vente, gardées dans le téléphone de la vendeuse. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `photo.ts` | Envoi d'une photo et suivi de son contrôle, pour UiPhotoPicker. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `reader.ts` | Email de la personne, gardé sur l'appareil : elle ne le tape qu'une fois. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `sales.ts` | Ventes et semaines types de la vendeuse, relues ensemble : l'une change l'autre. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `shop.ts` | Boutique de la personne connectée, et de quoi la relire après un changement. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `tracking.ts` | Mots de chaque étape d'une commande, pour le client. | Ibra Le Jorgo | 29 Décembre 2026 |
