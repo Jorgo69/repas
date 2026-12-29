@@ -3,10 +3,14 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 21:12
   @ Description: Planche des vrais composants, dans tous leurs états. Fermée aux moteurs de recherche.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mardi 29 Décembre 2026 22:25
 -->
 <script setup lang="ts">
 import { UiButton, currentTheme, setTheme } from '@repas/ui'
 
+definePageMeta({ layout: false })
 useHead({ title: 'Composants', meta: [{ name: 'robots', content: 'noindex' }] })
 
 /** Passe du thème clair au sombre, et inversement. */

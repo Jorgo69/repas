@@ -7,6 +7,7 @@ Données d'essai du poste, toutes inventées.
 |---|---|---|---|
 | `DatabaseSeeder.php` | Données d'essai du poste, toutes inventées. Refuse de tourner en ligne. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `StaffSeeder.php` | Équipe d'essai : un membre par rôle, même mot de passe et même clé de code, pour ce poste seulement. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `StartSeeder.php` | Données de départ, aussi en ligne : villes, repères, prix modèles, catégories, plats modèles. Peut être relancé : ne remplace rien. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->
 
 ## Historique

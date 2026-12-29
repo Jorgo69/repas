@@ -5,7 +5,7 @@
 # @ Description: Lance tous les contrôles, un groupe à la fois pour ne pas faire chauffer le poste.
 # @ Modified by: Ibra Le Jorgo
 # @ Email: ibralejorgo@gmail.com
-# @ Modified time: Mardi 29 Décembre 2026 21:55
+# @ Modified time: Mardi 29 Décembre 2026 22:25
 set -euo pipefail
 cd "$(dirname "$0")/.."
 api="docker compose -f docker/compose.local.yml exec -T api"
@@ -17,7 +17,7 @@ echo "── Style et types, des écrans et de l'API"
 wait $ecrans && wait $serveur
 # Les suites de tests passent l'une après l'autre
 echo "── Tests de l'API"
-$api vendor/bin/pest --coverage --min=80
+$api vendor/bin/pest --parallel --processes=2 --coverage --min=80
 echo "── Tests des écrans"
 npm run -s test
 echo "── Tests de l'analyse des photos"

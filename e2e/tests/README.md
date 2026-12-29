@@ -6,8 +6,10 @@ Un fichier par parcours.
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
 | `design-system.spec.ts` | Planche des composants : rien ne déborde, tout se touche, accessibilité et thèmes. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `drawing.ts` | Dessine des photos d'essai dans le navigateur. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `person.ts` | Outils des parcours du site : ouvrir une session avec le code reçu dans la boîte d'essai. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `photos.spec.ts` | Photos avec la vraie analyse : numéro refusé, photo simple publiée, copie vérifiée par l'équipe. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `seller.spec.ts` | Parcours de la vendeuse : ouvrir sa boutique, composer un Atassi, être validée par l'équipe. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `team-settings.spec.ts` | Back-office : connexion en deux temps, réglage daté, rôles. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `team.ts` | Outils des parcours de l'équipe : se connecter au back-office avec un membre d'essai. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->

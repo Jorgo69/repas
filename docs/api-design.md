@@ -37,6 +37,7 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `POST /search` | « Cette semaine » : plat, jour, ville, position facultative |
 | `GET /shops/{slug}` · `GET /sales/{slug}` | boutique · vente, avec ce qu'il reste |
 | `GET /landmarks?q=` | repères connus |
+| `GET /config` · `GET /categories` | villes ouvertes et règles affichées · catégories |
 | `POST /delivery-quotes` | prix de livraison d'une vente pour un lieu |
 | `POST /shops/{slug}/followers` · `POST /follows/confirm` · `POST /follows/stop` | suivre · confirmer · arrêter |
 | `POST /sale-dishes/{id}/waiting-list` | « Prévenez-moi » |
@@ -117,6 +118,7 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `GET, POST, PATCH /categories` · `dish-templates` | catalogue |
 | `GET, POST, PATCH /landmarks` · `cities` · `delivery-tiers` | administrateur |
 | `GET, POST /settings` | administrateur : ajoute une valeur, n'écrase jamais |
+| `GET /shops?q=` · `GET /shops/{id}/dishes` | vérification, support |
 | `POST /shops/{id}/suspend` · `restore` | administrateur |
 | `GET, POST, PATCH /staff` · `GET /audit-logs` | administrateur |
 
