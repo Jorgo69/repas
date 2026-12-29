@@ -112,9 +112,13 @@ Table claims {
   type varchar [not null, note: 'not_received | missing | different | bad_quality | food_poisoning']
   description text [not null]
   wish varchar [not null, note: 'partial_refund | full_refund | new_dish']
+  wished_amount bigint
   shop_answer text
   shop_answer_before timestamptz [not null]
-  status varchar [not null, note: 'reported | answered | to_decide | accepted | refused']
+  shop_answered_at timestamptz
+  status varchar [not null, note: 'reported | to_decide | accepted | refused ; un seul ouvert par commande']
+  outcome varchar [note: 'refund | new_dish']
+  refund_amount bigint
   decision_reason text
   decided_by_staff_id uuid [ref: > staff_members.id]
 }
@@ -125,6 +129,7 @@ Table help_requests {
   contact varchar [not null]
   message text [not null]
   answer_before timestamptz [not null, note: 'délai affiché à la personne (17)']
+  answer text
   answered_at timestamptz
   staff_id uuid [ref: > staff_members.id]
 }
@@ -191,6 +196,7 @@ Table files {
   visibility varchar [not null, note: 'public | private ; une image privée est chiffrée']
   review_state varchar [not null, note: 'checking | published | held | refused ; non public = published']
   user_id uuid [ref: > users.id, note: 'vide : équipe ou visiteur']
+  order_id uuid [ref: > orders.id, note: 'photo d un problème : sert à cette commande seulement']
   fingerprint bigint [note: 'empreinte de l image : copie ou retour d une photo retirée']
   refusal_reason varchar [note: 'montrée à l auteur']
   size_bytes int [not null]

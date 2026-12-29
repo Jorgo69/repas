@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:01
  *
  * @ Description: Back-office : comptes à valider, boutiques, suspension.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -16,6 +22,7 @@ namespace App\Modules\Shops\Controllers;
 
 use App\Modules\Content\Models\StoredFile;
 use App\Modules\Content\Services\Photos;
+use App\Modules\Orders\Services\Cancellation;
 use App\Modules\Shops\Commands\DecideShopReview;
 use App\Modules\Shops\Models\Shop;
 use App\Modules\Shops\Queries\ListShopReviews;
@@ -86,13 +93,28 @@ final class TeamShopController
     }
 
     /**
-     * Suspend une boutique.
+     * Ce qu'une suspension toucherait.
+     *
+     * @response array{orders: int, amount: int, is_soon: bool, open_sales: int}
+     */
+    public function impact(Cancellation $cancellation, string $id): JsonResponse
+    {
+        return new JsonResponse([...$cancellation->impact(['shop_id' => $id]), 'open_sales' => DB::table('sales')->where('shop_id', $id)->whereIn('status', ['open', 'paused'])->count()]);
+    }
+
+    /**
+     * Suspend une boutique. Ses commandes payées continuent, ou sont annulées et remboursées.
      *
      * @response array{saved: true}
      */
-    public function suspend(Request $request, ShopAccess $access, string $id): JsonResponse
+    public function suspend(Request $request, ShopAccess $access, Cancellation $cancellation, string $id): JsonResponse
     {
-        $access->suspend(Shop::query()->findOrFail($id), $request->validate(['reason' => 'required|string|min:3|max:200'])['reason']);
+        $data = $request->validate(['reason' => 'required|string|min:3|max:200', 'cancel_orders' => 'nullable|boolean']);
+        $access->suspend(Shop::query()->findOrFail($id), $data['reason']);
+        if ($data['cancel_orders'] ?? false) {
+            // Les clients ne lisent pas la raison donnée à la vendeuse
+            $cancellation->wholeShop($id, 'La boutique est fermée.', (string) $request->user('staff')?->getAuthIdentifier());
+        }
 
         return new JsonResponse(['saved' => true]);
     }

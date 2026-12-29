@@ -6,13 +6,17 @@
  * OpenAPI spec version: 1
  */
 import {
+  useMutation,
   useQuery
 } from '@tanstack/vue-query';
 import type {
   DataTag,
+  MutationFunction,
   QueryClient,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationReturnType,
   UseQueryOptions,
   UseQueryReturnType
 } from '@tanstack/vue-query';
@@ -27,6 +31,8 @@ import type {
 
 import type {
   AuthenticationExceptionResponse,
+  TeamOrdersCancel200,
+  TeamOrdersCancelBody,
   TeamOrdersIndex200,
   TeamOrdersIndexParams,
   ValidationExceptionResponse
@@ -37,6 +43,26 @@ import { call } from '../../call.ts';
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
 
 
 export const getTeamOrdersIndexUrl = (params?: TeamOrdersIndexParams,) => {
@@ -122,3 +148,75 @@ export function useTeamOrdersIndex<TData = Awaited<ReturnType<typeof teamOrdersI
 
 
 
+export const getTeamOrdersCancelUrl = (id: string,) => {
+
+
+
+
+  return `/team/orders/${id}/cancel`
+}
+
+/**
+ * @summary Annule une commande jamais remise : le client est remboursé en entier, les frais sont pour la vendeuse
+ */
+export const teamOrdersCancel = async (id: string,
+    teamOrdersCancelBody: TeamOrdersCancelBody, options?: Parameters<typeof call>[1]): Promise<TeamOrdersCancel200> => {
+
+  return call<TeamOrdersCancel200>(getTeamOrdersCancelUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(teamOrdersCancelBody)
+  }
+);}
+
+
+
+
+
+export const getTeamOrdersCancelMutationKey = () => ['teamOrdersCancel'] as const;
+
+export const getTeamOrdersCancelMutationOptions = <TError = AuthenticationExceptionResponse | ValidationExceptionResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamOrdersCancel>>, TError,TeamOrdersCancelMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+): UseMutationOptions<Awaited<ReturnType<typeof teamOrdersCancel>>, TError,TeamOrdersCancelMutationVariables, TContext> => {
+
+const mutationKey = getTeamOrdersCancelMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof teamOrdersCancel>>, TeamOrdersCancelMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  teamOrdersCancel(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TeamOrdersCancelMutationResult = NonNullable<Awaited<ReturnType<typeof teamOrdersCancel>>>
+    export type TeamOrdersCancelMutationBody = TeamOrdersCancelBody
+    export type TeamOrdersCancelMutationError = AuthenticationExceptionResponse | ValidationExceptionResponse
+    export type TeamOrdersCancelMutationVariables = {id: string;data: TeamOrdersCancelBody}
+
+    /** @summary Annule une commande jamais remise : le client est remboursé en entier, les frais sont pour la vendeuse */
+export const useTeamOrdersCancel = <TError = AuthenticationExceptionResponse | ValidationExceptionResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamOrdersCancel>>, TError,TeamOrdersCancelMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof teamOrdersCancel>>,
+        TError,
+        TeamOrdersCancelMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTeamOrdersCancelMutationOptions(options), queryClient);
+    }

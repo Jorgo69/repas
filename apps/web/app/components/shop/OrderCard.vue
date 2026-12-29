@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 23:22
   @ Description: Une commande côté vendeuse : le client, ses plats, et la remise.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 00:14
 -->
 <script setup lang="ts">
 import { myShopOrdersAct, useAction } from '@repas/contracts'
@@ -34,10 +37,12 @@ async function check(typed: string): Promise<void> {
     <p class="text-help text-soft">{{ order.reference }}{{ courier ? `, avec ${courier}` : '' }}</p>
     <UiNotice v-if="order.problem" tone="error">{{ PROBLEMS[order.problem] }} Appelez le client, ou confiez la commande à une autre personne.</UiNotice>
     <UiNotice v-if="order.call_requested" tone="wait">Ce client demande que vous l’appeliez. <button type="button" class="min-h-12 font-semibold underline" @click="act.run('called')">C’est fait</button></UiNotice>
+    <UiNotice v-if="order.date_pending" tone="wait">Ce client n’a pas encore accepté la nouvelle date. Ne cuisinez pas pour lui.</UiNotice>
     <div v-if="isRunning(order)" class="flex flex-wrap gap-2">
       <UiButton v-if="order.phone" variant="secondary" :href="`tel:${order.phone}`" :label="`Appeler ${order.name}, ${readablePhone(order.phone)}`"><Phone :size="20" aria-hidden="true" />Appeler</UiButton>
       <UiButton v-if="order.mode === 'pickup' && order.status !== 'ready_for_pickup'" variant="secondary" :pending="act.pending.value" @click="act.run('ready')">Prête</UiButton>
-      <UiButton @click="handing = true">Remettre</UiButton>
+      <UiButton v-if="!order.date_pending" @click="handing = true">Remettre</UiButton>
+      <ShopCancelOrder :order-id="order.id" :name="order.name" @changed="emit('changed')" />
     </div>
     <UiNotice v-if="act.message.value && !handing" tone="error">{{ act.message.value }}</UiNotice>
     <UiDialog v-model:open="handing" :title="`Remettre à ${order.name}`" text="Demandez son code. Votre argent se libère tout de suite." sheet>

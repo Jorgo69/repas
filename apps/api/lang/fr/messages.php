@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:45
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -38,6 +38,18 @@ return [
     'delivery_problem' => ['title' => 'Un problème de livraison', 'text' => ':courier n’a pas pu livrer :name (:reference).', 'action' => 'Voir la commande'],
     'call_wanted' => ['title' => ':name veut vous parler', 'text' => ':name demande que vous l’appeliez pour la commande :reference.', 'action' => 'Voir son numéro'],
     'orders_left' => ['title' => 'Des plats ne sont pas remis', 'text' => 'Il reste :count commande(s) sans remise. Entrez le code des clients, ou dites ce qui s’est passé.', 'action' => 'Voir les commandes'],
+    'order_cancelled' => ['title' => 'Commande :reference annulée', 'text' => 'Notre équipe vous rend :amount F sur le numéro de la commande.', 'action' => 'Suivre le remboursement'],
+    'order_cancelled_why' => ['title' => 'Votre commande :reference est annulée', 'text' => 'Raison : :reason Notre équipe vous rend :amount F sur le numéro de la commande.', 'action' => 'Suivre le remboursement'],
+    'order_dropped' => ['title' => 'Une commande annulée', 'text' => ':name a annulé sa commande :reference (:summary). Ne la préparez pas.', 'action' => 'Voir les commandes'],
+    'date_change' => ['title' => ':shop propose une autre date', 'text' => 'Nouvelle date : :when. Acceptez, ou refusez et récupérez tout votre argent. Sans réponse avant :before, nous vous remboursons.', 'action' => 'Répondre'],
+    'claim_new' => ['title' => 'Un client a un problème', 'text' => ':name signale un problème sur la commande :reference. Répondez dans les :hours h, sinon notre équipe décide.', 'action' => 'Répondre'],
+    'claim_refund' => ['title' => 'Votre demande est acceptée', 'text' => 'Notre équipe vous rend :amount F pour la commande :reference.', 'action' => 'Voir ma commande'],
+    'claim_refund_shop' => ['title' => 'Un client est remboursé', 'text' => ':amount F sont rendus au client pour la commande :reference, et retenus sur vos gains, sans commission sur cette somme.', 'action' => 'Voir'],
+    'claim_new_dish' => ['title' => 'Un autre plat vous est dû', 'text' => 'La vendeuse vous doit un autre plat pour la commande :reference. Elle vous appelle.', 'action' => 'Voir ma commande'],
+    'claim_new_dish_shop' => ['title' => 'Un autre plat à donner', 'text' => 'Vous devez un autre plat pour la commande :reference. Appelez votre client pour fixer le moment.', 'action' => 'Voir'],
+    'claim_refused' => ['title' => 'Votre demande est refusée', 'text' => 'Commande :reference : :reason', 'action' => 'Voir ma commande'],
+    'claim_refused_shop' => ['title' => 'Problème réglé', 'text' => 'La demande du client sur la commande :reference est refusée : :reason', 'action' => 'Voir'],
+    'help_answer' => ['title' => 'Notre réponse', 'text' => ':answer'],
     'withdrawal_sent' => ['title' => 'Votre argent est envoyé', 'text' => 'Nous avons envoyé :amount F au numéro qui finit par :last4. La preuve est dans « Mes gains ».', 'action' => 'Voir mes gains'],
     'withdrawal_failed' => ['title' => 'Envoi impossible', 'text' => 'Votre argent n’a pas pu partir : :reason La somme est de nouveau disponible.', 'action' => 'Voir mes gains'],
     'refund_sent' => ['title' => 'Vous êtes remboursé', 'text' => 'Nous vous avons envoyé :amount F pour la commande :reference.', 'action' => 'Voir ma commande'],

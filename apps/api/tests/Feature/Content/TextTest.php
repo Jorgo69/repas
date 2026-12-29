@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 22:25
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -23,6 +23,7 @@ use App\Modules\Content\Enums\Signal;
 use App\Modules\Content\Enums\SubjectType;
 use App\Modules\Content\Services\ContactDetector;
 use App\Modules\Content\Services\TextGuard;
+use App\Modules\Trust\Services\RatingSubject;
 use App\Shared\Errors\ApiException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -107,8 +108,8 @@ it('masque après trois comptes différents, jamais pour des appareils inventés
             return [];
         }
     };
-    app()->instance('test-dish', $dish);
-    app()->tag('test-dish', ModeratedSubject::TAG);
+    // Remplace les vrais avis par un contenu d'essai
+    app()->instance(RatingSubject::class, $dish);
     $report = ['type' => 'rating', 'id' => (string) Str::uuid7(), 'reason' => 'fake'];
     foreach (range(1, 4) as $_) {
         $this->deviceId = (string) Str::uuid7();

@@ -37,6 +37,7 @@ import type {
   TeamShopReviewsDecideBody,
   TeamShopReviewsDocument200,
   TeamShopReviewsIndex200,
+  TeamShopsImpact200,
   TeamShopsIndex200,
   TeamShopsIndexParams,
   TeamShopsRestore200,
@@ -379,6 +380,82 @@ export function useTeamShopsIndex<TData = Awaited<ReturnType<typeof teamShopsInd
 
 
 
+export const getTeamShopsImpactUrl = (id: string,) => {
+
+
+
+
+  return `/team/shops/${id}/impact`
+}
+
+/**
+ * @summary Ce qu'une suspension toucherait
+ */
+export const teamShopsImpact = async (id: string, options?: Parameters<typeof call>[1]): Promise<TeamShopsImpact200> => {
+
+  return call<TeamShopsImpact200>(getTeamShopsImpactUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTeamShopsImpactQueryKey = (id: MaybeRefOrGetter<string>,) => {
+    const queryKey = [
+    'team','shops',id,'impact'
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof teamShopsImpact>>, AuthenticationExceptionResponse>;
+    }
+
+
+export const getTeamShopsImpactQueryOptions = <TData = Awaited<ReturnType<typeof teamShopsImpact>>, TError = AuthenticationExceptionResponse>(id: MaybeRefOrGetter<string>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamShopsImpact>>, TError, TData>>, request?: SecondParameter<typeof call>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  getTeamShopsImpactQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof teamShopsImpact>>> = ({ signal }) => teamShopsImpact(toValue(id), { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: computed(() => toValue(id) !== null && toValue(id) !== undefined), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof teamShopsImpact>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamShopsImpact>>, TError> }
+}
+
+export type TeamShopsImpactQueryResult = NonNullable<Awaited<ReturnType<typeof teamShopsImpact>>>
+export type TeamShopsImpactQueryError = AuthenticationExceptionResponse
+
+
+/** @summary Ce qu'une suspension toucherait */
+export function useTeamShopsImpact<TData = Awaited<ReturnType<typeof teamShopsImpact>>, TError = AuthenticationExceptionResponse>(
+ id: MaybeRefOrGetter<string>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamShopsImpact>>, TError, TData>>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient
+ ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamShopsImpact>>, TError> } {
+
+  const queryOptions = getTeamShopsImpactQueryOptions(id,options)
+
+  const query = useQuery(queryOptions as UseQueryOptions<Awaited<ReturnType<typeof teamShopsImpact>>, TError, TData>, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamShopsImpact>>, TError> };
+
+  query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, Awaited<ReturnType<typeof teamShopsImpact>>, TError>;
+
+  return query;
+}
+
+
+
+
+
+
 export const getTeamShopsSuspendUrl = (id: string,) => {
 
 
@@ -388,7 +465,7 @@ export const getTeamShopsSuspendUrl = (id: string,) => {
 }
 
 /**
- * @summary Suspend une boutique
+ * @summary Suspend une boutique. Ses commandes payées continuent, ou sont annulées et remboursées
  */
 export const teamShopsSuspend = async (id: string,
     teamShopsSuspendBody: TeamShopsSuspendBody, options?: Parameters<typeof call>[1]): Promise<TeamShopsSuspend200> => {
@@ -440,7 +517,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type TeamShopsSuspendMutationError = AuthenticationExceptionResponse | ModelNotFoundExceptionResponse | ValidationExceptionResponse
     export type TeamShopsSuspendMutationVariables = {id: string;data: TeamShopsSuspendBody}
 
-    /** @summary Suspend une boutique */
+    /** @summary Suspend une boutique. Ses commandes payées continuent, ou sont annulées et remboursées */
 export const useTeamShopsSuspend = <TError = AuthenticationExceptionResponse | ModelNotFoundExceptionResponse | ValidationExceptionResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamShopsSuspend>>, TError,TeamShopsSuspendMutationVariables, TContext>, request?: SecondParameter<typeof call>}
  , queryClient?: QueryClient): UseMutationReturnType<

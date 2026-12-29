@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 23:01
  *
  * @ Description: Étapes d'une commande.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -30,6 +36,12 @@ enum OrderStatus: string
     public function isRunning(): bool
     {
         return in_array($this, [self::Paid, self::Preparing, self::OnTheWay, self::ReadyForPickup], true);
+    }
+
+    /** @return list<self> pas encore remise : une annulation est possible */
+    public static function notHanded(): array
+    {
+        return [self::ToPay, self::Paid, self::Preparing, self::OnTheWay, self::ReadyForPickup];
     }
 
     /** @return list<self> étapes qui occupent une portion */

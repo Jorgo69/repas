@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:28
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -22,8 +22,10 @@ namespace App\Modules\Orders\Models;
 
 use App\Modules\Orders\Enums\OrderStatus;
 use App\Modules\Places\Models\Landmark;
+use App\Modules\Sales\Enums\SaleStatus;
 use App\Modules\Sales\Models\Sale;
 use App\Modules\Sales\Models\SaleSlot;
+use App\Modules\Sales\Services\Calendar;
 use App\Shared\Database\Model;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
@@ -103,6 +105,20 @@ final class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class)->orderBy('position');
+    }
+
+    /** À temps : avant l'heure limite. Vente du jour même : tant que la cuisine n'a pas commencé. */
+    public function canBeCancelledByCustomer(): bool
+    {
+        $day = static fn (CarbonImmutable $date): string => $date->setTimezone(Calendar::ZONE)->toDateString();
+
+        return $this->status === OrderStatus::ToPay || ($this->status === OrderStatus::Paid && ($this->sale->closes_at->isFuture() || $day($this->sale->opens_at) === $day($this->slot->starts_at)));
+    }
+
+    /** Modifiable au même prix, jusqu'à l'heure limite. */
+    public function canBeChanged(): bool
+    {
+        return $this->status === OrderStatus::Paid && $this->sale->closes_at->isFuture() && in_array($this->sale->status, [SaleStatus::Open, SaleStatus::Paused], true);
     }
 
     /** Une phrase courte : « 2 Atassi, 1 Poulet ». */

@@ -76,7 +76,8 @@ Table date_changes {
   id uuid [pk]
   order_id uuid [not null, ref: > orders.id]
   new_slot_id uuid [not null, ref: > sale_slots.id]
-  answer varchar [note: 'accepted | refused ; vide = en attente']
+  reason varchar [not null, note: 'lue par le client']
+  answer varchar [note: 'accepted | refused ; vide = en attente, une seule par commande']
   answer_before timestamptz [not null, note: 'sans réponse : annulée et remboursée']
 }
 Table courier_links {

@@ -3,10 +3,13 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:38
   @ Description: Une vente : où elle en est, la partager, l'arrêter, la changer seulement cette semaine.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 00:14
 -->
 <script setup lang="ts">
-import { myShopSalesCancel, myShopSalesOpen, myShopSalesPause, myShopSalesSoldOutOptions, myShopSalesUpdate, myShopWeeklyPlansSkip, useAction, type MyShopSalesStoreBody } from '@repas/contracts'
-import { UiButton, UiCard, UiChoice, UiDialog, UiDishRow, UiEmpty, UiInput, UiNotice, UiPill, showToast } from '@repas/ui'
+import { myShopSalesOpen, myShopSalesPause, myShopSalesSoldOutOptions, myShopSalesUpdate, myShopWeeklyPlansSkip, useAction, type MyShopSalesStoreBody } from '@repas/contracts'
+import { UiButton, UiCard, UiChoice, UiDishRow, UiEmpty, UiNotice, UiPill, showToast } from '@repas/ui'
 import type { SaleValues } from '~/components/shop/SaleForm.vue'
 
 definePageMeta({ middleware: 'connecte', layout: 'seller' })
@@ -17,8 +20,8 @@ const sale = computed(() => sales.data.value?.data.find((one) => one.id === id))
 const upcoming = computed(() => sale.value?.status === 'ready' || sale.value?.status === 'draft')
 const live = computed(() => sale.value?.status === 'open' || sale.value?.status === 'paused')
 const values = ref<SaleValues | null>(null)
-const cancelling = ref(false)
-const reason = ref('')
+// Un jour passé ou déjà déplacé ne se change plus
+const movable = computed(() => (sale.value?.slots ?? []).filter((slot) => !slot.is_closed && new Date(slot.starts_at) > new Date()))
 const taken = computed(() => Object.fromEntries((sale.value?.dishes ?? []).filter((dish) => dish.taken_quantity).map((dish) => [dish.dish_id, dish.taken_quantity])))
 const choices = computed(() => (sale.value?.dishes ?? []).flatMap((dish) => dish.option_groups.flatMap((group) => group.options.map((option) => ({ id: option.id, label: option.name, dish: dish.name })))))
 
@@ -30,7 +33,6 @@ const skip = useAction(async () => {
   await reload()
   showToast({ text: 'Pas de vente cette semaine. La suivante reprend seule.' })
 })
-const cancel = useAction(async () => { await myShopSalesCancel(id, { reason: reason.value }); await reload(); cancelling.value = false })
 const soldOut = useAction(async (option: string, out: boolean) => {
   const now = sale.value!.sold_out_options
   await myShopSalesSoldOutOptions(id, { option_ids: out ? [...now, option] : now.filter((one) => one !== option) })
@@ -70,7 +72,7 @@ async function submit(body: MyShopSalesStoreBody): Promise<void> {
         <UiPill class="w-fit" :tone="SALE_STATES[sale.status].tone">{{ SALE_STATES[sale.status].label }}</UiPill>
         <p v-if="upcoming">Ouvre {{ sayMoment(sale.opens_at) }}, toute seule.</p>
         <p>Commandes jusqu’à <b>{{ sayMoment(sale.closes_at) }}</b></p>
-        <ul><li v-for="slot in sale.slots" :key="slot.id">{{ sale.allows_delivery ? 'Livré' : 'À retirer' }} {{ saySlot(slot) }}</li></ul>
+        <ul><li v-for="slot in sale.slots" :key="slot.id">{{ sale.allows_delivery ? 'Livré' : 'À retirer' }} {{ saySlot(slot) }}<span v-if="slot.is_closed" class="text-soft">, déplacé</span></li></ul>
         <p v-if="sale.cancel_reason">Raison : {{ sale.cancel_reason }}</p>
       </UiCard>
       <UiNotice v-if="problem" tone="error">{{ problem }}</UiNotice>
@@ -93,11 +95,8 @@ async function submit(body: MyShopSalesStoreBody): Promise<void> {
         <summary class="min-h-12 cursor-pointer content-center font-semibold text-link">Un choix est épuisé</summary>
         <UiChoice v-for="choice in choices" :key="choice.id" type="switch" :label="choice.label" :help="choice.dish" :model-value="!sale.sold_out_options.includes(choice.id)" @update:model-value="soldOut.run(choice.id, !$event)" />
       </details>
-      <UiButton v-if="live || (upcoming && !sale.plan)" variant="quiet" @click="cancelling = true">Annuler cette vente</UiButton>
-      <UiDialog v-model:open="cancelling" title="Annuler cette vente ?" text="Elle ne se rouvre pas. Pour souffler un peu, arrêtez plutôt les commandes.">
-        <UiInput v-model="reason" label="Raison, lue par vos clients" multiline :maxlength="200" :error="cancel.field('reason') ?? cancel.message.value" />
-        <UiButton variant="danger" block :pending="cancel.pending.value" :disabled="reason.trim().length < 3" @click="cancel.run()">Annuler la vente</UiButton>
-      </UiDialog>
+      <ShopMoveSlot v-if="(live || sale.status === 'closed') && movable.length" :sale-id="id" :slots="movable" :refresh="reload" />
+      <ShopCancelSale v-if="live || sale.status === 'closed' || (upcoming && !sale.plan)" :sale-id="id" :refresh="reload" />
     </template>
   </QueryState>
 </template>

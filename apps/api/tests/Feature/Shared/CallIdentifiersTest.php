@@ -8,10 +8,18 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:21
  *
  * @ Description: Les trois identifiants : obligatoires, rendus dans la réponse, et « une seule fois » (décision 19).
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
 
+use App\Shared\Errors\ApiException;
+use App\Shared\Errors\ErrorCode;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
@@ -21,6 +29,7 @@ beforeEach(function (): void {
     Route::middleware('api')->post('v1/essai', function () {
         DB::table('users')->insert(['id' => (string) Str::uuid7(), 'email' => Str::random(6).'@wadu.test', 'status' => 'active']);
         abort_if(request('panne') === true, 500);
+        throw_if(request('refus') === true, new ApiException(ErrorCode::WrongStep));
 
         return response()->json(['numero' => DB::table('users')->count()], 201);
     });
@@ -61,6 +70,11 @@ it('annule tout en cas de panne, puis laisse réessayer avec la même clé', fun
     $this->postJson('/v1/essai', ['panne' => true], ['Idempotency-Key' => $key])->assertStatus(500)->assertJsonPath('error.code', 'server_error');
     expect(DB::table('users')->count())->toBe(0);
     $this->postJson('/v1/essai', ['panne' => false], ['Idempotency-Key' => $key])->assertCreated();
+});
+
+it('n’écrit rien quand une action est refusée à mi-chemin', function (): void {
+    $this->postJson('/v1/essai', ['refus' => true])->assertConflict();
+    expect(DB::table('users')->count())->toBe(0);
 });
 
 it('coupe un appareil bloqué', function (): void {

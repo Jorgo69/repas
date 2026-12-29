@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: Écrit les mouvements d'argent et calcule les soldes. Aucun solde n'est jamais modifié à la main.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -59,6 +65,13 @@ final class Ledger
 
             return true;
         });
+    }
+
+    /** Somme écrite sur un compte pour une commande. */
+    public function ofOrder(AccountType $type, string $orderId): int
+    {
+        return (int) DB::table('money_lines')->join('money_moves', 'money_moves.id', '=', 'move_id')->join('money_accounts', 'money_accounts.id', '=', 'account_id')
+            ->where('order_id', $orderId)->where('type', $type->value)->sum('amount');
     }
 
     /** Solde d'un compte, dans le sens des écritures. */

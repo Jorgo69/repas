@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:32
  *
  * @ Description: Forme des réponses sur une vente, pour le public et pour la vendeuse.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -22,12 +28,13 @@ use App\Modules\Sales\Models\SaleDish;
 use App\Modules\Sales\Models\SaleSlot;
 use App\Modules\Shops\Models\Shop;
 use App\Modules\Shops\Services\ShopView;
+use App\Modules\Trust\Services\Ratings;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 final class SaleView
 {
-    public function __construct(private readonly DishView $dishes, private readonly ShopView $shops) {}
+    public function __construct(private readonly DishView $dishes, private readonly ShopView $shops, private readonly Ratings $ratings) {}
 
     /** @return array<string, mixed> page publique d'une vente */
     public function public(Sale $sale): array
@@ -53,7 +60,7 @@ final class SaleView
     {
         $sales = Sale::query()->with(['slots', 'dishes.dish'])->where('shop_id', $shop->id)->where('status', SaleStatus::Open)->where('closes_at', '>', now())->orderBy('closes_at')->get();
 
-        return [...$this->shop($shop), 'sales' => $sales->map(fn (Sale $sale): array => $this->public($sale->setRelation('shop', $shop)))->all(), 'next_sale' => $this->nextSale($shop, null)];
+        return [...$this->shop($shop), 'id' => $shop->id, 'reviews' => $this->ratings->latest($shop->id), 'sales' => $sales->map(fn (Sale $sale): array => $this->public($sale->setRelation('shop', $shop)))->all(), 'next_sale' => $this->nextSale($shop, null)];
     }
 
     /** @return array<string, mixed> vente vue par sa vendeuse */
@@ -65,7 +72,9 @@ final class SaleView
         return [
             'id' => $sale->id, 'slug' => $sale->slug, 'status' => $sale->status->value, 'opens_at' => $sale->opens_at->toIso8601ZuluString(), 'closes_at' => $sale->closes_at->toIso8601ZuluString(),
             'allows_pickup' => $sale->allows_pickup, 'allows_delivery' => $sale->allows_delivery, 'cancel_reason' => $sale->cancel_reason, 'is_custom' => $sale->is_custom,
-            'plan' => $sale->plan === null ? null : ['id' => $sale->plan->id, 'name' => $sale->plan->name], 'week_start' => $sale->week_start, 'slots' => $this->slots($sale),
+            'plan' => $sale->plan === null ? null : ['id' => $sale->plan->id, 'name' => $sale->plan->name], 'week_start' => $sale->week_start,
+            // La vendeuse voit aussi les jours qu'elle a déplacés
+            'slots' => array_values($sale->slots->map(static fn (SaleSlot $slot): array => ['id' => $slot->id, 'starts_at' => $slot->starts_at->toIso8601ZuluString(), 'ends_at' => $slot->ends_at->toIso8601ZuluString(), 'is_closed' => $slot->is_closed])->all()),
             'dishes' => array_values($sale->dishes->map(static fn (SaleDish $line): array => [
                 'id' => $line->id, 'dish_id' => $line->dish_id, 'name' => $line->dish->name, 'photo' => $views[$line->dish_id]['photo'], 'price' => $line->price, 'max_quantity' => $line->max_quantity,
                 'max_per_customer' => $line->max_per_customer, 'taken_quantity' => $line->taken_quantity, 'option_groups' => $views[$line->dish_id]['option_groups'],
@@ -85,16 +94,20 @@ final class SaleView
         };
     }
 
-    /** @return array{name: string, slug: string, city: string, photo: array{small: string, medium: string|null, large: string|null}|null} */
+    /** @return array{name: string, slug: string, city: string, photo: array{small: string, medium: string|null, large: string|null}|null, rating: array{average: float, count: int}|null} */
     private function shop(Shop $shop): array
     {
-        return ['name' => $shop->name, 'slug' => $shop->slug, 'city' => $shop->city->name, 'photo' => $this->shops->photo($shop)];
+        return ['name' => $shop->name, 'slug' => $shop->slug, 'city' => $shop->city->name, 'photo' => $this->shops->photo($shop), 'rating' => $this->ratings->summary($shop->id)];
     }
 
-    /** @return list<array{id: string, starts_at: string, ends_at: string}> */
+    /**
+     * Jours encore proposés aux clients.
+     *
+     * @return list<array{id: string, starts_at: string, ends_at: string}>
+     */
     private function slots(Sale $sale): array
     {
-        return array_values($sale->slots->map(static fn (SaleSlot $slot): array => ['id' => $slot->id, 'starts_at' => $slot->starts_at->toIso8601ZuluString(), 'ends_at' => $slot->ends_at->toIso8601ZuluString()])->all());
+        return array_values($sale->slots->where('is_closed', false)->map(static fn (SaleSlot $slot): array => ['id' => $slot->id, 'starts_at' => $slot->starts_at->toIso8601ZuluString(), 'ends_at' => $slot->ends_at->toIso8601ZuluString()])->all());
     }
 
     /**

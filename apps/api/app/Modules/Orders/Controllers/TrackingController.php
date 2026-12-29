@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:45
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -24,6 +24,7 @@ use App\Modules\Orders\Services\OrderSteps;
 use App\Modules\Orders\Services\OrderView;
 use App\Modules\Orders\Services\TrackingLink;
 use App\Modules\Shops\Services\ShopAccess;
+use App\Modules\Trust\Services\ClaimView;
 use App\Shared\Errors\ApiException;
 use App\Shared\Errors\ErrorCode;
 use Illuminate\Http\JsonResponse;
@@ -34,11 +35,13 @@ final class TrackingController
     /**
      * Où en est ma commande.
      *
-     * @response array{reference: string, status: 'to_pay'|'expired'|'paid'|'preparing'|'on_the_way'|'ready_for_pickup'|'delivered'|'customer_absent'|'cancelled', reserved_until: string|null, sale_slug: string, closes_at: string, shop: array{name: string, slug: string, city: string, photo: array{small: string, medium: string|null, large: string|null}|null}, mode: 'pickup'|'delivery', slot: array{id: string, starts_at: string, ends_at: string}, items: list<array{name: string, quantity: int, unit_price: int, options: list<string>}>, amounts: array{dishes: int, delivery: int, payment_fee: int, total: int}, handover_code: string|null, pickup_place: array{description: string, landmark: string|null, latitude: float|null, longitude: float|null}|null, place: array{description: string, landmark: string|null, has_position: bool}|null, receiver_name: string|null, customer_name: string, payment_issue: 'late'|'double'|'amount'|null, refunds: list<array{amount: int, is_sent: bool}>, call_requested: bool, steps: list<array{status: string, at: string}>}
+     * @response array{reference: string, status: 'to_pay'|'expired'|'paid'|'preparing'|'on_the_way'|'ready_for_pickup'|'delivered'|'customer_absent'|'cancelled', reserved_until: string|null, sale_slug: string, closes_at: string, shop: array{name: string, slug: string, city: string, photo: array{small: string, medium: string|null, large: string|null}|null}, mode: 'pickup'|'delivery', slot: array{id: string, starts_at: string, ends_at: string}, items: list<array{name: string, quantity: int, unit_price: int, options: list<string>, id: string, sale_dish_id: string, option_ids: list<string>}>, amounts: array{dishes: int, delivery: int, payment_fee: int, total: int}, can_cancel: bool, cancel_refund: int|null, can_change: bool, cancel_reason: string|null, date_change: array{starts_at: string, ends_at: string, reason: string, answer_before: string}|null, handover_code: string|null, pickup_place: array{description: string, landmark: string|null, latitude: float|null, longitude: float|null}|null, place: array{description: string, landmark: string|null, has_position: bool}|null, receiver_name: string|null, customer_name: string, payment_issue: 'late'|'double'|'amount'|null, refunds: list<array{amount: int, is_sent: bool}>, call_requested: bool, steps: list<array{status: string, at: string}>, claim: array{type: 'not_received'|'missing'|'different'|'bad_quality'|'food_poisoning', status: 'reported'|'to_decide'|'accepted'|'refused', outcome: 'refund'|'new_dish'|null, refund_amount: int|null, shop_answer: string|null, decision_reason: string|null}|null, claim_types: list<'not_received'|'missing'|'different'|'bad_quality'|'food_poisoning'>, rating: array{score: int, comment: string|null, reply: string|null}|null, can_rate: bool}
      */
-    public function show(TrackingLink $links, OrderView $view, string $token): JsonResponse
+    public function show(TrackingLink $links, OrderView $view, ClaimView $trust, string $token): JsonResponse
     {
-        return new JsonResponse($view->tracking($links->find($token)));
+        $order = $links->find($token);
+
+        return new JsonResponse([...$view->tracking($order), ...$trust->tracking($order)]);
     }
 
     /**

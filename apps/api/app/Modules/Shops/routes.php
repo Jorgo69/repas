@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:01
  *
  * @ Description: Adresses de l'espace vendeuse et de la validation des comptes.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -34,6 +40,7 @@ Route::prefix('team')->name('team.')->middleware('auth:staff')->controller(TeamS
     });
     Route::get('shops', 'index')->middleware('role:verification,support')->name('shops.index');
     Route::middleware('role:admin')->group(function (): void {
+        Route::get('shops/{id}/impact', 'impact')->whereUuid('id')->name('shops.impact');
         Route::post('shops/{id}/suspend', 'suspend')->whereUuid('id')->name('shops.suspend');
         Route::post('shops/{id}/restore', 'restore')->whereUuid('id')->name('shops.restore');
     });

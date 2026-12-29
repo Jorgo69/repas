@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 23:37
   @ Description: « Mes gains » : ce qui est à elle, la demande d'argent, et les envois avec leur preuve.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 00:14
 -->
 <script setup lang="ts">
 import { myShopWithdrawalsCancel, useAction, useMyShopEarningsShow } from '@repas/contracts'
@@ -41,6 +44,7 @@ async function asked(): Promise<void> {
       <PageTitle title="Mes gains" />
       <UiCard class="grid gap-3">
         <div><p class="text-soft">Disponible</p><p class="text-[2rem] leading-tight font-bold tabular-nums">{{ money(earnings.available) }}</p></div>
+        <UiNotice v-if="earnings.available < 0" tone="wait">Un remboursement a dépassé vos gains. Vos prochaines ventes le couvrent, vous n’avez rien à envoyer.</UiNotice>
         <UiButton v-if="!wait && !open" block @click="asking = true">Demander mon argent</UiButton>
         <p v-if="wait">{{ wait }}</p>
         <UiButton v-if="!earnings.account" href="/ma-boutique/verification" block>Ajouter mon numéro</UiButton>

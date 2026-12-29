@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:32
  *
  * @ Description: Dessine l'image à partager : statut WhatsApp en hauteur, ou aperçu d'un lien en largeur (décision 07).
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -47,7 +53,7 @@ final class ShareImage
         }
         $lines = $sale->dishes->take($tall ? 3 : 1)->map(static fn (SaleDish $line): string => $line->dish->name.'  '.number_format($line->price, 0, ',', "\u{00A0}")."\u{00A0}F")->all();
         $more = $sale->dishes->count() - count($lines);
-        $days = $sale->slots->map(static fn ($slot): string => $slot->starts_at->setTimezone(Calendar::ZONE)->settings(['locale' => 'fr'])->isoFormat('dddd'))->unique()->implode(', ');
+        $days = $sale->slots->where('is_closed', false)->map(static fn ($slot): string => $slot->starts_at->setTimezone(Calendar::ZONE)->settings(['locale' => 'fr'])->isoFormat('dddd'))->unique()->implode(', ');
         $scale = $tall ? 1.0 : 0.72;
         $y = $photoHeight + ($tall ? 60 : 28);
         foreach ([

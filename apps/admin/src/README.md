@@ -6,6 +6,7 @@ Code du back-office.
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
 | `App.vue` | Cadre du back-office : menu selon les rôles, page et notifications. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `claims.ts` | Mots des réclamations pour l'équipe. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `dates.ts` | Dates affichées à l'heure du Bénin. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `main.css` | Styles du back-office : Tailwind et les jetons communs. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `main.ts` | Démarrage du back-office : adresse de l'API, données et navigation. | Ibra Le Jorgo | 29 Décembre 2026 |

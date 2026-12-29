@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:14
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -48,6 +48,7 @@ final class SettingCatalog
             'date_answer_hours' => $int('Commandes', 'Délai de réponse à une nouvelle date', 12, 1, 72, 'h'),
             'auto_release_hours' => $int('Commandes', 'Livraison déclarée sans code : attente avant de libérer l’argent', 24, 0, 168, 'h'),
             'claim_hours' => $int('Confiance', 'Délai pour signaler un problème', 24, 1, 168, 'h'),
+            'claim_days' => $int('Confiance', 'Réclamation possible après la remise', 21, 1, 90, 'j'),
             'claim_answer_hours' => $int('Confiance', 'Délai de réponse de la vendeuse', 12, 1, 72, 'h'),
             'help_answer_hours' => $int('Confiance', 'Délai de réponse annoncé pour l’aide', 4, 1, 72, 'h'),
             'reports_before_hiding' => $int('Confiance', 'Signalements avant de masquer', 3, 1, 50, ''),

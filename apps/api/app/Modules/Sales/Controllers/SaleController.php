@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:32
  *
  * @ Description: Ventes de la vendeuse.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -15,6 +21,8 @@ declare(strict_types=1);
 namespace App\Modules\Sales\Controllers;
 
 use App\Modules\Catalog\Models\Option;
+use App\Modules\Content\Services\TextGuard;
+use App\Modules\Orders\Services\Cancellation;
 use App\Modules\Sales\Commands\SaveSale;
 use App\Modules\Sales\Enums\SaleStatus;
 use App\Modules\Sales\Models\Sale;
@@ -43,7 +51,7 @@ final class SaleController
     /**
      * Mes ventes : en cours et à venir d'abord.
      *
-     * @response array{data: list<array{id: string, slug: string, status: 'draft'|'ready'|'open'|'paused'|'closed'|'done'|'cancelled', opens_at: string, closes_at: string, allows_pickup: bool, allows_delivery: bool, cancel_reason: string|null, is_custom: bool, plan: array{id: string, name: string}|null, week_start: string|null, slots: list<array{id: string, starts_at: string, ends_at: string}>, dishes: list<array{id: string, dish_id: string, name: string, photo: array{small: string, medium: string|null, large: string|null}|null, price: int, max_quantity: int, max_per_customer: int|null, taken_quantity: int, option_groups: list<array{id: string, name: string, min_choices: int, max_choices: int, options: list<array{id: string, name: string, extra_price: int}>}>}>, sold_out_options: list<string>}>}
+     * @response array{data: list<array{id: string, slug: string, status: 'draft'|'ready'|'open'|'paused'|'closed'|'done'|'cancelled', opens_at: string, closes_at: string, allows_pickup: bool, allows_delivery: bool, cancel_reason: string|null, is_custom: bool, plan: array{id: string, name: string}|null, week_start: string|null, slots: list<array{id: string, starts_at: string, ends_at: string, is_closed: bool}>, dishes: list<array{id: string, dish_id: string, name: string, photo: array{small: string, medium: string|null, large: string|null}|null, price: int, max_quantity: int, max_per_customer: int|null, taken_quantity: int, option_groups: list<array{id: string, name: string, min_choices: int, max_choices: int, options: list<array{id: string, name: string, extra_price: int}>}>}>, sold_out_options: list<string>}>}
      */
     public function index(): JsonResponse
     {
@@ -139,15 +147,17 @@ final class SaleController
      *
      * @response array{saved: true}
      */
-    public function cancel(Request $request, PlanSales $plans, string $id): JsonResponse
+    public function cancel(Request $request, PlanSales $plans, Cancellation $cancellation, TextGuard $guard, string $id): JsonResponse
     {
         $reason = $request->validate(['reason' => 'required|string|min:3|max:200'])['reason'];
-        DB::transaction(function () use ($id, $reason, $plans): void {
+        $guard->check(['reason' => $reason]);
+        DB::transaction(function () use ($id, $reason, $plans, $cancellation): void {
             $sale = $this->sale($id);
             if (in_array($sale->status, [SaleStatus::Done, SaleStatus::Cancelled], true)) {
                 throw new ApiException(ErrorCode::WrongStep);
             }
             $sale->update(['status' => SaleStatus::Cancelled, 'cancel_reason' => $reason]);
+            $cancellation->wholeSale($sale, $reason, $this->mine->userId());
             if ($sale->plan !== null) {
                 $plans->prepare($sale->plan);
             }

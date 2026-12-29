@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 23:19
  *
  * @ Description: Rend l'argent d'une commande disponible pour la vendeuse, une seule fois.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -28,13 +34,13 @@ final class Release
     /** À appeler dans une transaction, commande verrouillée. */
     public function release(Order $order): void
     {
-        if ($order->released_at !== null) {
+        // Un problème signalé retient l'argent jusqu'à la décision
+        if ($order->released_at !== null || DB::table('claims')->where('order_id', $order->id)->whereIn('status', ['reported', 'to_decide'])->exists()) {
             return;
         }
         $order->update(['released_at' => now()]);
         // Notre part réelle : elle tient compte de ce que l'agrégateur a gardé en plus ou en moins
-        $ours = (int) DB::table('money_lines')->join('money_moves', 'money_moves.id', '=', 'move_id')->join('money_accounts', 'money_accounts.id', '=', 'account_id')
-            ->where('order_id', $order->id)->where('type', AccountType::CommissionPending->value)->sum('amount');
+        $ours = $this->ledger->ofOrder(AccountType::CommissionPending, $order->id);
         $shop = $order->sale->shop_id;
         $this->ledger->write(MoveReason::Delivery, 'delivery:'.$order->id, [
             [AccountType::ShopPending, $order->shop_amount, $shop], [AccountType::ShopAvailable, -$order->shop_amount, $shop],

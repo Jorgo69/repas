@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:45
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -29,6 +29,7 @@ use App\Modules\Places\Providers\PlacesServiceProvider;
 use App\Modules\Sales\Providers\SalesServiceProvider;
 use App\Modules\Shops\Providers\ShopsServiceProvider;
 use App\Modules\Team\Providers\TeamServiceProvider;
+use App\Modules\Trust\Providers\TrustServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Shared\Bus\BusServiceProvider;
 use App\Shared\SharedServiceProvider;
@@ -49,4 +50,5 @@ return [
     OrdersServiceProvider::class,
     PaymentsServiceProvider::class,
     PayoutsServiceProvider::class,
+    TrustServiceProvider::class,
 ];
