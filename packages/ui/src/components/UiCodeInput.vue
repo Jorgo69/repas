@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 21:09
   @ Description: Champ pour un code reçu par email ou SMS. Le téléphone le propose tout seul ; un code collé avec des espaces est accepté.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mardi 29 Décembre 2026 21:32
 -->
 <script setup lang="ts">
 import { computed } from 'vue'
@@ -14,9 +17,11 @@ const code = defineModel<string>({ default: '' })
 const text = computed({
   get: () => code.value,
   set: (typed: string) => {
-    code.value = typed.replace(/\D/g, '').slice(0, props.length)
+    // Gardé à part : relu tout de suite, le modèle donnerait encore l'ancienne valeur
+    const digits = typed.replace(/\D/g, '').slice(0, props.length)
+    code.value = digits
     // Le dernier chiffre suffit : pas de bouton à chercher
-    if (code.value.length === props.length) emit('complete', code.value)
+    if (digits.length === props.length) emit('complete', digits)
   },
 })
 </script>

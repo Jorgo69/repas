@@ -1,11 +1,36 @@
 <?php
 
-declare(strict_types=1);
+/**
+ * @ Author: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Create Time: Mardi 29 Décembre 2026 21:20
+ *
+ * @ Description: Tout ce qui se branche au démarrage : le commun, puis chaque module.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 21:32
+ */
 
+declare(strict_types=1);
+use App\Modules\Identity\Providers\IdentityServiceProvider;
+use App\Modules\Messages\Providers\MessagesServiceProvider;
+use App\Modules\Money\Providers\MoneyServiceProvider;
+use App\Modules\Team\Providers\TeamServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Shared\Bus\BusServiceProvider;
+use App\Shared\SharedServiceProvider;
 
 return [
     AppServiceProvider::class,
     BusServiceProvider::class,
+    SharedServiceProvider::class,
+    IdentityServiceProvider::class,
+    TeamServiceProvider::class,
+    MessagesServiceProvider::class,
+    MoneyServiceProvider::class,
 ];

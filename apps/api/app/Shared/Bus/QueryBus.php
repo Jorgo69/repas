@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:07
  *
  * @ Description: Confie chaque lecture à la classe qui la traite.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 21:32
  */
 
 declare(strict_types=1);
@@ -46,11 +52,14 @@ final class QueryBus
     {
         $queryClass = $query::class;
 
-        if (! isset($this->handlers[$queryClass])) {
+        // Sans association écrite, la classe voisine : Handlers\\…Handler
+        $handlerClass = $this->handlers[$queryClass] ?? str_replace('\\Queries\\', '\\Handlers\\', $queryClass).'Handler';
+        if (! class_exists($handlerClass)) {
             throw new RuntimeException("No handler registered for: {$queryClass}");
         }
 
-        $handler = $this->container->make($this->handlers[$queryClass]);
+        /** @var QueryHandler $handler */
+        $handler = $this->container->make($handlerClass);
 
         return $handler->handle($query);
     }

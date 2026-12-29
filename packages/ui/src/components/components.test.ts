@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 21:10
  * @ Description: Comportement des composants : un seul envoi, limites, erreurs annoncées, semaine.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mardi 29 Décembre 2026 21:32
  */
 
 import { flushPromises, mount } from '@vue/test-utils'
@@ -46,6 +49,12 @@ it('rend un nombre pour un prix et un numéro international', async () => {
 it('accepte un code collé avec des espaces et prévient quand il est complet', async () => {
   const code = mount(UiCodeInput)
   await code.get('input').setValue('482 716')
+  expect(code.emitted('complete')).toEqual([['482716']])
+})
+
+it('prévient dès le dernier chiffre quand le formulaire tient la valeur', async () => {
+  const code = mount(UiCodeInput, { props: { modelValue: '' } })
+  await code.get('input').setValue('482716')
   expect(code.emitted('complete')).toEqual([['482716']])
 })
 

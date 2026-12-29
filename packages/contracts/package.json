@@ -1,1 +1,19 @@
-{ "name": "@repas/contracts", "private": true, "type": "module", "exports": { ".": "./src/index.ts" }, "scripts": { "types": "vue-tsc --noEmit" } }
+{
+  "name": "@repas/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "types": "vue-tsc --noEmit",
+    "generate": "orval"
+  },
+  "devDependencies": {
+    "orval": "^8.57.0"
+  },
+  "dependencies": {
+    "@tanstack/vue-query": "^5.109.0",
+    "vue": "^3.5.48"
+  }
+}
