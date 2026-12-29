@@ -70,6 +70,7 @@ Table withdrawals {
   status varchar [not null, note: 'requested | taken | sent | cancelled | failed ; une seule demande ouverte par boutique']
   taken_by_staff_id uuid [ref: > staff_members.id]
   paid_from varchar [note: 'own_funds | aggregator']
+  send_cost bigint [note: 'coût réel pour nous']
   sent_reference varchar
   proof_file_id uuid [ref: > files.id]
   sent_at timestamptz
@@ -79,8 +80,9 @@ Table refunds {
   id uuid [pk]
   reference varchar [not null, unique]
   order_id uuid [not null, ref: > orders.id]
+  payment_id uuid [unique, ref: - payments.id, note: 'paiement tardif, double ou faux']
   claim_id uuid [ref: > claims.id]
-  cause varchar [not null, note: 'customer_cancel | shop_cancel | not_delivered | late_payment | double_payment | claim']
+  cause varchar [not null, note: 'customer_cancel | shop_cancel | not_delivered | late_payment | double_payment | wrong_payment | claim']
   payment_fee_kept bigint [not null, note: 'frais de paiement non rendus : annulation par le client']
   send_fee_amount bigint [not null, note: 'frais d envoi facturés au client ; réglage, 0 au départ']
   amount bigint [not null, note: 'somme réellement envoyée ; total par commande <= montant payé']
@@ -88,17 +90,19 @@ Table refunds {
   status varchar [not null, note: 'to_do | taken | sent | to_retry']
   taken_by_staff_id uuid [ref: > staff_members.id]
   paid_from varchar [note: 'own_funds | aggregator']
+  send_cost bigint [note: 'coût réel pour nous']
   sent_reference varchar
   proof_file_id uuid [ref: > files.id]
   sent_at timestamptz
+  failure_reason text
 }
 Table cash_checks {
   id uuid [pk]
-  checked_on date [not null, unique]
   expected_amount bigint [not null, note: 'solde calculé par Wadu']
   real_amount bigint [not null, note: 'solde lu chez l agrégateur']
   staff_id uuid [not null, ref: > staff_members.id]
-  comment text
+  comment text [note: 'obligatoire s il y a un écart']
+  created_at timestamptz [not null]
 }
 
 // ---------- 6. CONFIANCE ----------

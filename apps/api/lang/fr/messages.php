@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:28
+ * @ Modified time: Mardi 29 Décembre 2026 23:45
  */
 
 declare(strict_types=1);
@@ -38,5 +38,8 @@ return [
     'delivery_problem' => ['title' => 'Un problème de livraison', 'text' => ':courier n’a pas pu livrer :name (:reference).', 'action' => 'Voir la commande'],
     'call_wanted' => ['title' => ':name veut vous parler', 'text' => ':name demande que vous l’appeliez pour la commande :reference.', 'action' => 'Voir son numéro'],
     'orders_left' => ['title' => 'Des plats ne sont pas remis', 'text' => 'Il reste :count commande(s) sans remise. Entrez le code des clients, ou dites ce qui s’est passé.', 'action' => 'Voir les commandes'],
+    'withdrawal_sent' => ['title' => 'Votre argent est envoyé', 'text' => 'Nous avons envoyé :amount F au numéro qui finit par :last4. La preuve est dans « Mes gains ».', 'action' => 'Voir mes gains'],
+    'withdrawal_failed' => ['title' => 'Envoi impossible', 'text' => 'Votre argent n’a pas pu partir : :reason La somme est de nouveau disponible.', 'action' => 'Voir mes gains'],
+    'refund_sent' => ['title' => 'Vous êtes remboursé', 'text' => 'Nous vous avons envoyé :amount F pour la commande :reference.', 'action' => 'Voir ma commande'],
     'payment_to_return' => ['title' => 'Nous vous rendons votre argent', 'text' => 'Votre paiement de :amount F pour la commande :reference ne peut pas être servi. Notre équipe vous le rend, sans frais.', 'action' => 'Voir'],
 ];

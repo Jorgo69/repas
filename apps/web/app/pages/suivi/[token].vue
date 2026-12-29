@@ -5,11 +5,11 @@
   @ Description: Suivi d'une commande par son lien secret : payer, montrer le code, savoir où elle en est.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 23:28
+  @ Modified time: Mardi 29 Décembre 2026 23:45
 -->
 <script setup lang="ts">
 import { trackingCallRequest, trackingPaymentCheck, trackingPaymentsStore, trackingPosition, useAction, useTrackingShow } from '@repas/contracts'
-import { UiButton, UiCard, UiNotice, UiTimeline, showToast } from '@repas/ui'
+import { UiButton, UiCard, UiNotice, UiTimeline, showToast, money } from '@repas/ui'
 import type { Position } from '~/components/place/LocateButton.vue'
 
 const token = String(useRoute().params.token)
@@ -54,11 +54,12 @@ const callMe = useAction(async () => { await trackingCallRequest(token); await r
         <p class="text-center text-help text-soft">Vous avez déjà payé ? La page se met à jour toute seule.</p>
       </template>
       <template v-else-if="order.status === 'expired'">
-        <UiNotice v-if="order.payment_issue" tone="wait">Votre paiement est arrivé trop tard et il ne reste plus de plat. Notre équipe vous rend votre argent, sans frais.</UiNotice>
+        <UiNotice v-if="order.payment_issue" tone="wait">Votre paiement est arrivé trop tard et il ne reste plus de plat.</UiNotice>
         <template v-else><UiNotice tone="wait">Rien n’a été payé. Vos plats ne sont plus gardés.</UiNotice><UiButton block :pending="pay.pending.value" @click="pay.run()">Réessayer de payer</UiButton></template>
         <UiButton :href="`/vente/${order.sale_slug}`" variant="secondary" block>Revoir la vente</UiButton>
       </template>
-      <UiNotice v-if="order.payment_issue && order.status !== 'expired'" tone="wait">Un paiement de trop est arrivé. Notre équipe vous le rend, sans frais.</UiNotice>
+      <UiNotice v-if="order.payment_issue && order.status !== 'expired'" tone="wait">Un paiement de trop est arrivé.</UiNotice>
+      <UiNotice v-for="(refund, i) in order.refunds" :key="i" :tone="refund.is_sent ? 'ok' : 'wait'">{{ refund.is_sent ? `Nous vous avons rendu ${money(refund.amount)}.` : `Nous vous rendons ${money(refund.amount)} sur le numéro de la commande.` }}</UiNotice>
       <UiNotice v-if="pay.message.value" tone="error">{{ pay.message.value }}</UiNotice>
 
       <UiCard v-if="order.handover_code" class="grid justify-items-center gap-1 text-center">

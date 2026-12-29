@@ -5,7 +5,7 @@
  * @ Description: Adresses du back-office. Chaque page se télécharge à sa première ouverture et dit quels rôles elle demande.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 23:14
+ * @ Modified time: Mardi 29 Décembre 2026 23:45
  */
 
 import { createRouter, createWebHistory } from 'vue-router'
@@ -30,6 +30,10 @@ export const router = createRouter({
     { path: '/comptes', component: () => import('./pages/ShopReviewsPage.vue'), meta: { title: 'Comptes à valider', roles: ['verification'], menu: 10 } },
     { path: '/boutiques', component: () => import('./pages/ShopsPage.vue'), meta: { title: 'Boutiques', roles: ['verification', 'support'], menu: 20 } },
     { path: '/commandes', component: () => import('./pages/OrdersPage.vue'), meta: { title: 'Commandes', roles: ['support', 'finance'], menu: 30 } },
+    { path: '/remboursements', component: () => import('./pages/RefundsPage.vue'), meta: { title: 'Remboursements', roles: ['finance'], menu: 32 } },
+    { path: '/retraits', component: () => import('./pages/WithdrawalsPage.vue'), meta: { title: 'Retraits', roles: ['finance'], menu: 34 } },
+    { path: '/paiements', component: () => import('./pages/PaymentIssuesPage.vue'), meta: { title: 'Paiements à regarder', roles: ['finance'], menu: 36 } },
+    { path: '/caisse', component: () => import('./pages/CashPage.vue'), meta: { title: 'Caisse', roles: ['finance'], menu: 38 } },
     { path: '/a-verifier', component: () => import('./pages/ModerationPage.vue'), meta: { title: 'Contenus', roles: ['support'], menu: 40 } },
     { path: '/catalogue', component: () => import('./pages/CatalogPage.vue'), meta: { title: 'Catalogue', roles: ['catalog'], menu: 50 } },
     { path: '/villes', component: () => import('./pages/PlacesPage.vue'), meta: { title: 'Villes et livraison', roles: [], menu: 60 } },

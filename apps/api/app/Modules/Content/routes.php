@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:39
  *
  * @ Description: Adresses des photos, des signalements et du contrôle des contenus.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 23:45
  */
 
 declare(strict_types=1);
@@ -25,6 +31,7 @@ Route::middleware('auth:user')->group(function (): void {
 });
 Route::prefix('team')->name('team.')->middleware('auth:staff')->group(function (): void {
     Route::post('files', [FileController::class, 'storeForTeam'])->middleware('role:catalog')->name('files.store');
+    Route::post('proofs', [FileController::class, 'storeProof'])->middleware('role:finance')->name('proofs.store');
     Route::controller(ModerationController::class)->group(function (): void {
         Route::middleware('role:support')->group(function (): void {
             Route::get('moderation', 'index')->name('moderation.index');

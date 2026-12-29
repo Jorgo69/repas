@@ -554,6 +554,354 @@
                 }
             }
         },
+        "/team/cash": {
+            "get": {
+                "operationId": "team.cash.show",
+                "summary": "Situation, derniers contr\u00f4les et derniers mouvements",
+                "tags": [
+                    "Cash"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "now": {
+                                            "type": "object",
+                                            "properties": {
+                                                "aggregator": {
+                                                    "type": "integer"
+                                                },
+                                                "advanced": {
+                                                    "type": "integer"
+                                                },
+                                                "shops": {
+                                                    "type": "integer"
+                                                },
+                                                "refunds": {
+                                                    "type": "integer"
+                                                },
+                                                "ours_pending": {
+                                                    "type": "integer"
+                                                },
+                                                "ours": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "aggregator",
+                                                "advanced",
+                                                "shops",
+                                                "refunds",
+                                                "ours_pending",
+                                                "ours"
+                                            ]
+                                        },
+                                        "checks": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "at": {
+                                                        "type": "string"
+                                                    },
+                                                    "expected": {
+                                                        "type": "integer"
+                                                    },
+                                                    "real": {
+                                                        "type": "integer"
+                                                    },
+                                                    "staff": {
+                                                        "type": "string"
+                                                    },
+                                                    "comment": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "at",
+                                                    "expected",
+                                                    "real",
+                                                    "staff",
+                                                    "comment"
+                                                ]
+                                            }
+                                        },
+                                        "moves": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "at": {
+                                                        "type": "string"
+                                                    },
+                                                    "reason": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "payment",
+                                                            "delivery",
+                                                            "withdrawal_requested",
+                                                            "withdrawal_sent",
+                                                            "withdrawal_returned",
+                                                            "refund_due",
+                                                            "refund_sent",
+                                                            "own_funds_recovered",
+                                                            "correction"
+                                                        ]
+                                                    },
+                                                    "reference": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "aggregator": {
+                                                        "type": "integer"
+                                                    },
+                                                    "comment": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "at",
+                                                    "reason",
+                                                    "reference",
+                                                    "aggregator",
+                                                    "comment"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "now",
+                                        "checks",
+                                        "moves"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/cash-checks": {
+            "post": {
+                "operationId": "team.cash.check",
+                "summary": "Compare avec le solde lu chez l'agr\u00e9gateur. Un \u00e9cart demande une explication",
+                "tags": [
+                    "Cash"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "real_amount": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 100000000000
+                                    },
+                                    "comment": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "minLength": 3,
+                                        "maxLength": 500
+                                    }
+                                },
+                                "required": [
+                                    "real_amount"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "gap": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "gap"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/fund-recoveries": {
+            "post": {
+                "operationId": "team.cash.recover",
+                "summary": "Nos fonds avanc\u00e9s sont revenus de chez l'agr\u00e9gateur",
+                "tags": [
+                    "Cash"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "amount": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    },
+                                    "cost": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 100000
+                                    },
+                                    "reference": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 80
+                                    }
+                                },
+                                "required": [
+                                    "amount",
+                                    "cost",
+                                    "reference"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/money-corrections": {
+            "post": {
+                "operationId": "team.cash.correct",
+                "summary": "Corrige un \u00e9cart, avec sa raison. R\u00e9serv\u00e9 \u00e0 l'administrateur",
+                "tags": [
+                    "Cash"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "account": {
+                                        "type": "string",
+                                        "enum": [
+                                            "aggregator",
+                                            "own_funds"
+                                        ]
+                                    },
+                                    "amount": {
+                                        "type": "integer",
+                                        "minimum": -10000000,
+                                        "maximum": 10000000
+                                    },
+                                    "comment": {
+                                        "type": "string",
+                                        "minLength": 10,
+                                        "maxLength": 500
+                                    }
+                                },
+                                "required": [
+                                    "account",
+                                    "amount",
+                                    "comment"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/courier/{token}": {
             "get": {
                 "operationId": "courier.show",
@@ -1943,6 +2291,287 @@
                 }
             }
         },
+        "/my-shop/earnings": {
+            "get": {
+                "operationId": "my-shop.earnings.show",
+                "summary": "Mes gains",
+                "tags": [
+                    "Earnings"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "pending": {
+                                            "type": "integer"
+                                        },
+                                        "available": {
+                                            "type": "integer"
+                                        },
+                                        "requested": {
+                                            "type": "integer"
+                                        },
+                                        "min_amount": {
+                                            "type": "integer"
+                                        },
+                                        "fee_amount": {
+                                            "type": "integer"
+                                        },
+                                        "hours": {
+                                            "type": "integer"
+                                        },
+                                        "account": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "network": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "mtn",
+                                                        "moov",
+                                                        "celtiis"
+                                                    ]
+                                                },
+                                                "last4": {
+                                                    "type": "string"
+                                                },
+                                                "holder_name": {
+                                                    "type": "string"
+                                                },
+                                                "usable_from": {
+                                                    "type": "string"
+                                                },
+                                                "is_usable": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "network",
+                                                "last4",
+                                                "holder_name",
+                                                "usable_from",
+                                                "is_usable"
+                                            ]
+                                        },
+                                        "withdrawals": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "amount": {
+                                                        "type": "integer"
+                                                    },
+                                                    "fee_amount": {
+                                                        "type": "integer"
+                                                    },
+                                                    "net_amount": {
+                                                        "type": "integer"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "requested",
+                                                            "taken",
+                                                            "sent",
+                                                            "cancelled",
+                                                            "failed"
+                                                        ]
+                                                    },
+                                                    "failure_reason": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "sent_reference": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "proof_url": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "requested_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "sent_at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "reference",
+                                                    "amount",
+                                                    "fee_amount",
+                                                    "net_amount",
+                                                    "status",
+                                                    "failure_reason",
+                                                    "sent_reference",
+                                                    "proof_url",
+                                                    "requested_at",
+                                                    "sent_at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "pending",
+                                        "available",
+                                        "requested",
+                                        "min_amount",
+                                        "fee_amount",
+                                        "hours",
+                                        "account",
+                                        "withdrawals"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/withdrawals": {
+            "post": {
+                "operationId": "my-shop.withdrawals.store",
+                "summary": "Demande son argent",
+                "tags": [
+                    "Earnings"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "amount": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    }
+                                },
+                                "required": [
+                                    "amount"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "reference": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "reference"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/withdrawals/{id}/cancel": {
+            "post": {
+                "operationId": "my-shop.withdrawals.cancel",
+                "summary": "Annule sa demande, tant que l'\u00e9quipe ne l'a pas prise",
+                "tags": [
+                    "Earnings"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/private-files/{id}/{size}": {
             "get": {
                 "operationId": "files.private",
@@ -2186,6 +2815,85 @@
             "post": {
                 "operationId": "team.files.store",
                 "summary": "Photo d'un plat mod\u00e8le, par l'\u00e9quipe : nettoy\u00e9e, puis publi\u00e9e sans attendre",
+                "tags": [
+                    "File"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "file": {
+                                        "type": "string",
+                                        "format": "binary",
+                                        "contentMediaType": "application/octet-stream"
+                                    }
+                                },
+                                "required": [
+                                    "file"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "state": {
+                                            "type": "string",
+                                            "enum": [
+                                                "checking",
+                                                "published",
+                                                "held",
+                                                "refused"
+                                            ]
+                                        },
+                                        "reason": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "preview": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "state",
+                                        "reason",
+                                        "preview"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/proofs": {
+            "post": {
+                "operationId": "team.proofs.store",
+                "summary": "Preuve d'un envoi d'argent, par la finance : chiffr\u00e9e, jamais publique",
                 "tags": [
                     "File"
                 ],
@@ -3927,6 +4635,155 @@
                                 }
                             }
                         }
+                    }
+                }
+            }
+        },
+        "/team/payment-issues": {
+            "get": {
+                "operationId": "team.payment-issues.index",
+                "summary": "Paiements \u00e0 regarder. Ceux qui sont dus au client ont d\u00e9j\u00e0 leur remboursement",
+                "tags": [
+                    "PaymentIssue"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "provider_reference": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "order_reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "issue": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "late",
+                                                            "double",
+                                                            "amount",
+                                                            "fees"
+                                                        ]
+                                                    },
+                                                    "expected": {
+                                                        "type": "integer"
+                                                    },
+                                                    "debited": {
+                                                        "type": "integer"
+                                                    },
+                                                    "fee": {
+                                                        "type": "integer"
+                                                    },
+                                                    "at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "reference",
+                                                    "provider_reference",
+                                                    "order_reference",
+                                                    "issue",
+                                                    "expected",
+                                                    "debited",
+                                                    "fee",
+                                                    "at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/payment-issues/{id}/resolve": {
+            "post": {
+                "operationId": "team.payment-issues.resolve",
+                "summary": "C'est vu, avec une explication",
+                "tags": [
+                    "PaymentIssue"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
                     }
                 }
             }
@@ -8373,6 +9230,456 @@
                 }
             }
         },
+        "/team/withdrawals": {
+            "get": {
+                "operationId": "team.withdrawals.index",
+                "summary": "Retraits : \u00e0 faire d'abord, puis les derniers termin\u00e9s. Le num\u00e9ro entier n'appara\u00eet qu'\u00e0 qui a pris la demande",
+                "tags": [
+                    "TeamPayout"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "requested",
+                                                            "taken",
+                                                            "sent",
+                                                            "cancelled",
+                                                            "failed"
+                                                        ]
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "amount": {
+                                                        "type": "integer"
+                                                    },
+                                                    "fee_amount": {
+                                                        "type": "integer"
+                                                    },
+                                                    "net_amount": {
+                                                        "type": "integer"
+                                                    },
+                                                    "network": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "mtn",
+                                                            "moov",
+                                                            "celtiis"
+                                                        ]
+                                                    },
+                                                    "last4": {
+                                                        "type": "string"
+                                                    },
+                                                    "holder_name": {
+                                                        "type": "string"
+                                                    },
+                                                    "phone": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "is_mine": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "failure_reason": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "sent_reference": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "created_at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "reference",
+                                                    "status",
+                                                    "name",
+                                                    "amount",
+                                                    "fee_amount",
+                                                    "net_amount",
+                                                    "network",
+                                                    "last4",
+                                                    "holder_name",
+                                                    "phone",
+                                                    "is_mine",
+                                                    "failure_reason",
+                                                    "sent_reference",
+                                                    "created_at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/refunds": {
+            "get": {
+                "operationId": "team.refunds.index",
+                "summary": "Remboursements : \u00e0 faire d'abord. Le num\u00e9ro propos\u00e9 est celui de la commande",
+                "tags": [
+                    "TeamPayout"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "to_do",
+                                                            "taken",
+                                                            "sent",
+                                                            "to_retry"
+                                                        ]
+                                                    },
+                                                    "order_reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "cause": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "customer_cancel",
+                                                            "shop_cancel",
+                                                            "not_delivered",
+                                                            "late_payment",
+                                                            "double_payment",
+                                                            "wrong_payment",
+                                                            "claim"
+                                                        ]
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "amount": {
+                                                        "type": "integer"
+                                                    },
+                                                    "last4": {
+                                                        "type": "string"
+                                                    },
+                                                    "phone": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "is_mine": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "failure_reason": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "sent_reference": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "created_at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "reference",
+                                                    "status",
+                                                    "order_reference",
+                                                    "cause",
+                                                    "name",
+                                                    "amount",
+                                                    "last4",
+                                                    "phone",
+                                                    "is_mine",
+                                                    "failure_reason",
+                                                    "sent_reference",
+                                                    "created_at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/{kind}/{id}/take": {
+            "post": {
+                "operationId": "team.payouts.take",
+                "summary": "Prend une demande. Le premier la bloque pour les autres",
+                "tags": [
+                    "TeamPayout"
+                ],
+                "parameters": [
+                    {
+                        "name": "kind",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/{kind}/{id}/sent": {
+            "post": {
+                "operationId": "team.payouts.sent",
+                "summary": "Argent envoy\u00e9 : d'o\u00f9, sa r\u00e9f\u00e9rence, son vrai co\u00fbt et sa preuve",
+                "tags": [
+                    "TeamPayout"
+                ],
+                "parameters": [
+                    {
+                        "name": "kind",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "paid_from": {
+                                        "type": "string",
+                                        "enum": [
+                                            "own_funds",
+                                            "aggregator"
+                                        ]
+                                    },
+                                    "sent_reference": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 80
+                                    },
+                                    "proof_file_id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "send_cost": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 20000
+                                    }
+                                },
+                                "required": [
+                                    "paid_from",
+                                    "sent_reference",
+                                    "proof_file_id",
+                                    "send_cost"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/{kind}/{id}/failed": {
+            "post": {
+                "operationId": "team.payouts.failed",
+                "summary": "Envoi impossible, avec la raison",
+                "tags": [
+                    "TeamPayout"
+                ],
+                "parameters": [
+                    {
+                        "name": "kind",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/team/cities": {
             "get": {
                 "operationId": "team.cities.index",
@@ -9893,6 +11200,24 @@
                                                 null
                                             ]
                                         },
+                                        "refunds": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "amount": {
+                                                        "type": "integer"
+                                                    },
+                                                    "is_sent": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "amount",
+                                                    "is_sent"
+                                                ]
+                                            }
+                                        },
                                         "call_requested": {
                                             "type": "boolean"
                                         },
@@ -9932,6 +11257,7 @@
                                         "receiver_name",
                                         "customer_name",
                                         "payment_issue",
+                                        "refunds",
                                         "call_requested",
                                         "steps"
                                     ]

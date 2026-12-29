@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 23:11
  *
  * @ Description: Données d'essai inventées : 5 vendeuses validées, 30 plats composés et une vente ouverte chacune. Jamais en ligne.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 23:45
  */
 
 declare(strict_types=1);
@@ -20,6 +26,7 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Places\Models\City;
 use App\Modules\Places\Models\Landmark;
 use App\Modules\Sales\Models\Sale;
+use App\Modules\Shops\Models\PayoutAccount;
 use App\Modules\Shops\Models\Shop;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
@@ -47,6 +54,7 @@ final class DemoSeeder extends Seeder
             $number++;
             $user = User::query()->create(['name' => $name, 'phone' => "+229016100000{$number}", 'status' => 'active']);
             $shop = Shop::query()->create(['user_id' => $user->id, 'name' => $name, 'slug' => Str::slug($name), 'city_id' => $city->id, 'place_description' => 'Portail bleu, en face de la pharmacie', 'landmark_id' => $landmark->id, 'status' => 'approved']);
+            PayoutAccount::query()->create(['shop_id' => $shop->id, 'network' => 'mtn', 'phone_encrypted' => '+22901610000'.str_pad((string) $number, 2, '0', STR_PAD_LEFT), 'phone_last4' => str_pad((string) $number, 4, '0', STR_PAD_LEFT), 'holder_name' => 'Vendeuse d’essai', 'usable_from' => now()->subHour(), 'is_default' => true]);
             // Une vente ouverte, livrée dans trois et quatre jours, de 12 h à 15 h au Bénin
             $sale = Sale::query()->create(['shop_id' => $shop->id, 'slug' => "essai-{$number}", 'opens_at' => now()->subHour(), 'opened_at' => now()->subHour(), 'closes_at' => now()->addDays(2)->setTime(17, 0), 'allows_pickup' => true, 'allows_delivery' => true, 'status' => 'open']);
             foreach ([3, 4] as $days) {
