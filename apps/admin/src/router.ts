@@ -5,7 +5,7 @@
  * @ Description: Adresses du back-office. Chaque page se télécharge à sa première ouverture et dit quels rôles elle demande.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 21:32
+ * @ Modified time: Mardi 29 Décembre 2026 21:55
  */
 
 import { createRouter, createWebHistory } from 'vue-router'
@@ -27,6 +27,8 @@ export const router = createRouter({
   routes: [
     { path: '/connexion', component: () => import('./pages/LoginPage.vue'), meta: { title: 'Connexion', public: true } },
     { path: '/', component: () => import('./pages/HomePage.vue'), meta: { title: 'À faire', menu: 1 } },
+    { path: '/a-verifier', component: () => import('./pages/ModerationPage.vue'), meta: { title: 'Contenus', roles: ['support'], menu: 40 } },
+    { path: '/mots', component: () => import('./pages/TermsPage.vue'), meta: { title: 'Mots interdits', roles: [], menu: 70 } },
     { path: '/reglages', component: () => import('./pages/SettingsPage.vue'), meta: { title: 'Réglages', roles: [], menu: 80 } },
     { path: '/equipe', component: () => import('./pages/StaffPage.vue'), meta: { title: 'Équipe', roles: [], menu: 90 } },
     { path: '/journal', component: () => import('./pages/AuditPage.vue'), meta: { title: 'Journal', roles: [], menu: 95 } },

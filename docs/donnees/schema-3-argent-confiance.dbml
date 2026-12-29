@@ -176,20 +176,20 @@ Table messages_sent {
   unique_key varchar [not null, unique, note: 'jamais deux fois le même message']
 }
 Table files {
-  id uuid [pk]
-  path varchar [not null]
-  pending_source_path varchar [note: 'original privé, effacé quand les tailles sont prêtes (21)']
+  id uuid [pk, note: 'donne aussi son emplacement : photos/{id}/{taille}.webp']
+  purpose varchar [not null, note: 'dish | shop | identity | claim | proof']
+  visibility varchar [not null, note: 'public | private ; une image privée est chiffrée']
   review_state varchar [not null, note: 'checking | published | held | refused ; non public = published']
-  fingerprint varchar [note: 'empreinte de l image : copie ou retour d une photo retirée']
-  visibility varchar [not null, note: 'public | private']
-  mime_type varchar [not null]
+  user_id uuid [ref: > users.id, note: 'vide : équipe ou visiteur']
+  fingerprint bigint [note: 'empreinte de l image : copie ou retour d une photo retirée']
+  refusal_reason varchar [note: 'montrée à l auteur']
   size_bytes int [not null]
 }
 
 // ---------- 8. CONTRÔLE DES CONTENUS (21) ----------
 Table moderation_items {
   id uuid [pk]
-  subject_type varchar [not null, note: 'shop | dish | file | rating']
+  subject_type varchar [not null, note: 'shop | dish | file | rating | person']
   subject_id uuid [not null]
   score smallint [not null, note: '0 à 100']
   signals jsonb [not null, note: 'contact, qr_code, nudity, duplicate, word, reported, analysis_failed ; jamais le texte']

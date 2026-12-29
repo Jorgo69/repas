@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: Exige X-Device-Id et X-Request-Id sur chaque appel, et les fait suivre dans les journaux et les tâches de fond (décision 19).
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 21:55
  */
 
 declare(strict_types=1);
@@ -25,8 +31,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 final class IdentifyCall
 {
-    /** Adresses appelées par des services qui ne connaissent pas nos en-têtes. */
-    private const WITHOUT_HEADERS = ['v1/health', 'v1/webhooks/*'];
+    /** Adresses appelées sans nos en-têtes : services extérieurs, et balise image d'une page. */
+    private const WITHOUT_HEADERS = ['v1/health', 'v1/webhooks/*', 'v1/private-files/*'];
 
     /**
      * Vérifie les identifiants avant tout traitement.

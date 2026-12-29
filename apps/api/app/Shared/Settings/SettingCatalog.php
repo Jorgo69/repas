@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: La liste des réglages du métier, avec leur valeur de départ, leur nom affiché et leurs limites (décision 10).
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 21:55
  */
 
 declare(strict_types=1);
@@ -45,6 +51,9 @@ final class SettingCatalog
             'claim_answer_hours' => $int('Confiance', 'Délai de réponse de la vendeuse', 12, 1, 72, 'h'),
             'help_answer_hours' => $int('Confiance', 'Délai de réponse annoncé pour l’aide', 4, 1, 72, 'h'),
             'reports_before_hiding' => $int('Confiance', 'Signalements avant de masquer', 3, 1, 50, ''),
+            'photo_max_mb' => $int('Contenus', 'Poids maximum d’une photo', 5, 1, 20, 'Mo'),
+            'nudity_hold_score' => $int('Contenus', 'Doute de nudité à partir duquel l’équipe vérifie', 75, 1, 100, ''),
+            'contact_attempts_before_alert' => $int('Contenus', 'Essais de coordonnées en 24 h avant de prévenir l’équipe', 3, 1, 50, ''),
             'gps_keep_days' => $int('Données', 'Garde des positions après la remise', 30, 1, 365, 'j'),
             'request_key_hours' => $int('Données', 'Garde des clés « une seule fois »', 48, 24, 168, 'h'),
         ];
