@@ -68,6 +68,7 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `POST /identity` | envoie sa pièce |
 | `POST /payout-accounts` | ajoute un numéro de retrait |
 | `POST /files` · `GET /files/{id}` | envoie une photo · suit son contrôle |
+| `GET /private-files/{id}/{taille}` | image fermée, par un lien signé de 10 minutes |
 | `GET /dish-templates` · `POST /category-proposals` | plats modèles · catégorie manquante |
 | `GET, POST, PATCH /dishes` | plats et options |
 | `GET, PUT /delivery-prices` · `DELETE /delivery-prices` | ses prix de livraison · revenir à nos modèles |
@@ -110,6 +111,7 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `GET /orders` · `GET /claims` · `POST /claims/{id}/decision` | support |
 | `GET /help-requests` · `POST …/{id}/answer` | support |
 | `POST /dishes/{id}/hide` · `POST /ratings/{id}/hide` | support |
+| `POST /files` | catalogue : photo d'un plat modèle, publiée sans attendre |
 | `GET /moderation` · `POST …/{id}/decision` | support : photos et textes à vérifier |
 | `GET, POST, PATCH /blocked-terms` · `POST /blocked-terms/test` | administrateur : mots interdits · essayer un texte |
 | `GET, POST, PATCH /categories` · `dish-templates` | catalogue |

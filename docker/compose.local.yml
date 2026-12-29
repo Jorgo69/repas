@@ -2,6 +2,9 @@
 # @ Create Time: Mardi 29 Décembre 2026
 # @ Description: Environnement local : API, tâches de fond, PostgreSQL, Redis et faux email.
 #   Ports en 57xxx, ouverts sur ce poste seulement, pour ne gêner aucun autre projet.
+# @ Modified by: Ibra Le Jorgo
+# @ Email: ibralejorgo@gmail.com
+# @ Modified time: Mardi 29 Décembre 2026 21:55
 name: repas
 
 x-api: &api
@@ -23,8 +26,17 @@ services:
   # Envois d'emails, photos et autres tâches de fond
   horizon:
     <<: *api
+    networks: [default, interne]
     command: ["php", "artisan", "horizon"]
     healthcheck: { disable: true }
+
+  # Lit les photos : numéro, QR code, nudité. Aucun port ouvert, aucun secret
+  analyse:
+    image: repas-analyse:dev
+    build: { context: ../services/analyse }
+    mem_limit: 1536m
+    # Aucun accès à Internet : les photos ne sortent pas
+    networks: [interne]
 
   # Ouvre et ferme les ventes à l'heure
   scheduler:
@@ -61,6 +73,9 @@ services:
   mail:
     image: axllent/mailpit:latest
     ports: ["127.0.0.1:57025:8025"]
+
+networks:
+  interne: { internal: true }
 
 volumes:
   postgres_data:

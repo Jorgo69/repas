@@ -2,6 +2,9 @@
 # @ Email: ibralejorgo@gmail.com
 # @ Create Time: Mardi 29 Décembre 2026 21:06
 # @ Description: Contrôles faits par GitHub sur chaque PR, puis sur chaque branche permanente.
+# @ Modified by: Ibra Le Jorgo
+# @ Email: ibralejorgo@gmail.com
+# @ Modified time: Mardi 29 Décembre 2026 21:55
 name: CI
 on:
   pull_request:
@@ -54,3 +57,11 @@ jobs:
       - run: docker compose -f docker/compose.local.yml exec -T api vendor/bin/pint --test
       - run: docker compose -f docker/compose.local.yml exec -T api vendor/bin/phpstan analyse --no-progress --memory-limit=1G
       - run: docker compose -f docker/compose.local.yml exec -T api vendor/bin/pest --coverage --min=80
+
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t repas-analyse:dev services/analyse
+      - run: docker run --rm repas-analyse:dev npm test

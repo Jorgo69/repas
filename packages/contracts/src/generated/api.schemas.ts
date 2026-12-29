@@ -16,6 +16,15 @@ export const Role = {
   catalog: 'catalog',
 } as const;
 
+export type TermLevel = typeof TermLevel[keyof typeof TermLevel];
+
+
+export const TermLevel = {
+  refuse: 'refuse',
+  hold: 'hold',
+  note: 'note',
+} as const;
+
 /**
  * A detailed description of each field that failed validation.
  */
@@ -154,6 +163,223 @@ export type TeamAuditLogsIndex200 = {
   data: TeamAuditLogsIndex200DataItem[];
   /** @nullable */
   next: string | null;
+};
+
+export type FilesStoreBodyPurpose = typeof FilesStoreBodyPurpose[keyof typeof FilesStoreBodyPurpose];
+
+
+export const FilesStoreBodyPurpose = {
+  dish: 'dish',
+  shop: 'shop',
+  identity: 'identity',
+  proof: 'proof',
+} as const;
+
+export type FilesStoreBody = {
+  file: Blob | File;
+  purpose: FilesStoreBodyPurpose;
+};
+
+export type FilesStore429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type FilesShow200State = typeof FilesShow200State[keyof typeof FilesShow200State];
+
+
+export const FilesShow200State = {
+  checking: 'checking',
+  published: 'published',
+  held: 'held',
+  refused: 'refused',
+} as const;
+
+export type FilesShow200 = {
+  id: string;
+  state: FilesShow200State;
+  /** @nullable */
+  reason: string | null;
+  /** @nullable */
+  preview: string | null;
+};
+
+export type TeamFilesStoreBody = {
+  file: Blob | File;
+};
+
+export type TeamModerationIndex200DataItemType = typeof TeamModerationIndex200DataItemType[keyof typeof TeamModerationIndex200DataItemType];
+
+
+export const TeamModerationIndex200DataItemType = {
+  shop: 'shop',
+  dish: 'dish',
+  file: 'file',
+  rating: 'rating',
+  person: 'person',
+} as const;
+
+export type TeamModerationIndex200DataItemReportsItem = {
+  reason: string;
+  /** @nullable */
+  comment: string | null;
+};
+
+export type TeamModerationIndex200DataItem = {
+  id: string;
+  type: TeamModerationIndex200DataItemType;
+  subject_id: string;
+  signals: string[];
+  at: string;
+  title: string;
+  /** @nullable */
+  text: string | null;
+  /** @nullable */
+  photo: string | null;
+  reports: TeamModerationIndex200DataItemReportsItem[];
+};
+
+export type TeamModerationIndex200 = {
+  total: number;
+  data: TeamModerationIndex200DataItem[];
+};
+
+export type TeamModerationDecideBodyDecision = typeof TeamModerationDecideBodyDecision[keyof typeof TeamModerationDecideBodyDecision];
+
+
+export const TeamModerationDecideBodyDecision = {
+  accept: 'accept',
+  remove: 'remove',
+} as const;
+
+export type TeamModerationDecideBody = {
+  decision: TeamModerationDecideBodyDecision;
+  /**
+     * @minLength 3
+     * @maxLength 200
+     * @nullable
+     */
+  reason?: string | null;
+};
+
+export type TeamModerationDecide200 = {
+  saved: boolean;
+};
+
+export type TeamBlockedTermsIndex200DataItemLevel = typeof TeamBlockedTermsIndex200DataItemLevel[keyof typeof TeamBlockedTermsIndex200DataItemLevel];
+
+
+export const TeamBlockedTermsIndex200DataItemLevel = {
+  refuse: 'refuse',
+  hold: 'hold',
+  note: 'note',
+} as const;
+
+export type TeamBlockedTermsIndex200DataItem = {
+  id: string;
+  term: string;
+  /** @nullable */
+  language: string | null;
+  level: TeamBlockedTermsIndex200DataItemLevel;
+  is_active: boolean;
+};
+
+export type TeamBlockedTermsIndex200 = {
+  data: TeamBlockedTermsIndex200DataItem[];
+};
+
+export type TeamBlockedTermsStoreBody = {
+  /**
+     * @minLength 2
+     * @maxLength 60
+     */
+  term: string;
+  /**
+     * @maxLength 20
+     * @nullable
+     */
+  language?: string | null;
+  level: TermLevel;
+};
+
+export type TeamBlockedTermsUpdateBody = {
+  level?: TermLevel;
+  is_active?: boolean;
+};
+
+export type TeamBlockedTermsUpdate200 = {
+  saved: boolean;
+};
+
+export type TeamBlockedTermsTestBody = {
+  /** @maxLength 1000 */
+  text: string;
+};
+
+/**
+ * @nullable
+ */
+export type TeamBlockedTermsTest200Contact = typeof TeamBlockedTermsTest200Contact[keyof typeof TeamBlockedTermsTest200Contact] | null;
+
+
+export const TeamBlockedTermsTest200Contact = {
+  phone: 'phone',
+  email: 'email',
+  link: 'link',
+} as const;
+
+/**
+ * @nullable
+ */
+export type TeamBlockedTermsTest200Level = typeof TeamBlockedTermsTest200Level[keyof typeof TeamBlockedTermsTest200Level] | null;
+
+
+export const TeamBlockedTermsTest200Level = {
+  refuse: 'refuse',
+  hold: 'hold',
+  note: 'note',
+} as const;
+
+export type TeamBlockedTermsTest200 = {
+  /** @nullable */
+  contact: TeamBlockedTermsTest200Contact;
+  /** @nullable */
+  level: TeamBlockedTermsTest200Level;
+};
+
+export type ReportsStoreBodyType = typeof ReportsStoreBodyType[keyof typeof ReportsStoreBodyType];
+
+
+export const ReportsStoreBodyType = {
+  shop: 'shop',
+  dish: 'dish',
+  rating: 'rating',
+} as const;
+
+export type ReportsStoreBodyReason = typeof ReportsStoreBodyReason[keyof typeof ReportsStoreBodyReason];
+
+
+export const ReportsStoreBodyReason = {
+  contact: 'contact',
+  fake: 'fake',
+  offensive: 'offensive',
+  other: 'other',
+} as const;
+
+export type ReportsStoreBody = {
+  type: ReportsStoreBodyType;
+  id: string;
+  reason: ReportsStoreBodyReason;
+  /**
+     * @maxLength 300
+     * @nullable
+     */
+  comment?: string | null;
+};
+
+export type ReportsStore429 = {
+  /** Error overview. */
+  message: string;
 };
 
 export type LoginCodesStoreBody = {

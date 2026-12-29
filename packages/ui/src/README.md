@@ -10,6 +10,7 @@ Code des composants.
 | `index.ts` | Porte d'entrée des composants communs. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `money.ts` | Écrit et lit les montants en francs CFA : toujours des entiers, sans centimes. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `phone.ts` | Numéros de téléphone : vérification et écriture. Le Bénin est le pays par défaut. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `shrink.ts` | Réduit une photo sur le téléphone avant l'envoi : moins de données et moins d'attente. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `states.ts` | Les états d'une commande, d'un compte et d'un retrait : leur mot, leur couleur et leur icône, à un seul endroit. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `style.css` | Jetons de couleur et de texte communs, en clair et en sombre. Aucun écran n'écrit une couleur en dur. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `theme.ts` | Thème clair ou sombre : suit le téléphone, sauf si la personne a choisi. | Ibra Le Jorgo | 29 Décembre 2026 |

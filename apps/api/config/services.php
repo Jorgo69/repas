@@ -37,4 +37,7 @@ return [
         ],
     ],
 
+    // Service interne qui lit les photos
+    'analyse' => ['url' => env('ANALYSE_URL', 'http://analyse:8090')],
+
 ];

@@ -1,0 +1,13 @@
+{
+  "refused": [
+    "0197112233", "Appelez le 01 97 11 22 33", "+229 01 97 11 22 33", "97.11.22.33", "97-11-22-33", "01 / 97 / 11 / 22 / 33",
+    "O1 97 II 22 33", "0️⃣1️⃣9️⃣7️⃣1️⃣1️⃣2️⃣2️⃣3️⃣3️⃣", "٠١٩٧١١٢٢٣٣", "zéro un quatre-vingt-dix-sept onze vingt-deux trente-trois",
+    "zéro un neuf sept un un deux deux trois trois", "0197112233 F", "afi@gmail.com", "afi arobase gmail point com", "afi (at) gmail (dot) com",
+    "wa.me/22997112233", "https://exemple.com", "instagram.com/afi", "97 11 22 33 après 18h", "Riz à 1000 F, 01 97 11 22 33"
+  ],
+  "allowed": [
+    "Riz au gras avec poisson", "1 000 F la portion", "Portions à 500, 1000 et 1500", "500 1000 1500 2000", "500 / 1000 / 1500", "12 500 F CFA",
+    "Prêt à 12h30, livré de 13:00 à 14:15", "Samedi 02/01/2027", "Deux morceaux de viande, trois ignames", "Un plat pour quatre à cinq personnes",
+    "Lot de 24 bouteilles de 50 cl", "Commande AB12-3456", "Fermé le 25 et le 31", "Le plat à 1000 et l'autre à 2500, 30 portions", "Ouvert depuis 2019", ""
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@repas/analyse",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0",
+    "buffer": "^6.0.3",
+    "nsfwjs": "4.4.0",
+    "sharp": "0.34.5",
+    "@gutenye/ocr-node": "1.4.9"
+  },
+  "overrides": {
+    "onnxruntime-node": "1.22.0"
+  }
+}

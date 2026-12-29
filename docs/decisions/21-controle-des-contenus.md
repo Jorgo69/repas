@@ -51,12 +51,18 @@ flowchart TD
 
 ## L'humain tranche
 - Les premières photos sont vues par l'équipe pendant la validation du compte ([décision 14](14-validation-des-vendeurs.md)).
-- Tout le monde peut signaler un plat, une boutique ou un avis. À 3 signalements d'appareils et de numéros différents, il est masqué en attendant l'équipe.
+- Tout le monde peut signaler un plat, une boutique ou un avis. À 3 signalements de comptes différents, il est masqué en attendant l'équipe. Un signalement sans compte part aussi à l'équipe, mais ne masque rien : un appareil s'invente.
 - À 3 essais de coordonnées en 24 h, l'équipe est prévenue. La trace ne garde jamais le texte refusé.
 - L'auteur reçoit toujours la raison. Tous les seuils sont réglables.
 
 ## Outils
-libvips (nettoyage), Tesseract (texte dans l'image), zbar (QR codes), un modèle libre pour la nudité et la violence, à choisir en vérifiant sa licence. Tout tourne chez nous, sans abonnement, dans un service séparé. Estimation : 300 à 500 Mo de mémoire et 1 à 2 s par image ; à mesurer.
+- libvips : nettoyage et tailles.
+- PaddleOCR (Apache 2.0) : texte posé sur la photo. Tesseract, prévu d'abord, a lu 1 numéro sur 5 dans nos essais ; PaddleOCR, 5 sur 5.
+- zbar : QR codes. nsfwjs (MIT) : nudité.
+
+Tout tourne chez nous, sans abonnement, dans un service séparé (`services/analyse`) qui n'a pas accès à Internet. Mesuré sur le poste : 370 Mo de mémoire, 5 à 6 s par photo, en arrière-plan.
+
+**À régler avant l'ouverture :** le seuil de nudité (75 sur 100) sur de vraies photos de plats. La violence n'est pas détectée : les signalements et l'équipe s'en chargent.
 
 **Raison :** un numéro sur une photo fait payer hors de Wadu, sans protection pour personne.
 

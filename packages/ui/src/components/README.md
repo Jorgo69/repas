@@ -19,6 +19,7 @@ Un fichier par composant, préfixe `Ui`. Tous se voient sur la page `/design-sys
 | `UiNotice.vue` | Message dans la page : information, réussite, attente ou erreur. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiPhoneInput.vue` | Champ pour un numéro de téléphone du Bénin. Rend le numéro international, ou une valeur vide tant qu'il est incomplet. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiPhoto.vue` | Photo d'un plat ou d'une boutique : le téléphone choisit la plus petite taille utile. Sans photo, une place neutre. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `UiPhotoPicker.vue` | Choisit une photo, la montre tout de suite, l'envoie, puis dit si elle est acceptée. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiPill.vue` | Pastille d'état : un mot et une icône, jamais une couleur seule. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiSegmented.vue` | Choix entre deux ou trois vues voisines, comme « Samedi / Dimanche ». | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiSelect.vue` | Liste de choix qui s'ouvre en bas de l'écran, avec de grandes lignes faciles à toucher. | Ibra Le Jorgo | 29 Décembre 2026 |
