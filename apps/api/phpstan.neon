@@ -1,0 +1,7 @@
+# Analyse du code sans l'exécuter
+includes:
+    - vendor/larastan/larastan/extension.neon
+parameters:
+    level: 8
+    paths: [app, bootstrap/app.php, database, routes]
+    tmpDir: storage/framework/cache/phpstan

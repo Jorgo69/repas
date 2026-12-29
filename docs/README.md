@@ -10,6 +10,7 @@ Documents de cadrage du projet.
 | `parcours/` | Ce que chacun voit et fait, avec diagrammes | 2026-12-29 |
 | `donnees/` | Schéma des données et exemple d'argent | 2026-12-29 |
 | `plan-general.md` | Plan de construction complet, lot par lot | 2026-12-29 |
+| `choix-en-cours.md` | Choix faits pendant la construction | Ibra Le Jorgo | 2026-12-29 |
 | `design-system.md` | Couleurs, textes, composants | 2026-12-29 |
 | `system-design.md` | Échanges, paiement, pannes, sécurité | 2026-12-29 |
 | `api-design.md` | Appels, droits, erreurs | 2026-12-29 |

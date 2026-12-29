@@ -1,0 +1,36 @@
+{
+  "name": "repas",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/web",
+    "apps/admin",
+    "e2e"
+  ],
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "demarrer": "bash scripts/demarrer.sh",
+    "controles": "bash scripts/controles.sh",
+    "readmes": "node scripts/readmes.mjs",
+    "lint": "eslint . --max-warnings 0",
+    "types": "npm run types --workspaces --if-present",
+    "test": "vitest run --maxWorkers=2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2",
+    "vue-eslint-parser": "^10.5.1",
+    "vue-tsc": "^3.4.5"
+  }
+}

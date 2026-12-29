@@ -1,0 +1,11 @@
+/**
+ * @ Author: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Create Time: Mardi 29 Décembre 2026 21:06
+ * @ Description: Jetons de couleur communs, en clair et en sombre. Aucun écran n'écrit une couleur en dur.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+}

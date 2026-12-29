@@ -1,0 +1,23 @@
+{
+  "name": "@repas/admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3001 --strictPort",
+    "build": "vite build",
+    "types": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@repas/contracts": "*",
+    "@repas/ui": "*",
+    "@tanstack/vue-query": "^5.109.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}

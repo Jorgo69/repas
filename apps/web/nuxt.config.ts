@@ -1,0 +1,22 @@
+/**
+ * @ Author: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Create Time: Mardi 29 Décembre 2026 21:06
+ * @ Description: Site public, espace client, espace vendeuse et espace livreur. Les pages publiques sont rendues sur le serveur, pour Google et les aperçus WhatsApp.
+ */
+
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineNuxtConfig({
+  compatibilityDate: '2026-12-01',
+  devtools: { enabled: false },
+  telemetry: false,
+  css: ['~/assets/main.css'],
+  vite: { plugins: [tailwindcss()] },
+  app: { head: { htmlAttrs: { lang: 'fr' }, viewport: 'width=device-width, initial-scale=1, viewport-fit=cover' } },
+  runtimeConfig: {
+    // Adresse de l'API vue depuis le serveur (NUXT_API_URL), puis depuis le navigateur (NUXT_PUBLIC_API_URL)
+    apiUrl: 'http://localhost:57080',
+    public: { apiUrl: 'http://localhost:57080', appName: 'Wadu' },
+  },
+})

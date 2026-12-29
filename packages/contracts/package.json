@@ -1,0 +1,1 @@
+{ "name": "@repas/contracts", "private": true, "type": "module", "exports": { ".": "./src/index.ts" }, "scripts": { "types": "vue-tsc --noEmit" } }

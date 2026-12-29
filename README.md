@@ -1,23 +1,44 @@
-# Wadu (nom de travail, réglable)
+# Wadu
 
-Plateforme web de mise en relation entre des clients et des vendeurs de mets (cuisiniers, vendeuses qui prennent aujourd'hui leurs commandes par statut WhatsApp).
+Plateforme béninoise où l'on commande, à l'avance ou pour tout de suite, des plats faits maison auprès de vendeuses indépendantes. « Wadu » est un nom de travail, réglable.
 
 **Phase actuelle : construction, lot par lot. Voir le [plan général](docs/plan-general.md).**
 
-| Fichier | Rôle | Date |
-|---|---|---|
-| `docs/vision.md` | Ce qu'on construit, pour qui, et pourquoi | 2026-12-29 |
-| `docs/infos-utilisateurs.md` | Textes en français facile pour clients et vendeurs | 2026-12-29 |
-| `docs/principes-ux.md` | Lois UX et règles d'écran | 2026-12-29 |
-| `docs/parcours/` | Parcours de chaque personne, avec diagrammes | 2026-12-29 |
-| `docs/donnees/` | Schéma des données et exemple d'argent | 2026-12-29 |
-| `docs/plan-general.md` | Plan de construction complet, lot par lot | 2026-12-29 |
-| `docs/design-system.md` | Couleurs, textes, composants | 2026-12-29 |
-| `maquettes/` | Écrans cliquables, à ouvrir dans un navigateur | 2026-12-29 |
-| `docs/system-design.md` | Échanges, paiement, pannes, sécurité | 2026-12-29 |
-| `docs/api-design.md` | Appels, droits, erreurs | 2026-12-29 |
-| `docs/decisions/` | Ce qui est tranché, numéroté | 2026-12-29 |
+## Démarrer
+Il faut Docker et Node 22.22 ou plus.
 
-## Historique
-- 2026-12-29 : création du dossier, vision initiale et liste des questions.
-- 2026-12-29 : conception validée : 21 décisions, 4 parcours, schéma, design system, maquettes, system design, API, découpage.
+```bash
+npm run demarrer
+```
+
+| Adresse | Quoi |
+|---|---|
+| http://localhost:3000 | site : public, client, vendeuse, livreur |
+| http://localhost:3001 | back-office |
+| http://localhost:57080 | API |
+| http://localhost:57025 | emails reçus en local, jamais envoyés |
+
+## Vérifier
+```bash
+npm run controles
+```
+
+Une fois après avoir copié le dépôt : `git config core.hooksPath .githooks`.
+
+## Dossiers
+
+| Dossier | Rôle |
+|---|---|
+| `apps/api` | API Laravel : tout le métier |
+| `apps/web` | site Nuxt |
+| `apps/admin` | back-office, en Vue seul |
+| `packages/ui` | composants et couleurs communs |
+| `packages/contracts` | appels à l'API, générés |
+| `docker` | environnement local et images |
+| `scripts` | commandes du projet |
+| `e2e` | parcours joués dans un vrai navigateur |
+| `docs` | décisions, parcours, schéma, design, plan |
+| `maquettes` | écrans dessinés avant le code |
+
+## Branches
+`dev`, `staging` et `main` sont permanentes. Tout passe par une branche dédiée, puis une PR vers `dev`.
