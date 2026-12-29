@@ -2859,6 +2859,464 @@
                 }
             }
         },
+        "/orders": {
+            "post": {
+                "operationId": "orders.store",
+                "summary": "Commande et r\u00e9serve les plats, sans compte. Le total est recalcul\u00e9 ici",
+                "tags": [
+                    "Order"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "sale_slug": {
+                                        "type": "string",
+                                        "maxLength": 90
+                                    },
+                                    "slot_id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "mode": {
+                                        "type": "string",
+                                        "enum": [
+                                            "pickup",
+                                            "delivery"
+                                        ]
+                                    },
+                                    "expected_total": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ]
+                                    },
+                                    "accept_terms": {
+                                        "enum": [
+                                            "yes",
+                                            "on",
+                                            "1",
+                                            1,
+                                            "true",
+                                            true
+                                        ]
+                                    },
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "sale_dish_id": {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                },
+                                                "quantity": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 100
+                                                },
+                                                "option_ids": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string",
+                                                        "format": "uuid"
+                                                    },
+                                                    "maxItems": 60
+                                                }
+                                            },
+                                            "required": [
+                                                "sale_dish_id",
+                                                "quantity"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 30
+                                    },
+                                    "place": {
+                                        "type": [
+                                            "object",
+                                            "null"
+                                        ],
+                                        "properties": {
+                                            "description": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ],
+                                                "minLength": 3,
+                                                "maxLength": 300
+                                            },
+                                            "landmark_id": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ],
+                                                "format": "uuid"
+                                            },
+                                            "latitude": {
+                                                "type": [
+                                                    "number",
+                                                    "null"
+                                                ],
+                                                "minimum": 6,
+                                                "maximum": 13
+                                            },
+                                            "longitude": {
+                                                "type": [
+                                                    "number",
+                                                    "null"
+                                                ],
+                                                "minimum": 0.5,
+                                                "maximum": 4
+                                            }
+                                        }
+                                    },
+                                    "customer": {
+                                        "type": "object",
+                                        "properties": {
+                                            "name": {
+                                                "type": "string",
+                                                "minLength": 2,
+                                                "maxLength": 80
+                                            },
+                                            "phone": {
+                                                "type": "string",
+                                                "maxLength": 30
+                                            },
+                                            "email": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ],
+                                                "maxLength": 120
+                                            }
+                                        },
+                                        "required": [
+                                            "name",
+                                            "phone"
+                                        ]
+                                    },
+                                    "receiver": {
+                                        "type": [
+                                            "object",
+                                            "null"
+                                        ],
+                                        "properties": {
+                                            "name": {
+                                                "type": "string",
+                                                "minLength": 2,
+                                                "maxLength": 80
+                                            },
+                                            "phone": {
+                                                "type": "string",
+                                                "maxLength": 30
+                                            }
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "sale_slug",
+                                    "slot_id",
+                                    "mode",
+                                    "items",
+                                    "customer"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "reference": {
+                                            "type": "string"
+                                        },
+                                        "tracking_token": {
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "to_pay"
+                                        },
+                                        "reserved_until": {
+                                            "type": "string"
+                                        },
+                                        "amounts": {
+                                            "type": "object",
+                                            "properties": {
+                                                "dishes": {
+                                                    "type": "integer"
+                                                },
+                                                "delivery": {
+                                                    "type": "integer"
+                                                },
+                                                "payment_fee": {
+                                                    "type": "integer"
+                                                },
+                                                "total": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "dishes",
+                                                "delivery",
+                                                "payment_fee",
+                                                "total"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "reference",
+                                        "tracking_token",
+                                        "status",
+                                        "reserved_until",
+                                        "amounts"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/me/orders": {
+            "get": {
+                "operationId": "me.orders.index",
+                "summary": "Mes commandes, y compris celles pass\u00e9es sans compte avec mon num\u00e9ro ou mon email",
+                "tags": [
+                    "Order"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "token": {
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "to_pay",
+                                                            "expired",
+                                                            "paid",
+                                                            "preparing",
+                                                            "on_the_way",
+                                                            "ready_for_pickup",
+                                                            "delivered",
+                                                            "customer_absent",
+                                                            "cancelled"
+                                                        ]
+                                                    },
+                                                    "shop_name": {
+                                                        "type": "string"
+                                                    },
+                                                    "summary": {
+                                                        "type": "string"
+                                                    },
+                                                    "total": {
+                                                        "type": "integer"
+                                                    },
+                                                    "slot_starts_at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "reference",
+                                                    "token",
+                                                    "status",
+                                                    "shop_name",
+                                                    "summary",
+                                                    "total",
+                                                    "slot_starts_at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/tracking/{token}/payments": {
+            "post": {
+                "operationId": "tracking.payments.store",
+                "summary": "Lance ou relance le paiement. Sans adresse : la commande est d\u00e9j\u00e0 pay\u00e9e",
+                "tags": [
+                    "Payment"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "url": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "url"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/tracking/{token}/payment-check": {
+            "post": {
+                "operationId": "tracking.payment-check",
+                "summary": "Relit le paiement chez l'agr\u00e9gateur, au retour du client",
+                "tags": [
+                    "Payment"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "to_pay",
+                                                "expired",
+                                                "paid",
+                                                "preparing",
+                                                "on_the_way",
+                                                "ready_for_pickup",
+                                                "delivered",
+                                                "customer_absent",
+                                                "cancelled"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/config": {
             "get": {
                 "operationId": "config",
@@ -5821,6 +6279,71 @@
                 }
             }
         },
+        "/simulated-payments/{reference}": {
+            "post": {
+                "operationId": "simulated-payments.store",
+                "summary": "R\u00e9ussit, refuse, ou se trompe de somme",
+                "tags": [
+                    "SimulatedPayment"
+                ],
+                "parameters": [
+                    {
+                        "name": "reference",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "result": {
+                                        "type": "string",
+                                        "enum": [
+                                            "approved",
+                                            "refused",
+                                            "wrong_amount"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "result"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "return_url": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "return_url"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/team/categories": {
             "get": {
                 "operationId": "team.categories.index",
@@ -6608,6 +7131,247 @@
                                     },
                                     "required": [
                                         "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/orders": {
+            "get": {
+                "operationId": "team.orders.index",
+                "summary": "Cherche des commandes, les plus r\u00e9centes d'abord",
+                "tags": [
+                    "TeamOrder"
+                ],
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "maxLength": 60
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "to_pay",
+                                                            "expired",
+                                                            "paid",
+                                                            "preparing",
+                                                            "on_the_way",
+                                                            "ready_for_pickup",
+                                                            "delivered",
+                                                            "customer_absent",
+                                                            "cancelled"
+                                                        ]
+                                                    },
+                                                    "created_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "shop_name": {
+                                                        "type": "string"
+                                                    },
+                                                    "customer_name": {
+                                                        "type": "string"
+                                                    },
+                                                    "customer_phone": {
+                                                        "type": "string"
+                                                    },
+                                                    "mode": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "pickup",
+                                                            "delivery"
+                                                        ]
+                                                    },
+                                                    "slot_starts_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "items": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "quantity": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "unit_price": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "options": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string"
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "name",
+                                                                "quantity",
+                                                                "unit_price",
+                                                                "options"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "amounts": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "dishes": {
+                                                                "type": "integer"
+                                                            },
+                                                            "delivery": {
+                                                                "type": "integer"
+                                                            },
+                                                            "payment_fee": {
+                                                                "type": "integer"
+                                                            },
+                                                            "total": {
+                                                                "type": "integer"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "dishes",
+                                                            "delivery",
+                                                            "payment_fee",
+                                                            "total"
+                                                        ]
+                                                    },
+                                                    "payments": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "reference": {
+                                                                    "type": "string"
+                                                                },
+                                                                "status": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "started",
+                                                                        "confirmed",
+                                                                        "expired",
+                                                                        "amount_mismatch"
+                                                                    ]
+                                                                },
+                                                                "issue": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "amount": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "at": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "reference",
+                                                                "status",
+                                                                "issue",
+                                                                "amount",
+                                                                "at"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "steps": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "status": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "to_pay",
+                                                                        "expired",
+                                                                        "paid",
+                                                                        "preparing",
+                                                                        "on_the_way",
+                                                                        "ready_for_pickup",
+                                                                        "delivered",
+                                                                        "customer_absent",
+                                                                        "cancelled"
+                                                                    ]
+                                                                },
+                                                                "actor": {
+                                                                    "type": "string"
+                                                                },
+                                                                "reason": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "at": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "status",
+                                                                "actor",
+                                                                "reason",
+                                                                "at"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "reference",
+                                                    "status",
+                                                    "created_at",
+                                                    "shop_name",
+                                                    "customer_name",
+                                                    "customer_phone",
+                                                    "mode",
+                                                    "slot_starts_at",
+                                                    "items",
+                                                    "amounts",
+                                                    "payments",
+                                                    "steps"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
                                     ]
                                 }
                             }
@@ -7871,6 +8635,388 @@
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/tracking/{token}": {
+            "get": {
+                "operationId": "tracking.show",
+                "summary": "O\u00f9 en est ma commande",
+                "tags": [
+                    "Tracking"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "reference": {
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "to_pay",
+                                                "expired",
+                                                "paid",
+                                                "preparing",
+                                                "on_the_way",
+                                                "ready_for_pickup",
+                                                "delivered",
+                                                "customer_absent",
+                                                "cancelled"
+                                            ]
+                                        },
+                                        "reserved_until": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "sale_slug": {
+                                            "type": "string"
+                                        },
+                                        "closes_at": {
+                                            "type": "string"
+                                        },
+                                        "shop": {
+                                            "type": "object",
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "city": {
+                                                    "type": "string"
+                                                },
+                                                "photo": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "small": {
+                                                            "type": "string"
+                                                        },
+                                                        "medium": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "large": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "small",
+                                                        "medium",
+                                                        "large"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "name",
+                                                "slug",
+                                                "city",
+                                                "photo"
+                                            ]
+                                        },
+                                        "mode": {
+                                            "type": "string",
+                                            "enum": [
+                                                "pickup",
+                                                "delivery"
+                                            ]
+                                        },
+                                        "slot": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "starts_at": {
+                                                    "type": "string"
+                                                },
+                                                "ends_at": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "starts_at",
+                                                "ends_at"
+                                            ]
+                                        },
+                                        "items": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "quantity": {
+                                                        "type": "integer"
+                                                    },
+                                                    "unit_price": {
+                                                        "type": "integer"
+                                                    },
+                                                    "options": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "quantity",
+                                                    "unit_price",
+                                                    "options"
+                                                ]
+                                            }
+                                        },
+                                        "amounts": {
+                                            "type": "object",
+                                            "properties": {
+                                                "dishes": {
+                                                    "type": "integer"
+                                                },
+                                                "delivery": {
+                                                    "type": "integer"
+                                                },
+                                                "payment_fee": {
+                                                    "type": "integer"
+                                                },
+                                                "total": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "dishes",
+                                                "delivery",
+                                                "payment_fee",
+                                                "total"
+                                            ]
+                                        },
+                                        "handover_code": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "pickup_place": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "description": {
+                                                    "type": "string"
+                                                },
+                                                "landmark": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "latitude": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "longitude": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "description",
+                                                "landmark",
+                                                "latitude",
+                                                "longitude"
+                                            ]
+                                        },
+                                        "place": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "description": {
+                                                    "type": "string"
+                                                },
+                                                "landmark": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "has_position": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "description",
+                                                "landmark",
+                                                "has_position"
+                                            ]
+                                        },
+                                        "receiver_name": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "customer_name": {
+                                            "type": "string"
+                                        },
+                                        "payment_issue": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "enum": [
+                                                "late",
+                                                "double",
+                                                "amount",
+                                                null
+                                            ]
+                                        },
+                                        "steps": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "status": {
+                                                        "type": "string"
+                                                    },
+                                                    "at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "status",
+                                                    "at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "reference",
+                                        "status",
+                                        "reserved_until",
+                                        "sale_slug",
+                                        "closes_at",
+                                        "shop",
+                                        "mode",
+                                        "slot",
+                                        "items",
+                                        "amounts",
+                                        "handover_code",
+                                        "pickup_place",
+                                        "place",
+                                        "receiver_name",
+                                        "customer_name",
+                                        "payment_issue",
+                                        "steps"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/webhooks/fedapay": {
+            "post": {
+                "operationId": "webhooks.fedapay",
+                "summary": "Re\u00e7oit une confirmation sign\u00e9e",
+                "tags": [
+                    "Webhook"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "entity": {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "status": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "received": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "received"
+                                    ]
+                                }
+                            }
+                        }
                     }
                 }
             }

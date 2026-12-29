@@ -26,3 +26,10 @@
 | 2026-12-29 | 6 | Une seule vente préparée d'avance | la suivante se prépare à l'ouverture de la précédente | changer sa semaine reste simple |
 | 2026-12-29 | 6 | Distance montrée au client | arrondie | elle ne permet pas de situer la cuisine |
 | 2026-12-29 | 6 | Enregistrer pendant l'envoi d'une photo | le bouton attend la fin de l'envoi | sinon la photo se perd sans un mot |
+| 2026-12-29 | 7 | Frais de paiement | 4 % du total débité au départ, au lieu de 2 %, réglable | mesuré sur le compte d'essai FedaPay ; à confirmer avant l'ouverture |
+| 2026-12-29 | 7 | Qui ajoute les frais | l'API calcule le même total que FedaPay, qui les ajoute au client | le client voit le vrai total avant de payer |
+| 2026-12-29 | 7 | Paiement refusé puis relancé | un seul lien par commande tant qu'il est valable | chez FedaPay, un refus peut réussir ensuite : deux liens feraient payer deux fois |
+| 2026-12-29 | 7 | Paiement confirmé trop tard | la commande passe s'il reste des plats, sinon la somme est notée comme due au client | l'équipe la rend à la main |
+| 2026-12-29 | 7 | Réserver sans payer | deux commandes au plus par numéro, trois réservations par commande | personne ne bloque les plats d'une vendeuse |
+| 2026-12-29 | 7 | Lien de suivi retrouvé par le client | calculé à partir de la commande avec notre clé, jamais gardé en clair | une copie de la base ne donne aucun lien |
+| 2026-12-29 | 7 | Prévenir la vendeuse d'une commande payée | un seul message par vente, à la première | 40 commandes ne font pas 40 SMS payants |

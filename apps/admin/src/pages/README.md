@@ -10,6 +10,7 @@ Les pages du back-office.
 | `HomePage.vue` | « À faire » : ce qui attend l'équipe. Le plus urgent en haut. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `LoginPage.vue` | Connexion de l'équipe : mot de passe, puis code de l'application d'authentification. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `ModerationPage.vue` | Photos, textes et personnes à vérifier : le plus grave d'abord, une décision par carte. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `OrdersPage.vue` | Commandes : retrouver par référence, nom ou numéro, et voir tout ce qui s'est passé. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `PlacesPage.vue` | Villes ouvertes, prix de livraison modèles et repères connus. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `SettingsPage.vue` | Réglages du métier : valeur en vigueur, nouvelle valeur datée, historique. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `ShopReviewsPage.vue` | Comptes à valider : la pièce à côté du nom, du titulaire et du lieu, puis une décision. | Ibra Le Jorgo | 29 Décembre 2026 |

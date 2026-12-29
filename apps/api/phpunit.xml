@@ -16,7 +16,9 @@
         <env name="REDIS_CACHE_DB" value="9" force="true"/>
         <env name="MAIL_MAILER" value="array" force="true"/>
         <env name="QUEUE_CONNECTION" value="sync" force="true"/>
-        <env name="PAYMENT_DRIVER" value="simule" force="true"/>
         <env name="LOG_STACK" value="single" force="true"/>
+        <!-- Jamais de vrai paiement dans un test -->
+        <env name="FEDAPAY_MODE" value="simule" force="true"/>
+        <env name="FEDAPAY_SECRET_KEY" value="" force="true"/>
     </php>
 </phpunit>

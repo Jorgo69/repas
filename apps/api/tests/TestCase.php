@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 21:32
+ * @ Modified time: Mardi 29 Décembre 2026 23:14
  */
 
 declare(strict_types=1);
@@ -27,6 +27,7 @@ use App\Shared\Http\SessionCookie;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 
@@ -40,6 +41,8 @@ abstract class TestCase extends BaseTestCase
         parent::setUp();
         $this->deviceId = (string) Str::uuid7();
         Cache::flush();
+        // Un test qui oublie de simuler un service extérieur échoue, au lieu de l'appeler
+        Http::preventStrayRequests();
     }
 
     /**

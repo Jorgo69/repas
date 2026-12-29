@@ -5,15 +5,21 @@
   @ Description: Page publique d'une vente : les plats, jusqu'à quand commander, quand recevoir.
 -->
 <script setup lang="ts">
-import { useSalesShow } from '@repas/contracts'
-import { UiCard, UiNotice, UiPhoto, UiPill, money } from '@repas/ui'
+import { UiButton, UiCard, UiNotice, UiPhoto, UiPill, money } from '@repas/ui'
 
 const slug = String(useRoute().params.slug)
-const { data: sale, isPending, error, refetch, suspense } = useSalesShow(slug, { query: { refetchInterval: 30_000 } })
+const { sale, query: { isPending, error, refetch, suspense }, items, count, total } = useCart(slug)
+const composing = ref<CartDish | null>(null)
 onServerPrefetch(suspense)
 const { public: { apiUrl } } = useRuntimeConfig()
 const names = computed(() => sale.value?.dishes.map((dish) => dish.name).join(', ') ?? 'Vente')
 const STATES = { paused: 'Les commandes sont arrêtées pour le moment.', closed: 'Les commandes sont fermées.', cancelled: 'Cette vente est annulée.' }
+
+/** Ajoute au panier et ferme. */
+function add(item: CartItem): void {
+  items.value = addItem(items.value, item)
+  composing.value = null
+}
 
 // Aperçu du lien dans WhatsApp
 useSeoMeta({
@@ -45,10 +51,13 @@ useSeoMeta({
               <p v-if="dish.description" class="text-soft">{{ dish.description }}</p>
               <UiPill v-if="dish.left === 0" class="w-fit">Épuisé</UiPill>
               <p v-else-if="dish.left <= 10" class="font-semibold">Il en reste {{ dish.left }}</p>
+              <UiButton v-if="sale.state === 'open' && dish.left > 0" :label="`Choisir ${dish.name}`" variant="secondary" @click="composing = dish">Choisir</UiButton>
             </div>
           </UiCard>
         </li>
       </ul>
+      <OrderComposeDish :dish="composing" @close="composing = null" @add="add" />
+      <div v-if="count && sale.state === 'open'" class="sticky bottom-0 -mx-4 border-t border-line bg-page px-4 py-3"><UiButton :href="`/vente/${slug}/commander`" block>Commander, {{ money(total) }}</UiButton></div>
     </template>
   </QueryState>
 </template>

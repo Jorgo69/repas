@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 22:25
+ * @ Modified time: Mardi 29 Décembre 2026 23:14
  */
 
 declare(strict_types=1);
@@ -31,6 +31,6 @@ final class DatabaseSeeder extends Seeder
         if (app()->isProduction()) {
             throw new RuntimeException('Données d’essai interdites en ligne.');
         }
-        $this->call([StartSeeder::class, StaffSeeder::class]);
+        $this->call([StartSeeder::class, StaffSeeder::class, DemoSeeder::class]);
     }
 }

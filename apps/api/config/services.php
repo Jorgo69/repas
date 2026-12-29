@@ -37,6 +37,13 @@ return [
         ],
     ],
 
+    // Agrégateur de paiement. Le mode « simule » ne touche à aucun argent
+    'fedapay' => [
+        'mode' => env('FEDAPAY_MODE', 'simule'), 'secret_key' => env('FEDAPAY_SECRET_KEY'), 'webhook_secret' => env('FEDAPAY_WEBHOOK_SECRET'),
+        // Vrai si le compte FedaPay ajoute ses frais au client
+        'fees_on_top' => (bool) env('FEDAPAY_FEES_ON_TOP', true),
+    ],
+
     // Service interne qui lit les photos
     'analyse' => ['url' => env('ANALYSE_URL', 'http://analyse:8090')],
 

@@ -5,11 +5,13 @@ Fonctions partagées par les pages.
 <!-- inventaire : écrit par scripts/readmes.mjs -->
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
+| `cart.ts` | Panier d'une vente, gardé dans le téléphone jusqu'au paiement. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `debounce.ts` | Attend la fin de la frappe avant de chercher. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `draft.ts` | Garde une saisie en cours sur le téléphone : une coupure ou un appel ne fait rien perdre. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `photo.ts` | Envoi d'une photo et suivi de son contrôle, pour UiPhotoPicker. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `sales.ts` | Ventes et semaines types de la vendeuse, relues ensemble : l'une change l'autre. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `shop.ts` | Boutique de la personne connectée, et de quoi la relire après un changement. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `tracking.ts` | Mots de chaque étape d'une commande, pour le client. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->
 
 ## Historique

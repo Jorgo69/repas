@@ -15,10 +15,16 @@ Table payments {
   provider varchar [not null, note: 'fedapay']
   merchant_reference varchar [not null, unique, note: 'la nôtre, une par tentative']
   provider_reference varchar [unique]
-  payer_phone_encrypted text [note: 'numéro proposé pour un remboursement']
-  amount bigint [not null, note: 'débité au client']
+  pay_url_encrypted text [note: 'lien de paiement, le même tant qu il est valable']
+  asked_amount bigint [not null, note: 'demandé à l agrégateur']
+  amount bigint [not null, note: 'attendu du client, frais compris']
+  debited_amount bigint [note: 'réellement débité']
   provider_fee bigint [note: 'frais réels gardés par l agrégateur']
   status varchar [not null, note: 'started | confirmed | expired | amount_mismatch ; un refus de l agrégateur n est pas définitif']
+  issue varchar [note: 'late | double | amount | fees : à regarder par la finance']
+  issue_resolved_at timestamptz
+  checks int [not null, note: 'vérifications déjà faites']
+  next_check_at timestamptz
   confirmed_at timestamptz
 }
 Table payment_events {
