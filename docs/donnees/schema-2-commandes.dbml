@@ -1,0 +1,89 @@
+/**
+ * @ Author: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Create Time: Mardi 29 Décembre 2026 14:54
+ * @ Description: Suite du schéma de référence de Wadu : commandes et liens des livreurs
+ */
+
+// ---------- 4. COMMANDES ----------
+Table orders {
+  id uuid [pk]
+  reference varchar [not null, unique, note: 'lisible : WD-2026-000123']
+  sale_id uuid [not null, ref: > sales.id]
+  slot_id uuid [not null, ref: > sale_slots.id]
+  user_id uuid [ref: > users.id, note: 'vide sans compte ; rempli si le compte est créé après']
+  device_id uuid [not null, ref: > devices.id]
+  entered_by_shop boolean [not null, note: 'saisie par la vendeuse pour un client WhatsApp']
+  tracking_token_hash varchar [not null, unique, note: 'lien secret de suivi']
+  handover_code_encrypted varchar [not null]
+  customer_name varchar [not null]
+  customer_phone varchar [not null]
+  customer_email varchar
+  receiver_name varchar [note: 'si commandé pour un autre']
+  receiver_phone varchar
+  mode varchar [not null, note: 'pickup | delivery']
+  place_description text [note: 'indication ; obligatoire si delivery']
+  landmark_id uuid [ref: > landmarks.id, note: 'repère connu, si pas de GPS']
+  latitude decimal(9,6) [note: 'facultatif ; peut être ajouté après le paiement']
+  longitude decimal(9,6)
+  distance_m int [note: 'distance qui a donné le prix ; figée']
+  courier_link_id uuid [ref: > courier_links.id, note: 'livraison confiée']
+  delivery_problem varchar [note: 'not_found | accident | other']
+  dishes_amount bigint [not null]
+  delivery_amount bigint [not null]
+  payment_fee_amount bigint [not null]
+  total_amount bigint [not null]
+  commission_amount bigint [not null]
+  shop_amount bigint [not null, note: 'plats + livraison - commission']
+  rules jsonb [not null, note: 'copie des réglages en vigueur au paiement (décision 10)']
+  status varchar [not null, note: 'to_pay | expired | paid | preparing | on_the_way | ready_for_pickup | delivered | customer_absent | cancelled']
+  reserved_until timestamptz
+  delivered_at timestamptz
+  call_requested_at timestamptz [note: 'le client demande à être appelé']
+  delivery_proof varchar [note: 'code | declared']
+}
+Table order_items {
+  id uuid [pk]
+  order_id uuid [not null, ref: > orders.id]
+  sale_dish_id uuid [not null, ref: > sale_dishes.id]
+  dish_name varchar [not null, note: 'copie']
+  unit_price bigint [not null, note: 'copie, options comprises']
+  quantity int [not null]
+}
+Table order_item_options {
+  id uuid [pk]
+  order_item_id uuid [not null, ref: > order_items.id]
+  option_id uuid [ref: > options.id]
+  group_name varchar [not null, note: 'copie']
+  option_name varchar [not null, note: 'copie']
+  extra_price bigint [not null, note: 'copie']
+}
+Table order_events {
+  id uuid [pk]
+  order_id uuid [not null, ref: > orders.id]
+  from_status varchar
+  to_status varchar [not null]
+  actor_type varchar [not null, note: 'customer | shop | courier | staff | system']
+  actor_id uuid
+  device_id uuid [ref: > devices.id]
+  request_id uuid [not null, note: 'X-Request-Id (19)']
+  reason text
+  changes jsonb [note: 'avant et après, quand le client modifie sa commande (17)']
+  Note: 'Historique, ajout seul.'
+}
+Table date_changes {
+  id uuid [pk]
+  order_id uuid [not null, ref: > orders.id]
+  new_slot_id uuid [not null, ref: > sale_slots.id]
+  answer varchar [note: 'accepted | refused ; vide = en attente']
+  answer_before timestamptz [not null, note: 'sans réponse : annulée et remboursée']
+}
+Table courier_links {
+  id uuid [pk]
+  sale_id uuid [not null, ref: > sales.id]
+  courier_name varchar [not null]
+  courier_phone varchar
+  token_hash varchar [not null, unique]
+  expires_at timestamptz [not null]
+  revoked_at timestamptz [note: 'coupé par la vendeuse']
+}

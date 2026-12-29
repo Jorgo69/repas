@@ -1,0 +1,261 @@
+/**
+ * @ Author: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Create Time: Mardi 29 Décembre 2026 14:31
+ * @ Description: Schéma de référence des données de Wadu (documentation, pas du code exécuté)
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mardi 29 Décembre 2026 14:39
+ */
+// Conventions : id = uuid v7 ; created_at et updated_at partout, non répétés ici ;
+// dates en timestamptz UTC ; argent en bigint F CFA ; taux en points de base (1000 = 10 %) ;
+// statuts en varchar + CHECK ; clés étrangères en RESTRICT ; "copie" = valeur figée, jamais relue ailleurs.
+
+// ---------- 1. PERSONNES ----------
+Table users {
+  id uuid [pk]
+  name varchar [not null]
+  phone varchar [unique, note: 'format international ; vérifié par code']
+  email varchar [unique]
+  phone_verified_at timestamptz
+  email_verified_at timestamptz
+  status varchar [not null, note: 'active | closed']
+  Note: 'Une personne = un seul compte. Elle peut commander, et vendre si elle ouvre une boutique (shops). Client sans compte : voir orders.'
+}
+Table shops {
+  id uuid [pk]
+  user_id uuid [not null, unique, ref: - users.id]
+  name varchar [not null, note: 'seul nom public']
+  slug varchar [not null, unique, note: 'lien fixe de la boutique']
+  city_id uuid [not null, ref: > cities.id]
+  place_description text [not null, note: 'indication : portail bleu, en face de… ; jamais public']
+  landmark_id uuid [ref: > landmarks.id, note: 'repère connu, si pas de GPS']
+  latitude decimal(9,6) [note: 'facultatif ; jamais public']
+  longitude decimal(9,6) [note: 'facultatif ; jamais public']
+  delivery_prices varchar [not null, note: 'platform = nos modèles (défaut) | own = shop_delivery_tiers']
+  max_delivery_distance_m int [note: 'jusqu où elle livre ; vide = tous nos paliers']
+  status varchar [not null, note: 'incomplete | to_review | to_fix | approved | refused | suspended']
+}
+Table shop_reviews_by_team {
+  id uuid [pk]
+  shop_id uuid [not null, ref: > shops.id]
+  id_document_file_id uuid [not null, ref: > files.id, note: 'fichier privé, lecture enregistrée']
+  staff_id uuid [ref: > staff_members.id]
+  result varchar [note: 'approved | to_fix | refused ; vide = en attente']
+  reason text
+  decided_at timestamptz
+  Note: 'Une ligne par envoi de pièce : l historique reste.'
+}
+Table payout_accounts {
+  id uuid [pk]
+  shop_id uuid [not null, ref: > shops.id]
+  network varchar [not null, note: 'mtn | moov | celtiis']
+  phone_encrypted text [not null]
+  phone_last4 varchar(4) [not null]
+  holder_name varchar [not null]
+  verified_at timestamptz
+  usable_from timestamptz [not null, note: '24 h après un changement, réglable']
+  is_default boolean [not null]
+}
+Table staff_members {
+  id uuid [pk]
+  name varchar [not null]
+  email varchar [not null, unique]
+  password varchar [not null]
+  totp_secret_encrypted text
+  status varchar [not null, note: 'active | disabled']
+}
+Table staff_roles {
+  staff_id uuid [not null, ref: > staff_members.id]
+  role varchar [not null, note: 'admin | verification | finance | support | catalog']
+  indexes { (staff_id, role) [pk] }
+}
+Table devices {
+  id uuid [pk, note: 'X-Device-Id, créé par l appareil (19)']
+  user_id uuid [ref: > users.id, note: 'dernière personne connectée']
+  user_agent varchar
+  last_seen_at timestamptz [not null]
+  blocked_at timestamptz
+  Note: 'Jamais une preuve d identité.'
+}
+Table login_codes {
+  id uuid [pk]
+  device_id uuid [not null, ref: > devices.id]
+  contact varchar [not null, note: 'numéro ou email']
+  code_hash varchar [not null]
+  purpose varchar [not null, note: 'login | find_orders | confirm_follow']
+  attempts smallint [not null]
+  expires_at timestamptz [not null]
+  used_at timestamptz
+}
+Table consents {
+  id uuid [pk]
+  user_id uuid [ref: > users.id]
+  order_id uuid [ref: > orders.id]
+  document varchar [not null, note: 'vendor_terms | client_terms | privacy']
+  version varchar [not null]
+  accepted_at timestamptz [not null]
+  Note: 'Preuve que la personne était informée. Ajout seul.'
+}
+Table cities {
+  id uuid [pk]
+  name varchar [not null, unique]
+  is_open boolean [not null]
+}
+Table landmarks {
+  id uuid [pk]
+  city_id uuid [not null, ref: > cities.id]
+  name varchar [not null, note: 'marché, carrefour, pharmacie…']
+  latitude decimal(9,6) [not null]
+  longitude decimal(9,6) [not null]
+  is_active boolean [not null]
+}
+Table delivery_tiers {
+  id uuid [pk]
+  city_id uuid [not null, ref: > cities.id]
+  max_distance_m int [not null]
+  price bigint [not null]
+  applies_from timestamptz [not null]
+  staff_id uuid [not null, ref: > staff_members.id]
+  indexes { (city_id, max_distance_m, applies_from) [unique] }
+  Note: 'Prix modèles de la plateforme, appliqués par défaut (16).'
+}
+Table shop_delivery_tiers {
+  shop_id uuid [not null, ref: > shops.id]
+  max_distance_m int [not null]
+  price bigint [not null]
+  indexes { (shop_id, max_distance_m) [pk] }
+  Note: 'Prix propres à la boutique, si elle ne garde pas nos modèles (16).'
+}
+
+// ---------- 2. CATALOGUE ----------
+Table categories {
+  id uuid [pk]
+  name varchar [not null, unique]
+  position int [not null]
+  status varchar [not null, note: 'proposed | active | refused | hidden']
+  proposed_by_shop_id uuid [ref: > shops.id]
+}
+Table dish_templates {
+  id uuid [pk]
+  category_id uuid [not null, ref: > categories.id]
+  name varchar [not null]
+  photo_file_id uuid [ref: > files.id]
+  suggested_price bigint [note: 'prix conseillé, facultatif']
+  option_groups jsonb [not null, note: 'groupes et choix proposés d office ; recopiés dans le plat']
+  is_active boolean [not null]
+}
+Table dishes {
+  id uuid [pk]
+  shop_id uuid [not null, ref: > shops.id]
+  category_id uuid [not null, ref: > categories.id]
+  template_id uuid [ref: > dish_templates.id, note: 'vide = plat libre']
+  name varchar [not null]
+  description text
+  photo_file_id uuid [ref: > files.id]
+  price bigint [not null]
+  status varchar [not null, note: 'active | archived | hidden_by_team']
+}
+Table option_groups {
+  id uuid [pk]
+  dish_id uuid [not null, ref: > dishes.id]
+  name varchar [not null, note: 'Accompagnements, À retirer, Portion']
+  min_choices smallint [not null, note: '0 = facultatif']
+  max_choices smallint [not null]
+  position int [not null]
+}
+Table options {
+  id uuid [pk]
+  option_group_id uuid [not null, ref: > option_groups.id]
+  name varchar [not null]
+  extra_price bigint [not null]
+  is_archived boolean [not null]
+}
+
+// ---------- 3. VENTES ----------
+Table weekly_plans {
+  id uuid [pk]
+  shop_id uuid [not null, ref: > shops.id]
+  name varchar [not null, note: 'Atassi du week-end']
+  opens_day smallint [not null, note: '1 = lundi']
+  opens_time time [not null]
+  closes_day smallint [not null]
+  closes_time time [not null]
+  allows_pickup boolean [not null]
+  allows_delivery boolean [not null]
+  status varchar [not null, note: 'active | paused']
+  paused_until date [note: 'vide = pause sans date']
+  Note: 'La semaine type (18) : réglée une fois, crée une vente chaque semaine.'
+}
+Table weekly_plan_dishes {
+  weekly_plan_id uuid [not null, ref: > weekly_plans.id]
+  dish_id uuid [not null, ref: > dishes.id]
+  price bigint [not null]
+  max_quantity int [not null]
+  max_per_customer int
+  indexes { (weekly_plan_id, dish_id) [pk] }
+}
+Table weekly_plan_slots {
+  id uuid [pk]
+  weekly_plan_id uuid [not null, ref: > weekly_plans.id]
+  days_after_closing smallint [not null, note: 'commande jusqu au vendredi, samedi = 1']
+  starts_time time [not null]
+  ends_time time [not null]
+}
+Table weekly_plan_skips {
+  weekly_plan_id uuid [not null, ref: > weekly_plans.id]
+  week_start date [not null, note: 'lundi de la semaine sautée']
+  indexes { (weekly_plan_id, week_start) [pk] }
+}
+Table sales {
+  id uuid [pk]
+  shop_id uuid [not null, ref: > shops.id]
+  slug varchar [not null, unique, note: 'lien partagé']
+  opens_at timestamptz [not null]
+  closes_at timestamptz [not null, note: 'heure limite, avant le premier créneau']
+  allows_pickup boolean [not null]
+  allows_delivery boolean [not null]
+  status varchar [not null, note: 'draft | ready | open | paused | closed | done | cancelled']
+  cancel_reason text
+  weekly_plan_id uuid [ref: > weekly_plans.id, note: 'vide = vente unique']
+  week_start date [note: 'avec weekly_plan_id : une seule vente par semaine']
+  copied_from_sale_id uuid [ref: > sales.id]
+  indexes { (weekly_plan_id, week_start) [unique] }
+}
+Table sale_dishes {
+  id uuid [pk]
+  sale_id uuid [not null, ref: > sales.id]
+  dish_id uuid [not null, ref: > dishes.id]
+  price bigint [not null, note: 'prix pour cette vente']
+  max_quantity int [not null]
+  max_per_customer int [note: 'par numéro de téléphone ; vide = sans limite (17)']
+  taken_quantity int [not null, note: 'réservé + vendu ; CHECK taken <= max : pas de survente']
+  indexes { (sale_id, dish_id) [unique] }
+}
+Table waiting_list {
+  id uuid [pk]
+  sale_dish_id uuid [not null, ref: > sale_dishes.id]
+  email varchar [not null]
+  notified_at timestamptz
+  indexes { (sale_dish_id, email) [unique] }
+  Note: 'Prévenez-moi sur un plat épuisé (17).'
+}
+Table sale_sold_out_options {
+  sale_id uuid [not null, ref: > sales.id]
+  option_id uuid [not null, ref: > options.id]
+  indexes { (sale_id, option_id) [pk] }
+}
+Table sale_slots {
+  id uuid [pk]
+  sale_id uuid [not null, ref: > sales.id]
+  starts_at timestamptz [not null]
+  ends_at timestamptz [not null]
+}
+Table followers {
+  id uuid [pk]
+  shop_id uuid [not null, ref: > shops.id]
+  email varchar [not null]
+  confirmed_at timestamptz
+  stopped_at timestamptz
+  indexes { (shop_id, email) [unique] }
+}

@@ -1,0 +1,218 @@
+/**
+ * @ Author: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Create Time: Mardi 29 Décembre 2026 14:31
+ * @ Description: Suite du schéma de référence de Wadu : argent, confiance, réglages et traces
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mardi 29 Décembre 2026 14:39
+ */
+
+// ---------- 5. ARGENT ----------
+Table payments {
+  id uuid [pk]
+  order_id uuid [not null, ref: > orders.id]
+  provider varchar [not null, note: 'fedapay']
+  merchant_reference varchar [not null, unique, note: 'la nôtre, une par tentative']
+  provider_reference varchar [unique]
+  payer_phone_encrypted text [note: 'numéro proposé pour un remboursement']
+  amount bigint [not null, note: 'débité au client']
+  provider_fee bigint [note: 'frais réels gardés par l agrégateur']
+  status varchar [not null, note: 'started | confirmed | expired | amount_mismatch ; un refus de l agrégateur n est pas définitif']
+  confirmed_at timestamptz
+}
+Table payment_events {
+  id uuid [pk]
+  provider varchar [not null]
+  external_id varchar [not null]
+  payload jsonb [not null]
+  processed_at timestamptz
+  indexes { (provider, external_id) [unique, note: 'un message reçu deux fois ne compte qu une fois'] }
+}
+Table money_accounts {
+  id uuid [pk]
+  type varchar [not null, note: 'aggregator | own_funds | shop_pending | shop_available | shop_requested | customer_refunds | commission_pending | commission']
+  shop_id uuid [ref: > shops.id, note: 'pour les comptes shop_* seulement']
+  indexes { (type, shop_id) [unique] }
+}
+Table money_moves {
+  id uuid [pk]
+  reason varchar [not null, note: 'payment | delivery | withdrawal_requested | withdrawal_sent | withdrawal_returned | refund_due | refund_sent | own_funds_recovered | correction']
+  order_id uuid [ref: > orders.id]
+  withdrawal_id uuid [ref: > withdrawals.id]
+  refund_id uuid [ref: > refunds.id]
+  staff_id uuid [ref: > staff_members.id]
+  request_id uuid [not null, note: 'X-Request-Id (19)']
+  comment text [note: 'obligatoire pour une correction']
+  unique_key varchar [not null, unique, note: 'le même fait ne s écrit jamais deux fois']
+}
+Table money_lines {
+  id uuid [pk]
+  move_id uuid [not null, ref: > money_moves.id]
+  account_id uuid [not null, ref: > money_accounts.id]
+  amount bigint [not null, note: 'positif = ce que nous avons ; négatif = ce que nous devons ou gagnons']
+  Note: 'La somme des lignes d un mouvement vaut toujours 0. Ajout seul, jamais modifié.'
+}
+Table withdrawals {
+  id uuid [pk]
+  reference varchar [not null, unique]
+  shop_id uuid [not null, ref: > shops.id]
+  payout_account_id uuid [not null, ref: > payout_accounts.id]
+  amount bigint [not null]
+  fee_amount bigint [not null, note: 'figé à la demande']
+  net_amount bigint [not null]
+  status varchar [not null, note: 'requested | taken | sent | cancelled | failed ; une seule demande ouverte par boutique']
+  taken_by_staff_id uuid [ref: > staff_members.id]
+  paid_from varchar [note: 'own_funds | aggregator']
+  sent_reference varchar
+  proof_file_id uuid [ref: > files.id]
+  sent_at timestamptz
+  failure_reason text
+}
+Table refunds {
+  id uuid [pk]
+  reference varchar [not null, unique]
+  order_id uuid [not null, ref: > orders.id]
+  claim_id uuid [ref: > claims.id]
+  cause varchar [not null, note: 'customer_cancel | shop_cancel | not_delivered | late_payment | double_payment | claim']
+  payment_fee_kept bigint [not null, note: 'frais de paiement non rendus : annulation par le client']
+  send_fee_amount bigint [not null, note: 'frais d envoi facturés au client ; réglage, 0 au départ']
+  amount bigint [not null, note: 'somme réellement envoyée ; total par commande <= montant payé']
+  charged_to_shop bigint [not null, note: 'part retenue sur les gains']
+  status varchar [not null, note: 'to_do | taken | sent | to_retry']
+  taken_by_staff_id uuid [ref: > staff_members.id]
+  paid_from varchar [note: 'own_funds | aggregator']
+  sent_reference varchar
+  proof_file_id uuid [ref: > files.id]
+  sent_at timestamptz
+}
+Table cash_checks {
+  id uuid [pk]
+  checked_on date [not null, unique]
+  expected_amount bigint [not null, note: 'solde calculé par Wadu']
+  real_amount bigint [not null, note: 'solde lu chez l agrégateur']
+  staff_id uuid [not null, ref: > staff_members.id]
+  comment text
+}
+
+// ---------- 6. CONFIANCE ----------
+Table claims {
+  id uuid [pk]
+  order_id uuid [not null, ref: > orders.id]
+  type varchar [not null, note: 'not_received | missing | different | bad_quality | food_poisoning']
+  description text [not null]
+  wish varchar [not null, note: 'partial_refund | full_refund | new_dish']
+  shop_answer text
+  shop_answer_before timestamptz [not null]
+  status varchar [not null, note: 'reported | answered | to_decide | accepted | refused']
+  decision_reason text
+  decided_by_staff_id uuid [ref: > staff_members.id]
+}
+Table help_requests {
+  id uuid [pk]
+  order_id uuid [ref: > orders.id]
+  user_id uuid [ref: > users.id]
+  contact varchar [not null]
+  message text [not null]
+  answer_before timestamptz [not null, note: 'délai affiché à la personne (17)']
+  answered_at timestamptz
+  staff_id uuid [ref: > staff_members.id]
+}
+Table claim_files {
+  claim_id uuid [not null, ref: > claims.id]
+  file_id uuid [not null, ref: > files.id]
+  indexes { (claim_id, file_id) [pk] }
+}
+Table ratings {
+  id uuid [pk]
+  order_id uuid [not null, unique, ref: - orders.id, note: 'commande livrée seulement ; jamais sur sa propre boutique']
+  shop_id uuid [not null, ref: > shops.id]
+  score smallint [not null, note: '1 à 5']
+  comment text
+  shop_reply text
+  is_hidden boolean [not null, note: 'par l équipe, avec raison dans audit_logs']
+}
+
+// ---------- 7. RÉGLAGES ET TRACES ----------
+Table setting_versions {
+  id uuid [pk]
+  key varchar [not null, note: 'app_name, commission_rate_bp, withdrawal_min_amount, auto_release_hours…']
+  value jsonb [not null]
+  applies_from timestamptz [not null]
+  staff_id uuid [ref: > staff_members.id]
+  reason text
+  indexes { (key, applies_from) [unique] }
+  Note: 'On n écrase jamais une valeur : la valeur en vigueur est la dernière dont la date est passée.'
+}
+Table audit_logs {
+  id uuid [pk]
+  staff_id uuid [ref: > staff_members.id]
+  action varchar [not null]
+  subject_type varchar [not null]
+  subject_id uuid
+  details jsonb
+  request_id uuid [not null]
+  device_id uuid [ref: > devices.id]
+  Note: 'Actions sensibles et lecture des pièces. Ajout seul.'
+}
+Table request_keys {
+  device_id uuid [not null, ref: > devices.id]
+  key uuid [not null, note: 'Idempotency-Key (19)']
+  owner varchar [not null, note: 'compte ou jeton : une clé ne sert qu à lui']
+  request_hash varchar [not null]
+  response jsonb
+  expires_at timestamptz [not null]
+  indexes { (device_id, owner, key) [pk] }
+  Note: 'Deux envois identiques : une seule action.'
+}
+Table messages_sent {
+  id uuid [pk]
+  channel varchar [not null, note: 'email | sms ; whatsapp plus tard']
+  recipient varchar [not null]
+  template varchar [not null]
+  subject_type varchar
+  subject_id uuid
+  status varchar [not null, note: 'waiting | sent | failed']
+  unique_key varchar [not null, unique, note: 'jamais deux fois le même message']
+}
+Table files {
+  id uuid [pk]
+  path varchar [not null]
+  pending_source_path varchar [note: 'original privé, effacé quand les tailles sont prêtes (21)']
+  review_state varchar [not null, note: 'checking | published | held | refused ; non public = published']
+  fingerprint varchar [note: 'empreinte de l image : copie ou retour d une photo retirée']
+  visibility varchar [not null, note: 'public | private']
+  mime_type varchar [not null]
+  size_bytes int [not null]
+}
+
+// ---------- 8. CONTRÔLE DES CONTENUS (21) ----------
+Table moderation_items {
+  id uuid [pk]
+  subject_type varchar [not null, note: 'shop | dish | file | rating']
+  subject_id uuid [not null]
+  score smallint [not null, note: '0 à 100']
+  signals jsonb [not null, note: 'contact, qr_code, nudity, duplicate, word, reported, analysis_failed ; jamais le texte']
+  status varchar [not null, note: 'waiting | accepted | removed']
+  reason text [note: 'montrée à l auteur']
+  staff_id uuid [ref: > staff_members.id]
+  decided_at timestamptz
+}
+Table blocked_terms {
+  id uuid [pk]
+  term varchar [not null, unique]
+  language varchar
+  level varchar [not null, note: 'refuse | hold | note']
+  is_active boolean [not null]
+  staff_id uuid [not null, ref: > staff_members.id]
+}
+Table content_reports {
+  id uuid [pk]
+  subject_type varchar [not null, note: 'shop | dish | rating']
+  subject_id uuid [not null]
+  device_id uuid [not null, ref: > devices.id]
+  user_id uuid [ref: > users.id]
+  reason varchar [not null, note: 'contact | fake | offensive | other']
+  comment text
+  indexes { (subject_type, subject_id, device_id) [unique] }
+}
