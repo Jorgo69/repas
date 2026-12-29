@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:01
  *
  * @ Description: Boutique d'une personne. Son nom est public, son lieu jamais.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:52
  */
 
 declare(strict_types=1);
@@ -20,6 +26,7 @@ use App\Modules\Places\Models\Landmark;
 use App\Modules\Shops\Enums\ShopStatus;
 use App\Shared\Database\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 /**
  * @property string $id
@@ -46,6 +53,12 @@ final class Shop extends Model
     protected $casts = ['status' => ShopStatus::class, 'latitude' => 'float', 'longitude' => 'float', 'is_hidden' => 'boolean'];
 
     protected $attributes = ['status' => 'incomplete', 'delivery_prices' => 'platform', 'is_hidden' => false];
+
+    /** Tient à jour le nom sans accents, pour la recherche. */
+    protected static function booted(): void
+    {
+        self::saving(static fn (self $row) => $row->setAttribute('search_name', Str::limit(Str::lower(Str::ascii($row->name)), 60, '')));
+    }
 
     /** @return BelongsTo<City, $this> */
     public function city(): BelongsTo

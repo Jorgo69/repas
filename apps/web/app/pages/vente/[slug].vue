@@ -1,0 +1,54 @@
+<!--
+  @ Author: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Create Time: Mardi 29 Décembre 2026 22:38
+  @ Description: Page publique d'une vente : les plats, jusqu'à quand commander, quand recevoir.
+-->
+<script setup lang="ts">
+import { useSalesShow } from '@repas/contracts'
+import { UiCard, UiNotice, UiPhoto, UiPill, money } from '@repas/ui'
+
+const slug = String(useRoute().params.slug)
+const { data: sale, isPending, error, refetch, suspense } = useSalesShow(slug, { query: { refetchInterval: 30_000 } })
+onServerPrefetch(suspense)
+const { public: { apiUrl } } = useRuntimeConfig()
+const names = computed(() => sale.value?.dishes.map((dish) => dish.name).join(', ') ?? 'Vente')
+const STATES = { paused: 'Les commandes sont arrêtées pour le moment.', closed: 'Les commandes sont fermées.', cancelled: 'Cette vente est annulée.' }
+
+// Aperçu du lien dans WhatsApp
+useSeoMeta({
+  title: () => (sale.value ? `${names.value}, ${sale.value.shop.name}` : 'Vente'),
+  description: () => (sale.value ? `Commandez avant ${sayMoment(sale.value.closes_at)}. ${sale.value.slots.map(saySlot).join(' ; ')}.` : ''),
+  ogImage: `${apiUrl}/v1/sales/${slug}/image/link`,
+  ogType: 'website',
+})
+</script>
+
+<template>
+  <QueryState :pending="isPending" :error @retry="refetch()">
+    <template v-if="sale">
+      <header class="grid gap-2">
+        <h1 class="text-title font-bold">{{ names }}</h1>
+        <SaleShopLine :shop="sale.shop" />
+        <p v-if="sale.state === 'open'" class="rounded-control bg-maize px-3.5 py-2.5 font-bold text-on-maize">Commandez avant {{ sayMoment(sale.closes_at) }}</p>
+        <UiNotice v-else tone="wait">{{ STATES[sale.state] }}</UiNotice>
+        <SaleNextSale v-if="sale.state !== 'open'" :next="sale.next_sale" />
+        <ul><li v-for="slot in sale.slots" :key="slot.id">{{ sale.allows_delivery ? 'Livré' : 'À retirer' }} {{ saySlot(slot) }}</li></ul>
+        <p v-if="sale.allows_delivery && sale.allows_pickup" class="text-soft">Vous pouvez aussi venir chercher votre plat.</p>
+      </header>
+      <ul class="grid gap-4">
+        <li v-for="(dish, i) in sale.dishes" :key="dish.id">
+          <UiCard flush class="grid">
+            <div class="aspect-4/3"><UiPhoto :photo="dish.photo" :alt="dish.name" sizes="(min-width: 600px) 568px, 100vw" :eager="i === 0" /></div>
+            <div class="grid gap-1.5 p-3.5">
+              <div class="flex items-start justify-between gap-3"><h2 class="text-sub font-bold">{{ dish.name }}</h2><b class="text-sub tabular-nums">{{ money(dish.price) }}</b></div>
+              <p v-if="dish.description" class="text-soft">{{ dish.description }}</p>
+              <UiPill v-if="dish.left === 0" class="w-fit">Épuisé</UiPill>
+              <p v-else-if="dish.left <= 10" class="font-semibold">Il en reste {{ dish.left }}</p>
+            </div>
+          </UiCard>
+        </li>
+      </ul>
+    </template>
+  </QueryState>
+</template>

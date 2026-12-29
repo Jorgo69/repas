@@ -26,6 +26,7 @@ Table shops {
   id uuid [pk]
   user_id uuid [not null, unique, ref: - users.id]
   name varchar [not null, note: 'seul nom public']
+  search_name varchar [note: 'nom sans accents, pour la recherche']
   slug varchar [not null, unique, note: 'lien fixe de la boutique']
   photo_file_id uuid [ref: > files.id]
   city_id uuid [not null, ref: > cities.id]
@@ -154,6 +155,7 @@ Table dishes {
   category_id uuid [not null, ref: > categories.id]
   template_id uuid [ref: > dish_templates.id, note: 'vide = plat libre']
   name varchar [not null]
+  search_name varchar [note: 'nom sans accents, pour la recherche']
   description text
   photo_file_id uuid [ref: > files.id]
   price bigint [not null]
@@ -225,6 +227,9 @@ Table sales {
   weekly_plan_id uuid [ref: > weekly_plans.id, note: 'vide = vente unique']
   week_start date [note: 'avec weekly_plan_id : une seule vente par semaine']
   copied_from_sale_id uuid [ref: > sales.id]
+  is_custom boolean [not null, note: 'changée seulement cette semaine : la semaine type n y touche plus']
+  opened_at timestamptz [note: 'vide = jamais ouverte, donc sans page publique']
+  reminded_at timestamptz [note: 'rappel « ouvre demain » envoyé']
   indexes { (weekly_plan_id, week_start) [unique] }
 }
 Table sale_dishes {

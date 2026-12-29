@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:11
   @ Description: Prix de livraison : les nôtres ou les siens, et jusqu'où elle livre.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mardi 29 Décembre 2026 22:52
 -->
 <script setup lang="ts">
 import { myShopDeliveryPricesDestroy, myShopDeliveryPricesUpdate, myShopUpdate, useAction, useMyShopDeliveryPricesShow } from '@repas/contracts'
@@ -39,7 +42,7 @@ const save = useAction(async () => {
 </script>
 
 <template>
-  <PageTitle title="Livraison" text="Le client paie la livraison avec sa commande, selon la distance." />
+  <PageTitle title="Livraison" back="/ma-boutique/fiche" text="Le client paie la livraison avec sa commande, selon la distance." />
   <QueryState :pending="isPending" :error @retry="refetch()">
     <form class="grid gap-5" @submit.prevent="save.run()">
       <UiSegmented v-model="source" label="Prix utilisés" :options="[{ value: 'platform', label: 'Nos modèles' }, { value: 'own', label: 'Mes prix' }]" />

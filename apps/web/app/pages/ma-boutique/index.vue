@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:11
   @ Description: Accueil de la vendeuse : où en est son compte, et la seule chose à faire ensuite.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mardi 29 Décembre 2026 22:52
 -->
 <script setup lang="ts">
 import { useMyShopDishesIndex } from '@repas/contracts'
@@ -12,10 +15,13 @@ import { Check, Circle } from '@lucide/vue'
 definePageMeta({ middleware: 'connecte', layout: 'seller' })
 const { data: shop, isPending, error, refetch } = useShop()
 const { data: dishes } = useMyShopDishesIndex()
+const { sales, plans } = useSales()
+const sale = computed(() => sales.data.value?.data.find((one) => !['done', 'cancelled'].includes(one.status)))
 const steps = computed(() => (shop.value ? [
   { label: 'Votre boutique', done: true, href: '/ma-boutique/fiche' },
   { label: 'Pièce et numéro de retrait', done: !needsPapers(shop.value), href: '/ma-boutique/verification' },
   { label: 'Premier plat', done: Boolean(dishes.value?.data.length), href: '/ma-boutique/plats/nouveau' },
+  { label: 'Ma semaine de vente', done: Boolean(sales.data.value?.data.length || plans.data.value?.data.length), href: '/ma-boutique/ventes/nouvelle' },
 ] : []))
 const next = computed(() => steps.value.find((step) => !step.done))
 </script>
@@ -34,7 +40,11 @@ const next = computed(() => steps.value.find((step) => !step.done))
         </ul>
         <UiButton v-if="shop.status !== 'to_fix'" :href="next.href" block>{{ next.label }}</UiButton>
       </UiCard>
-      <UiNotice v-else-if="shop.status === 'approved'" tone="ok">Votre compte est validé.</UiNotice>
+      <UiNotice v-if="shop.status === 'approved' && next" tone="ok">Votre compte est validé.</UiNotice>
+      <UiCard v-if="sale" :href="`/ma-boutique/ventes/${sale.id}`" class="grid gap-1">
+        <span class="flex items-start justify-between gap-3"><b>{{ sale.dishes.map((dish) => dish.name).join(', ') }}</b><UiPill :tone="SALE_STATES[sale.status].tone">{{ SALE_STATES[sale.status].label }}</UiPill></span>
+        <span>{{ sale.status === 'ready' ? `Ouvre ${sayMoment(sale.opens_at)}` : `Commandes jusqu’à ${sayMoment(sale.closes_at)}` }}</span>
+      </UiCard>
     </template>
   </QueryState>
 </template>

@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:05
  *
  * @ Description: Plat d'une boutique.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:52
  */
 
 declare(strict_types=1);
@@ -20,6 +26,7 @@ use App\Shared\Database\Model;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 /**
  * @property string $id
@@ -39,6 +46,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 final class Dish extends Model
 {
     protected $casts = ['status' => DishStatus::class, 'price' => 'integer'];
+
+    /** Tient à jour le nom sans accents, pour la recherche. */
+    protected static function booted(): void
+    {
+        self::saving(static fn (self $row) => $row->setAttribute('search_name', Str::limit(Str::lower(Str::ascii($row->name)), 80, '')));
+    }
 
     /** @return BelongsTo<Category, $this> */
     public function category(): BelongsTo

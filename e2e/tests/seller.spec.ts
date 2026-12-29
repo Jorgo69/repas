@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 22:14
  * @ Description: Parcours de la vendeuse : ouvrir sa boutique, composer un Atassi, être validée par l'équipe.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mardi 29 Décembre 2026 22:52
  */
 
 import AxeBuilder from '@axe-core/playwright'
@@ -11,7 +14,7 @@ import { draw } from './drawing.ts'
 import { lastMessage, newPhone } from './person.ts'
 import { openTeam } from './team.ts'
 
-test.setTimeout(90_000)
+test.setTimeout(120_000)
 
 /** Aucun défaut d'accessibilité, et rien ne dépasse de l'écran. */
 async function sound(page: Page, name: string): Promise<void> {
@@ -75,18 +78,42 @@ test('ouvre sa boutique, compose un Atassi, et l’équipe valide', async ({ pag
   await page.getByRole('link', { name: 'Retour' }).click()
   await sound(page, 'plats')
 
-  await page.getByRole('link', { name: 'Livraison' }).click()
+  await page.getByRole('link', { name: 'Boutique' }).click()
+  await page.getByRole('link', { name: /Prix de livraison/ }).click()
   await page.getByText('Mes prix').click()
   await page.getByLabel('Prix, ligne 1').fill('300')
   await sound(page, 'livraison')
   await page.getByRole('button', { name: 'Enregistrer' }).click()
   await expect(page.getByText('Livraison enregistrée')).toBeVisible()
-  await page.getByRole('link', { name: 'Boutique' }).click()
+  await page.getByRole('link', { name: 'Retour' }).click()
   await expect(page.getByLabel('Nom de la boutique')).toHaveValue(shop)
   await sound(page, 'fiche')
   await page.getByRole('link', { name: 'Accueil' }).click()
   await expect(page.getByText('Nous vérifions votre compte')).toBeVisible()
   await sound(page, 'accueil')
+
+  // Sa semaine : tout est déjà rempli, il reste à cocher le plat
+  await page.getByRole('link', { name: 'Ventes' }).click()
+  await sound(page, 'ventes-vide')
+  await page.getByRole('link', { name: 'Nouvelle vente' }).click()
+  await page.getByRole('checkbox', { name: /Atassi/ }).check()
+  await sound(page, 'semaine')
+  await page.getByRole('button', { name: 'Enregistrer ma semaine' }).click()
+  // Un plat sans photo ne se vend pas : on l'ajoute, et la semaine commencée est gardée
+  await expect(page.getByText('Ajoutez d’abord une photo à « Atassi ».').first()).toBeVisible()
+  await page.getByRole('link', { name: 'Voir ce plat' }).click()
+  await page.getByLabel('Votre photo').setInputFiles({ name: 'atassi.jpg', mimeType: 'image/jpeg', buffer: await draw(page, seed + 7, '') })
+  await expect(page.getByText('Changer la photo')).toBeVisible()
+  await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+  await expect(page).toHaveURL(/\/plats$/)
+  await page.getByRole('link', { name: 'Ventes' }).click()
+  await page.getByRole('link', { name: 'Nouvelle vente' }).click()
+  await expect(page.getByRole('checkbox', { name: /Atassi/ })).toBeChecked()
+  await page.getByRole('button', { name: 'Enregistrer ma semaine' }).click()
+  await expect(page.getByText('Prête', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: /Atassi/ }).click()
+  await expect(page.getByText('Elle s’ouvrira dès que votre compte est validé.')).toBeVisible()
+  await page.getByRole('link', { name: 'Accueil' }).click()
 
   // L'équipe regarde la pièce, puis valide
   const team = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage()
@@ -100,7 +127,39 @@ test('ouvre sa boutique, compose un Atassi, et l’équipe valide', async ({ pag
   await card.getByRole('button', { name: 'Valider' }).click()
   await expect(card).toBeHidden()
   await page.reload()
-  await expect(page.getByText('Votre compte est validé.')).toBeVisible()
+  await expect(page.getByText('Nous vérifions votre compte')).toBeHidden()
+
+  // Ouverte seule par l'horloge, ou tout de suite par elle
+  await page.getByRole('link', { name: /Atassi/ }).click()
+  await expect(page.getByRole('heading', { name: 'Ma vente' })).toBeVisible()
+  const open = page.getByRole('button', { name: 'Ouvrir maintenant' })
+  const share = page.getByRole('button', { name: 'Partager sur WhatsApp' })
+  await expect(open.or(share)).toBeVisible()
+  if (await open.isVisible()) await open.click()
+  await expect(share).toBeVisible()
+  await expect.poll(() => page.getByAltText('Image à partager').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1080)
+  await sound(page, 'vente')
+  await page.getByRole('button', { name: 'Changer les plats' }).click()
+  await page.getByRole('button', { name: 'Ne rien changer' }).click()
+
+  // Un client, sans compte, la trouve
+  const guest = await (await browser.newContext({ ...test.info().project.use })).newPage()
+  await guest.goto(`/?q=${encodeURIComponent(shop.toUpperCase())}`)
+  await sound(guest, 'cette-semaine')
+  await guest.getByRole('link', { name: /Atassi/ }).first().click()
+  await expect(guest.getByText(/Commandez avant/)).toBeVisible()
+  await sound(guest, 'page-vente')
+  // L'aperçu du lien est dans la page dès le serveur
+  expect(await (await request.get(guest.url())).text()).toMatch(/og:image" content="[^"]+\/image\/link"/)
+  await guest.getByRole('link', { name: shop }).click()
+  await expect(guest.getByRole('heading', { name: shop })).toBeVisible()
+  await sound(guest, 'page-boutique')
+
+  await page.getByRole('button', { name: 'Arrêter de prendre des commandes' }).click()
+  await expect(page.getByText('En pause', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Retour' }).click()
+  await page.getByRole('link', { name: /Ma semaine/ }).click()
+  await sound(page, 'semaine-type')
 })
 
 test('l’équipe tient le catalogue et les villes', async ({ page, isMobile }) => {

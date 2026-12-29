@@ -5,7 +5,7 @@
   @ Description: Choisit une photo, la montre tout de suite, l'envoie, puis dit si elle est acceptée.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 22:25
+  @ Modified time: Mardi 29 Décembre 2026 22:52
 -->
 <script setup lang="ts">
 import { Camera, LoaderCircle } from '@lucide/vue'
@@ -32,7 +32,8 @@ const id = useId()
 const shown = ref<string | null>(null)
 const sent = ref<SentPhoto | null>(null)
 const failure = ref<string | null>(null)
-const sending = ref(false)
+/** Envoi en cours : le formulaire attend, sinon la photo se perdrait sans un mot */
+const sending = defineModel<boolean>('sending', { default: false })
 let timer: ReturnType<typeof setTimeout> | undefined
 let localUrl: string | null = null
 

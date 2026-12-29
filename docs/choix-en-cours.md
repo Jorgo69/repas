@@ -20,3 +20,9 @@
 | 2026-12-29 | 5 | Options retirées d'un plat | archivées, pas effacées | une commande passée garde ses choix |
 | 2026-12-29 | 5 | Prix inhabituel d'un plat | confirmation sous 200 F et au-dessus de 20 000 F | un zéro oublié ou en trop |
 | 2026-12-29 | 5 | Positions des repères de départ | relevées sur une carte, à vérifier avant l'ouverture | elles fixent le prix de la livraison |
+| 2026-12-29 | 6 | Serveur arrêté à l'heure d'ouverture | la vente s'ouvre avec du retard, dès le retour | une vente promise ne disparaît pas |
+| 2026-12-29 | 6 | Vendeuse qui ne revient plus | deux ouvertures sans la voir mettent sa semaine en pause, avec un message | ne pas faire attendre des clients pour rien |
+| 2026-12-29 | 6 | Compte pas encore validé | la vente attend ; si l'heure limite passe, on prépare la semaine suivante | elle prépare tout sans attendre notre réponse |
+| 2026-12-29 | 6 | Une seule vente préparée d'avance | la suivante se prépare à l'ouverture de la précédente | changer sa semaine reste simple |
+| 2026-12-29 | 6 | Distance montrée au client | arrondie | elle ne permet pas de situer la cuisine |
+| 2026-12-29 | 6 | Enregistrer pendant l'envoi d'une photo | le bouton attend la fin de l'envoi | sinon la photo se perd sans un mot |
