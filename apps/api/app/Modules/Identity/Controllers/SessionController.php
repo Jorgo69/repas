@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: Connexion d'une personne : code reçu, session, nom.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -30,7 +36,9 @@ final class SessionController
     /**
      * Envoie un code.
      *
-     * @response 202 array{sent: true}
+     * @status 202
+     *
+     * @response array{sent: true}
      */
     public function code(Request $request): JsonResponse
     {
@@ -43,7 +51,9 @@ final class SessionController
     /**
      * Ouvre une session avec le code. Le jeton voyage dans un cookie, jamais dans la réponse.
      *
-     * @response 201 array{id: string, name: string|null, phone: string|null, email: string|null}
+     * @status 201
+     *
+     * @response array{id: string, name: string|null, phone: string|null, email: string|null}
      */
     public function store(Request $request): JsonResponse
     {

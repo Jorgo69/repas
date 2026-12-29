@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:39
  *
  * @ Description: Back-office : contenus à vérifier et mots interdits.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -68,7 +74,9 @@ final class ModerationController
     /**
      * Ajoute un mot.
      *
-     * @response 201 array{saved: true}
+     * @status 201
+     *
+     * @response array{saved: true}
      */
     public function addTerm(Request $request, Audit $audit): JsonResponse
     {

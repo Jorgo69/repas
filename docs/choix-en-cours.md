@@ -14,3 +14,9 @@
 | 2026-12-29 | 4 | Télémétrie d'une dépendance | version épinglée sans télémétrie, service sans accès à Internet | aucune photo ni trace ne sort |
 | 2026-12-29 | 4 | Signalements qui masquent | seuls les comptes connectés comptent | un appareil s'invente, une concurrente pourrait tout masquer |
 | 2026-12-29 | 4 | Seuil de nudité | 75 sur 100, réglable, à revoir sur de vraies photos | un doute ne bloque jamais une vente |
+| 2026-12-29 | 5 | La même pièce d'identité sert à deux comptes | l'équipe est prévenue, rien n'est bloqué | deux personnes d'une famille peuvent se tromper ; une fraude se voit |
+| 2026-12-29 | 5 | Valider un compte | le bouton s'active après l'ouverture de la pièce, et chaque ouverture est notée | on ne valide pas sans regarder |
+| 2026-12-29 | 5 | Photo de pièce floue | un conseil sur le téléphone, jamais un blocage | certains téléphones font des photos douces mais lisibles |
+| 2026-12-29 | 5 | Options retirées d'un plat | archivées, pas effacées | une commande passée garde ses choix |
+| 2026-12-29 | 5 | Prix inhabituel d'un plat | confirmation sous 200 F et au-dessus de 20 000 F | un zéro oublié ou en trop |
+| 2026-12-29 | 5 | Positions des repères de départ | relevées sur une carte, à vérifier avant l'ouverture | elles fixent le prix de la livraison |

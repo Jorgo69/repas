@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: Adresses du back-office communes à toute l'équipe et à l'administrateur.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -20,6 +26,7 @@ Route::prefix('team')->name('team.')->group(function (): void {
     Route::post('sessions', [TeamSessionController::class, 'store'])->middleware('throttle:team-login')->name('sessions.store');
     Route::middleware('auth:staff')->group(function (): void {
         Route::get('me', [TeamSessionController::class, 'show'])->name('me');
+        Route::get('todo', [TeamSessionController::class, 'todo'])->name('todo');
         Route::delete('sessions/current', [TeamSessionController::class, 'destroy'])->name('sessions.destroy');
         Route::middleware('role:admin')->controller(AdministrationController::class)->group(function (): void {
             Route::get('settings', 'settings')->name('settings.index');

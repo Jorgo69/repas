@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 21:25
  * @ Description: Prépare les appels à l'API et la mémoire des données, sur le serveur comme dans le navigateur.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 import { ApiError, configureApi, uuid } from '@repas/contracts'
@@ -30,4 +33,6 @@ export default defineNuxtPlugin((nuxt) => {
   // Ce que le serveur a lu n'est pas redemandé par le téléphone
   if (import.meta.server) nuxt.hooks.hook('app:rendered', () => { state.value = dehydrate(queryClient) })
   else if (state.value) hydrate(queryClient, state.value)
+
+  return { provide: { queryClient } }
 })

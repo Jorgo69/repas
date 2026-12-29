@@ -27,12 +27,14 @@ import {
 
 import type {
   AuthenticationExceptionResponse,
+  LoginCodesStore200,
   LoginCodesStore429,
   LoginCodesStoreBody,
   MeShow200,
   MeUpdate200,
   MeUpdateBody,
   SessionsDestroy200,
+  SessionsStore200,
   SessionsStore429,
   SessionsStoreBody,
   ValidationExceptionResponse
@@ -76,9 +78,9 @@ export const getLoginCodesStoreUrl = () => {
 /**
  * @summary Envoie un code
  */
-export const loginCodesStore = async (loginCodesStoreBody: LoginCodesStoreBody, options?: Parameters<typeof call>[1]): Promise<202> => {
+export const loginCodesStore = async (loginCodesStoreBody: LoginCodesStoreBody, options?: Parameters<typeof call>[1]): Promise<LoginCodesStore200> => {
 
-  return call<202>(getLoginCodesStoreUrl(),
+  return call<LoginCodesStore200>(getLoginCodesStoreUrl(),
   {
     ...options,
     method: 'POST',
@@ -147,9 +149,9 @@ export const useLoginCodesStore = <TError = ValidationExceptionResponse | LoginC
 /**
  * @summary Ouvre une session avec le code. Le jeton voyage dans un cookie, jamais dans la réponse
  */
-export const sessionsStore = async (sessionsStoreBody: SessionsStoreBody, options?: Parameters<typeof call>[1]): Promise<201> => {
+export const sessionsStore = async (sessionsStoreBody: SessionsStoreBody, options?: Parameters<typeof call>[1]): Promise<SessionsStore200> => {
 
-  return call<201>(getSessionsStoreUrl(),
+  return call<SessionsStore200>(getSessionsStoreUrl(),
   {
     ...options,
     method: 'POST',

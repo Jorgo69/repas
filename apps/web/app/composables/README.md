@@ -1,0 +1,15 @@
+# composables
+
+Fonctions partagées par les pages.
+
+<!-- inventaire : écrit par scripts/readmes.mjs -->
+| Fichier | Rôle | Auteur | Date |
+|---|---|---|---|
+| `debounce.ts` | Attend la fin de la frappe avant de chercher. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `draft.ts` | Garde une saisie en cours sur le téléphone : une coupure ou un appel ne fait rien perdre. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `photo.ts` | Envoi d'une photo et suivi de son contrôle, pour UiPhotoPicker. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `shop.ts` | Boutique de la personne connectée, et de quoi la relire après un changement. | Ibra Le Jorgo | 29 Décembre 2026 |
+<!-- fin inventaire -->
+
+## Historique
+- 2026-12-29 : création.

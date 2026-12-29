@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 21:42
   @ Description: Choisit une photo, la montre tout de suite, l'envoie, puis dit si elle est acceptée.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mardi 29 Décembre 2026 22:25
 -->
 <script setup lang="ts">
 import { Camera, LoaderCircle } from '@lucide/vue'
@@ -90,7 +93,8 @@ async function picked(event: Event): Promise<void> {
     <span class="font-semibold">{{ label }}</span>
     <label :for="id" class="relative grid aspect-4/3 w-full max-w-90 cursor-pointer place-items-center overflow-hidden rounded-card border-[1.5px] border-dashed bg-block text-link focus-within:ring-2 focus-within:ring-link" :class="problem ? 'border-error' : 'border-edge'">
       <img v-if="shown ?? current" :src="(shown ?? current)!" alt="" class="absolute inset-0 size-full object-cover" :class="{ 'opacity-60': sending || sent?.state === 'refused' }" />
-      <span class="relative flex min-h-12 items-center gap-2 rounded-control bg-page px-4 font-semibold">
+      <!-- En bas dès qu'il y a une photo, pour ne pas la cacher -->
+      <span class="relative flex min-h-12 items-center gap-2 rounded-control bg-page px-4 font-semibold" :class="(shown ?? current) && 'mb-3 self-end'">
         <component :is="sending ? LoaderCircle : Camera" :size="20" :class="{ 'animate-spin': sending }" aria-hidden="true" />{{ (shown ?? current) ? 'Changer la photo' : 'Choisir une photo' }}
       </span>
       <input :id type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" :disabled="sending" :aria-label="label" :aria-describedby="`${id}-aide`" :aria-invalid="Boolean(problem) || undefined" @change="picked" />

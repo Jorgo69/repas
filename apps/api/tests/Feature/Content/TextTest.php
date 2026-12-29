@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:39
  *
  * @ Description: Textes publics : coordonnées, mots de la liste, essais répétés, signalements.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -76,7 +82,7 @@ it('masque après trois comptes différents, jamais pour des appareils inventés
 
         public function type(): SubjectType
         {
-            return SubjectType::Dish;
+            return SubjectType::Rating;
         }
 
         public function isPublic(string $id): bool
@@ -103,7 +109,7 @@ it('masque après trois comptes différents, jamais pour des appareils inventés
     };
     app()->instance('test-dish', $dish);
     app()->tag('test-dish', ModeratedSubject::TAG);
-    $report = ['type' => 'dish', 'id' => (string) Str::uuid7(), 'reason' => 'fake'];
+    $report = ['type' => 'rating', 'id' => (string) Str::uuid7(), 'reason' => 'fake'];
     foreach (range(1, 4) as $_) {
         $this->deviceId = (string) Str::uuid7();
         $this->postJson('/v1/reports', $report)->assertCreated();

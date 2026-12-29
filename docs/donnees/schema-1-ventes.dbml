@@ -27,6 +27,7 @@ Table shops {
   user_id uuid [not null, unique, ref: - users.id]
   name varchar [not null, note: 'seul nom public']
   slug varchar [not null, unique, note: 'lien fixe de la boutique']
+  photo_file_id uuid [ref: > files.id]
   city_id uuid [not null, ref: > cities.id]
   place_description text [not null, note: 'indication : portail bleu, en face de… ; jamais public']
   landmark_id uuid [ref: > landmarks.id, note: 'repère connu, si pas de GPS']
@@ -35,6 +36,8 @@ Table shops {
   delivery_prices varchar [not null, note: 'platform = nos modèles (défaut) | own = shop_delivery_tiers']
   max_delivery_distance_m int [note: 'jusqu où elle livre ; vide = tous nos paliers']
   status varchar [not null, note: 'incomplete | to_review | to_fix | approved | refused | suspended']
+  status_reason varchar [note: 'phrase lue par la vendeuse']
+  is_hidden boolean [not null, note: 'masquée après des signalements, en attendant l équipe']
 }
 Table shop_reviews_by_team {
   id uuid [pk]
@@ -114,9 +117,9 @@ Table delivery_tiers {
   id uuid [pk]
   city_id uuid [not null, ref: > cities.id]
   max_distance_m int [not null]
-  price bigint [not null]
+  price bigint [note: 'vide = palier arrêté à cette date']
   applies_from timestamptz [not null]
-  staff_id uuid [not null, ref: > staff_members.id]
+  staff_id uuid [ref: > staff_members.id]
   indexes { (city_id, max_distance_m, applies_from) [unique] }
   Note: 'Prix modèles de la plateforme, appliqués par défaut (16).'
 }
@@ -163,12 +166,14 @@ Table option_groups {
   min_choices smallint [not null, note: '0 = facultatif']
   max_choices smallint [not null]
   position int [not null]
+  is_archived boolean [not null]
 }
 Table options {
   id uuid [pk]
   option_group_id uuid [not null, ref: > option_groups.id]
   name varchar [not null]
   extra_price bigint [not null]
+  position int [not null]
   is_archived boolean [not null]
 }
 

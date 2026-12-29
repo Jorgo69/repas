@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:39
  *
  * @ Description: Envoi d'une photo, suivi de son contrôle, lecture d'une image fermée.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -32,7 +38,9 @@ final class FileController
     /**
      * Envoie une photo. La réponse part avant l'analyse : « state » dit où elle en est.
      *
-     * @response 201 array{id: string, state: 'checking'|'published'|'held'|'refused', reason: string|null, preview: string|null}
+     * @status 201
+     *
+     * @response array{id: string, state: 'checking'|'published'|'held'|'refused', reason: string|null, preview: string|null}
      */
     public function store(Request $request): JsonResponse
     {
@@ -50,7 +58,9 @@ final class FileController
     /**
      * Photo d'un plat modèle, par l'équipe : nettoyée, puis publiée sans attendre.
      *
-     * @response 201 array{id: string, state: 'checking'|'published'|'held'|'refused', reason: string|null, preview: string|null}
+     * @status 201
+     *
+     * @response array{id: string, state: 'checking'|'published'|'held'|'refused', reason: string|null, preview: string|null}
      */
     public function storeForTeam(Request $request): JsonResponse
     {

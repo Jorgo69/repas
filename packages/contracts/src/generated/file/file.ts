@@ -33,8 +33,10 @@ import type {
 import type {
   AuthenticationExceptionResponse,
   FilesShow200,
+  FilesStore200,
   FilesStore429,
   FilesStoreBody,
+  TeamFilesStore200,
   TeamFilesStoreBody,
   ValidationExceptionResponse
 } from '../api.schemas.ts';
@@ -138,12 +140,12 @@ export const getFilesStoreUrl = () => {
 /**
  * @summary Envoie une photo. La réponse part avant l'analyse : « state » dit où elle en est
  */
-export const filesStore = async (filesStoreBody: FilesStoreBody, options?: Parameters<typeof call>[1]): Promise<201> => {
+export const filesStore = async (filesStoreBody: FilesStoreBody, options?: Parameters<typeof call>[1]): Promise<FilesStore200> => {
     const formData = new FormData();
 formData.append(`file`, filesStoreBody.file);
 formData.append(`purpose`, filesStoreBody.purpose);
 
-  return call<201>(getFilesStoreUrl(),
+  return call<FilesStore200>(getFilesStoreUrl(),
   {
     ...options,
     method: 'POST'
@@ -288,11 +290,11 @@ export const getTeamFilesStoreUrl = () => {
 /**
  * @summary Photo d'un plat modèle, par l'équipe : nettoyée, puis publiée sans attendre
  */
-export const teamFilesStore = async (teamFilesStoreBody: TeamFilesStoreBody, options?: Parameters<typeof call>[1]): Promise<201> => {
+export const teamFilesStore = async (teamFilesStoreBody: TeamFilesStoreBody, options?: Parameters<typeof call>[1]): Promise<TeamFilesStore200> => {
     const formData = new FormData();
 formData.append(`file`, teamFilesStoreBody.file);
 
-  return call<201>(getTeamFilesStoreUrl(),
+  return call<TeamFilesStore200>(getTeamFilesStoreUrl(),
   {
     ...options,
     method: 'POST'

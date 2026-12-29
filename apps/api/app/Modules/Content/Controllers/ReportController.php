@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:39
  *
  * @ Description: Signalement d'un contenu par n'importe qui.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -27,7 +33,9 @@ final class ReportController
     /**
      * Signale un plat, une boutique ou un avis.
      *
-     * @response 201 array{saved: true}
+     * @status 201
+     *
+     * @response array{saved: true}
      */
     public function store(Request $request, CommandBus $commands): JsonResponse
     {

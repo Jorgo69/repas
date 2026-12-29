@@ -4,7 +4,7 @@
 # @ Description: Contrôles faits par GitHub sur chaque PR, puis sur chaque branche permanente.
 # @ Modified by: Ibra Le Jorgo
 # @ Email: ibralejorgo@gmail.com
-# @ Modified time: Mardi 29 Décembre 2026 21:55
+# @ Modified time: Mardi 29 Décembre 2026 22:25
 name: CI
 on:
   pull_request:
@@ -56,7 +56,7 @@ jobs:
           docker compose -f docker/compose.local.yml exec -T api php artisan key:generate
       - run: docker compose -f docker/compose.local.yml exec -T api vendor/bin/pint --test
       - run: docker compose -f docker/compose.local.yml exec -T api vendor/bin/phpstan analyse --no-progress --memory-limit=1G
-      - run: docker compose -f docker/compose.local.yml exec -T api vendor/bin/pest --coverage --min=80
+      - run: docker compose -f docker/compose.local.yml exec -T api vendor/bin/pest --parallel --processes=2 --coverage --min=80
 
   analyse:
     runs-on: ubuntu-latest

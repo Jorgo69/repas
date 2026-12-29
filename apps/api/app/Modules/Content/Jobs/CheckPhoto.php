@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:39
  *
  * @ Description: Analyse une photo, puis la publie, la refuse ou la fait vérifier par l'équipe (décision 21).
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -38,9 +44,6 @@ final class CheckPhoto implements ShouldQueue
 
     /** @var list<int> attente en secondes avant chaque nouvel essai */
     public array $backoff = [5, 30, 120];
-
-    /** Points différents, sur 64, entre deux copies d'une même photo. */
-    private const NEAR = 4;
 
     public function __construct(private readonly string $fileId) {}
 
@@ -96,8 +99,7 @@ final class CheckPhoto implements ShouldQueue
     /** Déjà utilisée par quelqu'un d'autre, ou déjà refusée. */
     private function isCopy(StoredFile $file): bool
     {
-        return $file->fingerprint !== null && StoredFile::query()->whereKeyNot($file->id)->whereNotNull('fingerprint')
-            ->whereRaw('bit_count((fingerprint # ?)::bit(64)) <= ?', [$file->fingerprint, self::NEAR])
+        return $file->copies()
             ->where(static fn ($q) => $q->where('user_id', 'is distinct from', $file->user_id)->orWhere('review_state', ReviewState::Refused))
             ->exists();
     }

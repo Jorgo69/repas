@@ -3,34 +3,18 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 21:44
  * @ Description: Photos avec la vraie analyse : numéro refusé, photo simple publiée, copie vérifiée par l'équipe.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
+import { expect, test, type APIRequestContext } from '@playwright/test'
 import { send, signIn } from './person.ts'
+import { draw } from './drawing.ts'
 import { openTeam } from './team.ts'
 
 test.skip(({ isMobile }) => isMobile, 'Même parcours sur les deux tailles')
 test.setTimeout(150_000)
-
-/** Dessine une « photo » dans le navigateur, avec un texte ou non. */
-async function draw(page: Page, seed: number, text = ''): Promise<Buffer> {
-  const url = await page.evaluate(([seed, text]) => {
-    const canvas = Object.assign(document.createElement('canvas'), { width: 1200, height: 900 })
-    const pen = canvas.getContext('2d')!
-    let n = seed as number
-    const next = () => (n = (n * 16807) % 2147483647) / 2147483647
-    for (let i = 0; i < 40; i++) {
-      pen.fillStyle = `hsl(${90 + next() * 50} 60% ${20 + next() * 60}%)`
-      pen.beginPath(); pen.arc(next() * 1200, next() * 900, 60 + next() * 200, 0, 7); pen.fill()
-    }
-    if (text) {
-      pen.fillStyle = '#fff'; pen.fillRect(100, 380, 1000, 140)
-      pen.fillStyle = '#111'; pen.font = 'bold 90px sans-serif'; pen.fillText(text as string, 160, 485)
-    }
-    return canvas.toDataURL('image/jpeg', 0.9)
-  }, [seed, text] as const)
-  return Buffer.from(url.split(',')[1]!, 'base64')
-}
 
 /** Envoie une photo et attend la fin du contrôle. */
 async function upload(request: APIRequestContext, buffer: Buffer): Promise<{ id: string; state: string; reason: string | null; preview: string }> {

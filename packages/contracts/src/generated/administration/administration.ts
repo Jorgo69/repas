@@ -34,8 +34,10 @@ import type {
   TeamAuditLogsIndex200,
   TeamAuditLogsIndexParams,
   TeamSettingsIndex200,
+  TeamSettingsStore200,
   TeamSettingsStoreBody,
   TeamStaffIndex200,
+  TeamStaffStore200,
   TeamStaffStoreBody,
   TeamStaffUpdate200,
   TeamStaffUpdateBody,
@@ -156,9 +158,9 @@ export const getTeamSettingsStoreUrl = () => {
 /**
  * @summary Ajoute une valeur ; l'ancienne reste visible
  */
-export const teamSettingsStore = async (teamSettingsStoreBody: TeamSettingsStoreBody, options?: Parameters<typeof call>[1]): Promise<201> => {
+export const teamSettingsStore = async (teamSettingsStoreBody: TeamSettingsStoreBody, options?: Parameters<typeof call>[1]): Promise<TeamSettingsStore200> => {
 
-  return call<201>(getTeamSettingsStoreUrl(),
+  return call<TeamSettingsStore200>(getTeamSettingsStoreUrl(),
   {
     ...options,
     method: 'POST',
@@ -303,9 +305,9 @@ export const getTeamStaffStoreUrl = () => {
 /**
  * @summary Ajoute un membre
  */
-export const teamStaffStore = async (teamStaffStoreBody: TeamStaffStoreBody, options?: Parameters<typeof call>[1]): Promise<201> => {
+export const teamStaffStore = async (teamStaffStoreBody: TeamStaffStoreBody, options?: Parameters<typeof call>[1]): Promise<TeamStaffStore200> => {
 
-  return call<201>(getTeamStaffStoreUrl(),
+  return call<TeamStaffStore200>(getTeamStaffStoreUrl(),
   {
     ...options,
     method: 'POST',

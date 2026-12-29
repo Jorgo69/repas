@@ -5,7 +5,7 @@
  * @ Description: Porte d'entrée des composants communs.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 21:55
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 export { cx } from './cx.ts'
@@ -44,3 +44,5 @@ export { default as UiWeekBand } from './components/UiWeekBand.vue'
 export type { SentPhoto } from './components/UiPhotoPicker.vue'
 export type { PhotoUrls } from './components/UiPhoto.vue'
 export type { Column } from './components/UiTable.vue'
+export { default as UiLoad } from './components/UiLoad.vue'
+export { isBlurry } from './blur.ts'

@@ -5,6 +5,8 @@ Code des composants.
 <!-- inventaire : écrit par scripts/readmes.mjs -->
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
+| `blur.test.ts` | Netteté : un damier est net, un dégradé est flou. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `blur.ts` | Repère une photo floue sur le téléphone, avant l'envoi. C'est un conseil, jamais un blocage. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `cx.test.ts` | Assemblage des classes. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `cx.ts` | Assemble des classes Tailwind : la dernière l'emporte quand deux se contredisent. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `index.ts` | Porte d'entrée des composants communs. | Ibra Le Jorgo | 29 Décembre 2026 |

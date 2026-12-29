@@ -6,6 +6,7 @@ Calculs et règles réutilisés par plusieurs classes du module.
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
 | `ContactDetector.php` | Trouve un numéro, un email ou un lien dans un texte, même déguisé : en lettres, coupé, en émojis, avec O pour 0. Mêmes cas que l'écran (tests/fixtures/contact-cases.json). | Ibra Le Jorgo | 29 Décembre 2026 |
+| `ContentTodo.php` | Contenus à vérifier, dans la liste « À faire ». | Ibra Le Jorgo | 29 Décembre 2026 |
 | `FileSubject.php` | Vérification d'une photo par l'équipe. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `HttpImageAnalysis.php` | Appelle notre service d'analyse, sur le réseau interne. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `ImageFindings.php` | Ce que l'analyse a trouvé dans une image. | Ibra Le Jorgo | 29 Décembre 2026 |

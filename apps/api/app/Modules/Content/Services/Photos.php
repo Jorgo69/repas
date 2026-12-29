@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:39
  *
  * @ Description: Range les fichiers : en attente et privés sur un disque fermé, publics seulement une fois acceptés.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -58,8 +64,19 @@ final class Photos
         return StoredFile::query()->create([
             'id' => $id, 'purpose' => $purpose, 'visibility' => $purpose->isPublic() ? 'public' : 'private', 'user_id' => $userId,
             'review_state' => $purpose->isPublic() ? ReviewState::Checking : ReviewState::Published,
-            'fingerprint' => $purpose->isPublic() ? $this->images->fingerprint($clean) : null, 'size_bytes' => strlen($clean),
+            'fingerprint' => $this->images->fingerprint($clean), 'size_bytes' => strlen($clean),
         ]);
+    }
+
+    /**
+     * Vérifie qu'une photo appartient bien à la personne qui veut s'en servir.
+     *
+     * @throws ApiException 422 photo inconnue, d'une autre personne ou refusée
+     */
+    public function mine(string $id, string $userId, FilePurpose $purpose, string $field): StoredFile
+    {
+        return StoredFile::query()->where('user_id', $userId)->where('purpose', $purpose)->where('review_state', '<>', ReviewState::Refused)->find($id)
+            ?? throw ApiException::field($field, 'Renvoyez cette photo.');
     }
 
     /** Image propre encore en attente, pour l'analyse. */

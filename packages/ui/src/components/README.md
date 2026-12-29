@@ -15,6 +15,7 @@ Un fichier par composant, préfixe `Ui`. Tous se voient sur la page `/design-sys
 | `UiEmpty.vue` | Écran vide ou en erreur : une phrase, une explication et une action. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiField.vue` | Entoure un champ : son nom au-dessus, l'aide ou l'erreur en dessous, reliés pour les lecteurs d'écran. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiInput.vue` | Champ de texte, avec un nom, une aide et une erreur. Peut porter un texte ou une icône avant et après. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `UiLoad.vue` | Montre le chargement, l'erreur ou le vide d'une liste, puis son contenu. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiMoneyInput.vue` | Champ pour un montant en francs : les milliers s'espacent pendant la frappe, la valeur rendue est un nombre. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiNotice.vue` | Message dans la page : information, réussite, attente ou erreur. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiPhoneInput.vue` | Champ pour un numéro de téléphone du Bénin. Rend le numéro international, ou une valeur vide tant qu'il est incomplet. | Ibra Le Jorgo | 29 Décembre 2026 |

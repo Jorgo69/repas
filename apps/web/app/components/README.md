@@ -3,7 +3,10 @@
 Morceaux d'écran propres au site.
 
 <!-- inventaire : écrit par scripts/readmes.mjs -->
-Aucun fichier signé ici : voir les sous-dossiers.
+| Fichier | Rôle | Auteur | Date |
+|---|---|---|---|
+| `PageTitle.vue` | Titre d'une page, avec un retour quand on vient d'une liste. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `QueryState.vue` | Relie une demande à l'API à son affichage : chargement, erreur ou contenu. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->
 
 ## Historique

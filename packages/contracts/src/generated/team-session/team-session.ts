@@ -32,6 +32,7 @@ import type {
   TeamSessionsStore200,
   TeamSessionsStore429,
   TeamSessionsStoreBody,
+  TeamTodo200,
   ValidationExceptionResponse
 } from '../api.schemas.ts';
 
@@ -200,6 +201,82 @@ export function useTeamMe<TData = Awaited<ReturnType<typeof teamMe>>, TError = A
   const query = useQuery(queryOptions as UseQueryOptions<Awaited<ReturnType<typeof teamMe>>, TError, TData>, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamMe>>, TError> };
 
   query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, Awaited<ReturnType<typeof teamMe>>, TError>;
+
+  return query;
+}
+
+
+
+
+
+
+export const getTeamTodoUrl = () => {
+
+
+
+
+  return `/team/todo`
+}
+
+/**
+ * @summary Ce qui attend ce membre, le plus urgent en haut
+ */
+export const teamTodo = async ( options?: Parameters<typeof call>[1]): Promise<TeamTodo200> => {
+
+  return call<TeamTodo200>(getTeamTodoUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTeamTodoQueryKey = () => {
+    const queryKey = [
+    'team','todo'
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof teamTodo>>, AuthenticationExceptionResponse>;
+    }
+
+
+export const getTeamTodoQueryOptions = <TData = Awaited<ReturnType<typeof teamTodo>>, TError = AuthenticationExceptionResponse>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamTodo>>, TError, TData>>, request?: SecondParameter<typeof call>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  getTeamTodoQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof teamTodo>>> = ({ signal }) => teamTodo({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof teamTodo>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamTodo>>, TError> }
+}
+
+export type TeamTodoQueryResult = NonNullable<Awaited<ReturnType<typeof teamTodo>>>
+export type TeamTodoQueryError = AuthenticationExceptionResponse
+
+
+/** @summary Ce qui attend ce membre, le plus urgent en haut */
+export function useTeamTodo<TData = Awaited<ReturnType<typeof teamTodo>>, TError = AuthenticationExceptionResponse>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamTodo>>, TError, TData>>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient
+ ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamTodo>>, TError> } {
+
+  const queryOptions = getTeamTodoQueryOptions(options)
+
+  const query = useQuery(queryOptions as UseQueryOptions<Awaited<ReturnType<typeof teamTodo>>, TError, TData>, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamTodo>>, TError> };
+
+  query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, Awaited<ReturnType<typeof teamTodo>>, TError>;
 
   return query;
 }

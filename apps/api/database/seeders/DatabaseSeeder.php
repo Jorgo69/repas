@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:27
  *
  * @ Description: Données d'essai du poste, toutes inventées. Refuse de tourner en ligne.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -25,6 +31,6 @@ final class DatabaseSeeder extends Seeder
         if (app()->isProduction()) {
             throw new RuntimeException('Données d’essai interdites en ligne.');
         }
-        $this->call([StaffSeeder::class]);
+        $this->call([StartSeeder::class, StaffSeeder::class]);
     }
 }

@@ -28,6 +28,7 @@ import {
 import type {
   AuthenticationExceptionResponse,
   TeamBlockedTermsIndex200,
+  TeamBlockedTermsStore200,
   TeamBlockedTermsStoreBody,
   TeamBlockedTermsTest200,
   TeamBlockedTermsTestBody,
@@ -301,9 +302,9 @@ export const getTeamBlockedTermsStoreUrl = () => {
 /**
  * @summary Ajoute un mot
  */
-export const teamBlockedTermsStore = async (teamBlockedTermsStoreBody: TeamBlockedTermsStoreBody, options?: Parameters<typeof call>[1]): Promise<201> => {
+export const teamBlockedTermsStore = async (teamBlockedTermsStoreBody: TeamBlockedTermsStoreBody, options?: Parameters<typeof call>[1]): Promise<TeamBlockedTermsStore200> => {
 
-  return call<201>(getTeamBlockedTermsStoreUrl(),
+  return call<TeamBlockedTermsStore200>(getTeamBlockedTermsStoreUrl(),
   {
     ...options,
     method: 'POST',

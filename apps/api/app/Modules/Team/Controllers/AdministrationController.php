@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: Réservé à l'administrateur : réglages, membres de l'équipe et traces.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 22:25
  */
 
 declare(strict_types=1);
@@ -46,7 +52,9 @@ final class AdministrationController
     /**
      * Ajoute une valeur ; l'ancienne reste visible.
      *
-     * @response 201 array{saved: true}
+     * @status 201
+     *
+     * @response array{saved: true}
      */
     public function changeSetting(Request $request): JsonResponse
     {
@@ -69,7 +77,9 @@ final class AdministrationController
     /**
      * Ajoute un membre.
      *
-     * @response 201 array{id: string, name: string, email: string, status: string, roles: list<string>, has_code: bool}
+     * @status 201
+     *
+     * @response array{id: string, name: string, email: string, status: string, roles: list<string>, has_code: bool}
      */
     public function addStaff(Request $request): JsonResponse
     {

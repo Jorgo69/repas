@@ -16,6 +16,7 @@ import type {
 } from '@tanstack/vue-query';
 
 import type {
+  ReportsStore200,
   ReportsStore429,
   ReportsStoreBody,
   ValidationExceptionResponse
@@ -59,9 +60,9 @@ export const getReportsStoreUrl = () => {
 /**
  * @summary Signale un plat, une boutique ou un avis
  */
-export const reportsStore = async (reportsStoreBody: ReportsStoreBody, options?: Parameters<typeof call>[1]): Promise<201> => {
+export const reportsStore = async (reportsStoreBody: ReportsStoreBody, options?: Parameters<typeof call>[1]): Promise<ReportsStore200> => {
 
-  return call<201>(getReportsStoreUrl(),
+  return call<ReportsStore200>(getReportsStoreUrl(),
   {
     ...options,
     method: 'POST',
