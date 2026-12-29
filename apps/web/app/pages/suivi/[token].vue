@@ -3,10 +3,14 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 23:08
   @ Description: Suivi d'une commande par son lien secret : payer, montrer le code, savoir où elle en est.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mardi 29 Décembre 2026 23:28
 -->
 <script setup lang="ts">
-import { trackingPaymentCheck, trackingPaymentsStore, useAction, useTrackingShow } from '@repas/contracts'
-import { UiButton, UiCard, UiNotice, UiTimeline } from '@repas/ui'
+import { trackingCallRequest, trackingPaymentCheck, trackingPaymentsStore, trackingPosition, useAction, useTrackingShow } from '@repas/contracts'
+import { UiButton, UiCard, UiNotice, UiTimeline, showToast } from '@repas/ui'
+import type { Position } from '~/components/place/LocateButton.vue'
 
 const token = String(useRoute().params.token)
 // Le lien est un secret : ni moteur de recherche, ni site suivant
@@ -31,11 +35,12 @@ const pay = useAction(async () => {
   if (url) location.href = url
   else await refetch()
 })
-const isRunning = computed(() => order.value && !['to_pay', 'expired', 'cancelled'].includes(order.value.status))
-const map = computed(() => {
-  const at = order.value?.pickup_place
-  return at?.latitude ? `https://www.google.com/maps/dir/?api=1&destination=${at.latitude},${at.longitude}` : null
-})
+const isLive = computed(() => Boolean(order.value && isRunning(order.value)))
+const map = computed(() => directions(order.value?.pickup_place))
+const position = ref<Position | null>(null)
+const share = useAction(async (at: Position) => { await trackingPosition(token, at); await refetch(); showToast({ text: 'Le livreur voit votre position' }) })
+watch(position, (at) => { if (at) void share.run(at) })
+const callMe = useAction(async () => { await trackingCallRequest(token); await refetch() })
 </script>
 
 <template>
@@ -68,12 +73,18 @@ const map = computed(() => {
         <template v-else-if="order.pickup_place"><p>À retirer : {{ order.pickup_place.description }}</p><p v-if="order.pickup_place.landmark" class="text-soft">Près de {{ order.pickup_place.landmark }}</p><UiButton v-if="map" :href="map" variant="secondary">Itinéraire</UiButton></template>
         <p v-else>À retirer. L’adresse s’affiche après le paiement.</p>
       </UiCard>
-      <UiTimeline v-if="isRunning" :steps="orderTimeline(order.mode, order.status, order.steps)" />
+      <section v-if="isLive && order.mode === 'delivery' && !order.place?.has_position" class="grid gap-2"><p>Vous êtes sur place ? Aidez le livreur à vous trouver.</p><PlaceLocateButton v-model="position" /><UiNotice v-if="share.message.value" tone="error">{{ share.message.value }}</UiNotice></section>
+      <UiTimeline v-if="!['to_pay', 'expired', 'cancelled'].includes(order.status)" :steps="orderTimeline(order.mode, order.status, order.steps)" />
       <section class="grid gap-3">
         <h2 class="text-sub font-bold">Ma commande</h2>
         <ul class="grid gap-2"><li v-for="(item, i) in order.items" :key="i"><b>{{ item.quantity }} {{ item.name }}</b><p v-if="item.options.length" class="text-soft">{{ item.options.join(', ') }}</p></li></ul>
         <OrderAmounts :dishes="order.amounts.dishes" :delivery="order.mode === 'delivery' ? order.amounts.delivery : null" :payment-fee="order.amounts.payment_fee" />
       </section>
+      <template v-if="isLive">
+        <UiNotice v-if="order.call_requested">La vendeuse sait que vous voulez lui parler. Elle vous appelle.</UiNotice>
+        <UiButton v-else variant="secondary" block :pending="callMe.pending.value" @click="callMe.run()">Demander à être appelé</UiButton>
+        <UiNotice v-if="callMe.message.value" tone="error">{{ callMe.message.value }}</UiNotice>
+      </template>
     </template>
   </QueryState>
 </template>

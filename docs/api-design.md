@@ -81,10 +81,11 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `GET, POST, PATCH /sales` | ventes ; `PATCH` = seulement cette semaine |
 | `POST /sales/{id}/open` · `pause` · `cancel` | ouvre · met en pause · annule avec la raison |
 | `PUT /sales/{id}/sold-out-options` | options épuisées |
-| `GET /sales/{id}/orders` · `cooking-list` · `labels` | commandes · total à cuisiner · étiquettes |
+| `GET /sales/{id}/orders` | commandes payées et livreurs ; le téléphone en tire le total à cuisiner et les étiquettes, même sans réseau |
 | `POST /sales/{id}/orders` | saisit une commande reçue en privé ; le client reçoit le lien pour payer |
 | `POST /sales/{id}/start-cooking` | passe les commandes en préparation |
-| `POST /orders/{id}/ready` · `handover` · `absent` · `cancel` | prête · remise · absent · annulée |
+| `POST /orders/{id}/ready` · `handover` · `absent` · `called` · `unblock-code` | prête · remise · absent · client rappelé · 5 nouveaux essais |
+| `POST /orders/{id}/cancel` | annule une commande |
 | `POST /orders/{id}/date-changes` | propose une autre date |
 | `POST /sales/{id}/courier-links` · `DELETE /courier-links/{id}` | confie des commandes · coupe le lien |
 | `GET /earnings` · `POST /withdrawals` · `POST /withdrawals/{id}/cancel` | mes gains · demander · annuler |
@@ -170,7 +171,7 @@ Valeurs de départ, réglables. Une limite dépassée répond `429` avec le dél
 | Connexion de l'équipe | 5 par compte en 15 min, puis attente et alerte | vol d'accès |
 | Création de commande | 10 par appareil et 5 par numéro par heure ; 2 réservations non payées à la fois par numéro | bloquer tout le stock sans payer |
 | Lancer un paiement | 5 par commande en 10 min | demandes de paiement répétées |
-| Code de remise | 5 par commande, puis la vendeuse débloque | deviner le code |
+| Code de remise | 5 par commande, puis la vendeuse débloque, 2 fois au plus | deviner le code |
 | Lien de suivi ou de livreur inconnu | 20 par adresse internet en 10 min | chercher des liens au hasard |
 | Demande de retrait | 1 ouverte à la fois, 5 par jour | erreurs, abus |
 | Changer le numéro de retrait | 2 par jour, nouveau code exigé, retraits bloqués 24 h, vendeuse prévenue | détourner l'argent |

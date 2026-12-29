@@ -33,3 +33,11 @@
 | 2026-12-29 | 7 | Réserver sans payer | deux commandes au plus par numéro, trois réservations par commande | personne ne bloque les plats d'une vendeuse |
 | 2026-12-29 | 7 | Lien de suivi retrouvé par le client | calculé à partir de la commande avec notre clé, jamais gardé en clair | une copie de la base ne donne aucun lien |
 | 2026-12-29 | 7 | Prévenir la vendeuse d'une commande payée | un seul message par vente, à la première | 40 commandes ne font pas 40 SMS payants |
+| 2026-12-29 | 8 | Total à cuisiner et étiquettes | calculés dans le téléphone à partir des commandes | ils restent lisibles et justes sans réseau |
+| 2026-12-29 | 8 | La vendeuse livre elle-même | elle ouvre la même page que le livreur | une seule page à apprendre |
+| 2026-12-29 | 8 | Remise sans code ou client absent | possible seulement à partir du jour prévu ; l'argent se libère après 24 h | sinon on se ferait payer un plat pas encore cuisiné |
+| 2026-12-29 | 8 | Code bloqué | la vendeuse redonne 5 essais, deux fois au plus | au-delà, un code à 4 chiffres se devinerait |
+| 2026-12-29 | 8 | Client absent qui revient | son code marche encore | le plat est payé, il est à lui |
+| 2026-12-29 | 8 | Demander la position du client | un seul message par commande | un SMS coûte |
+| 2026-12-29 | 8 | Plats payés jamais remis | la vendeuse est prévenue une heure après la fin du créneau | un oubli se rattrape le jour même |
+| 2026-12-29 | 8 | Fin du lien du livreur | 12 heures après le dernier créneau | une livraison finit parfois tard |

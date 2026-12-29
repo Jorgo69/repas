@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 23:01
  *
  * @ Description: Ce que le client voit de sa commande.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 23:28
  */
 
 declare(strict_types=1);
@@ -41,7 +47,7 @@ final class OrderView
             'handover_code' => $open ? $order->handover_code_encrypted : null,
             'pickup_place' => $open && $order->mode === 'pickup' ? ['description' => $shop->place_description, 'landmark' => $shop->landmark?->name, 'latitude' => $shop->latitude, 'longitude' => $shop->longitude] : null,
             'place' => $order->mode === 'delivery' ? ['description' => (string) $order->place_description, 'landmark' => $order->landmark?->name, 'has_position' => $order->latitude !== null] : null,
-            'receiver_name' => $order->receiver_name, 'customer_name' => $order->customer_name, 'payment_issue' => $this->issue($order),
+            'receiver_name' => $order->receiver_name, 'customer_name' => $order->customer_name, 'payment_issue' => $this->issue($order), 'call_requested' => $order->call_requested_at !== null,
             'steps' => DB::table('order_events')->where('order_id', $order->id)->whereRaw('from_status IS DISTINCT FROM to_status')->orderBy('created_at')->get(['to_status', 'created_at'])->map(static fn ($event): array => ['status' => (string) $event->to_status, 'at' => CarbonImmutable::parse($event->created_at)->toIso8601ZuluString()])->all(),
         ];
     }

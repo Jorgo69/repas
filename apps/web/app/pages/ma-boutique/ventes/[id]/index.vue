@@ -76,6 +76,7 @@ async function submit(body: MyShopSalesStoreBody): Promise<void> {
       <UiNotice v-if="problem" tone="error">{{ problem }}</UiNotice>
       <UiNotice v-if="sale.status === 'draft'" tone="wait">L’heure limite est passée avant l’ouverture. Choisissez de nouvelles dates.</UiNotice>
       <UiNotice v-else-if="upcoming && shop?.status !== 'approved'" tone="wait">Elle s’ouvrira dès que votre compte est validé.</UiNotice>
+      <UiButton v-if="Object.keys(taken).length && !upcoming" :href="`/ma-boutique/ventes/${id}/commandes`" block>Voir les commandes</UiButton>
       <ShopShareSale v-if="sale.status === 'open'" :slug="sale.slug" :text="`${sale.dishes.map((dish) => dish.name).join(', ')} : commandez avant ${sayMoment(sale.closes_at)}`" />
       <section class="grid gap-3">
         <h2 class="text-sub font-bold">Plats</h2>

@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:14
+ * @ Modified time: Mardi 29 Décembre 2026 23:28
  */
 
 declare(strict_types=1);
@@ -82,4 +82,15 @@ function cart(Sale $sale, array $change = []): array
         'items' => [['sale_dish_id' => $line->id, 'quantity' => 1, 'option_ids' => [$line->dish->groups->firstOrFail()->options->firstOrFail()->id]]],
         'customer' => ['name' => 'Koffi', 'phone' => '0197'.random_int(100000, 999999), 'email' => 'koffi'.random_int(1, 999999).'@example.test'], ...$change,
     ];
+}
+
+/** Commande passée et payée par la fausse page de paiement. Rend son lien de suivi. */
+function paidOrder(Sale $sale, array $change = []): string
+{
+    $token = test()->postJson('/v1/orders', cart($sale, $change))->assertCreated()->json('tracking_token');
+    $url = (string) test()->postJson("/v1/tracking/{$token}/payments")->assertCreated()->json('url');
+    test()->postJson('/v1/simulated-payments/'.basename($url), ['result' => 'approved'])->assertOk();
+    test()->postJson("/v1/tracking/{$token}/payment-check")->assertJsonPath('status', 'paid');
+
+    return $token;
 }

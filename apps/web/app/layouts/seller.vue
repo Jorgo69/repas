@@ -5,7 +5,7 @@
   @ Description: Espace vendeuse : quatre onglets sous le pouce.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 22:52
+  @ Modified time: Mardi 29 Décembre 2026 23:28
 -->
 <script setup lang="ts">
 import { UiTabBar } from '@repas/ui'
@@ -25,6 +25,6 @@ const current = computed(() => tabs.findLast((tab) => route.path === tab.href ||
 <template>
   <div class="mx-auto grid min-h-dvh max-w-150 grid-rows-[1fr_auto]">
     <main class="grid content-start gap-5 px-4 py-5"><slot /></main>
-    <UiTabBar label="Ma boutique" :tabs :current class="sticky bottom-0 pb-[env(safe-area-inset-bottom)]" />
+    <UiTabBar label="Ma boutique" :tabs :current class="sticky bottom-0 print:hidden pb-[env(safe-area-inset-bottom)]" />
   </div>
 </template>

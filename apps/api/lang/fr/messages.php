@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:14
+ * @ Modified time: Mardi 29 Décembre 2026 23:28
  */
 
 declare(strict_types=1);
@@ -31,5 +31,12 @@ return [
     'plan_forgotten' => ['title' => 'Votre semaine est en pause', 'text' => 'Vos deux dernières ventes se sont ouvertes sans vous voir. Nous avons mis :shop en pause pour ne pas faire attendre vos clients.', 'action' => 'Reprendre'],
     'order_paid' => ['title' => 'Commande :reference payée', 'text' => 'Votre commande chez :shop est payée. Suivez-la ici : votre code de remise y est. Gardez ce lien pour vous.', 'action' => 'Suivre ma commande'],
     'order_new' => ['title' => 'Nouvelle commande payée', 'text' => 'On vous a commandé : :summary.', 'action' => 'Voir ma vente'],
+    'order_on_the_way' => ['title' => 'Votre plat arrive', 'text' => 'Votre commande chez :shop est en route. Préparez votre code de remise.', 'action' => 'Voir mon code'],
+    'order_ready' => ['title' => 'Votre plat est prêt', 'text' => 'Venez chercher votre commande chez :shop, avec votre code de remise.', 'action' => 'Voir l’adresse et mon code'],
+    'order_absent' => ['title' => 'Nous ne vous avons pas trouvé', 'text' => 'Le livreur est passé pour la commande :reference et vous étiez absent. Ce n’est pas vrai ? Dites-le ici.', 'action' => 'Voir ma commande'],
+    'position_wanted' => ['title' => 'Le livreur vous cherche', 'text' => 'Ouvrez ce lien chez vous et touchez « Je suis ici » : le livreur trouvera la commande :reference plus vite.', 'action' => 'Donner ma position'],
+    'delivery_problem' => ['title' => 'Un problème de livraison', 'text' => ':courier n’a pas pu livrer :name (:reference).', 'action' => 'Voir la commande'],
+    'call_wanted' => ['title' => ':name veut vous parler', 'text' => ':name demande que vous l’appeliez pour la commande :reference.', 'action' => 'Voir son numéro'],
+    'orders_left' => ['title' => 'Des plats ne sont pas remis', 'text' => 'Il reste :count commande(s) sans remise. Entrez le code des clients, ou dites ce qui s’est passé.', 'action' => 'Voir les commandes'],
     'payment_to_return' => ['title' => 'Nous vous rendons votre argent', 'text' => 'Votre paiement de :amount F pour la commande :reference ne peut pas être servi. Notre équipe vous le rend, sans frais.', 'action' => 'Voir'],
 ];
