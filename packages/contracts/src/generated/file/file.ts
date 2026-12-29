@@ -38,6 +38,8 @@ import type {
   FilesStoreBody,
   TeamFilesStore200,
   TeamFilesStoreBody,
+  TeamProofsStore200,
+  TeamProofsStoreBody,
   ValidationExceptionResponse
 } from '../api.schemas.ts';
 
@@ -351,4 +353,77 @@ export const useTeamFilesStore = <TError = AuthenticationExceptionResponse | Val
         TContext
       > => {
       return useMutation(getTeamFilesStoreMutationOptions(options), queryClient);
+    }
+    export const getTeamProofsStoreUrl = () => {
+
+
+
+
+  return `/team/proofs`
+}
+
+/**
+ * @summary Preuve d'un envoi d'argent, par la finance : chiffrée, jamais publique
+ */
+export const teamProofsStore = async (teamProofsStoreBody: TeamProofsStoreBody, options?: Parameters<typeof call>[1]): Promise<TeamProofsStore200> => {
+    const formData = new FormData();
+formData.append(`file`, teamProofsStoreBody.file);
+
+  return call<TeamProofsStore200>(getTeamProofsStoreUrl(),
+  {
+    ...options,
+    method: 'POST'
+    ,
+    body: formData
+  }
+);}
+
+
+
+
+
+export const getTeamProofsStoreMutationKey = () => ['teamProofsStore'] as const;
+
+export const getTeamProofsStoreMutationOptions = <TError = AuthenticationExceptionResponse | ValidationExceptionResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamProofsStore>>, TError,TeamProofsStoreMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+): UseMutationOptions<Awaited<ReturnType<typeof teamProofsStore>>, TError,TeamProofsStoreMutationVariables, TContext> => {
+
+const mutationKey = getTeamProofsStoreMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof teamProofsStore>>, TeamProofsStoreMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  teamProofsStore(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TeamProofsStoreMutationResult = NonNullable<Awaited<ReturnType<typeof teamProofsStore>>>
+    export type TeamProofsStoreMutationBody = TeamProofsStoreBody
+    export type TeamProofsStoreMutationError = AuthenticationExceptionResponse | ValidationExceptionResponse
+    export type TeamProofsStoreMutationVariables = {data: TeamProofsStoreBody}
+
+    /** @summary Preuve d'un envoi d'argent, par la finance : chiffrée, jamais publique */
+export const useTeamProofsStore = <TError = AuthenticationExceptionResponse | ValidationExceptionResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamProofsStore>>, TError,TeamProofsStoreMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof teamProofsStore>>,
+        TError,
+        TeamProofsStoreMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTeamProofsStoreMutationOptions(options), queryClient);
     }

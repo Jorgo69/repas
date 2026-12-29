@@ -41,3 +41,11 @@
 | 2026-12-29 | 8 | Demander la position du client | un seul message par commande | un SMS coûte |
 | 2026-12-29 | 8 | Plats payés jamais remis | la vendeuse est prévenue une heure après la fin du créneau | un oubli se rattrape le jour même |
 | 2026-12-29 | 8 | Fin du lien du livreur | 12 heures après le dernier créneau | une livraison finit parfois tard |
+| 2026-12-29 | 9 | Vrai coût d'un envoi | la finance l'écrit ; la différence avec les frais annoncés va dans notre part | la vendeuse reçoit toujours la somme promise |
+| 2026-12-29 | 9 | Numéro entier d'une vendeuse ou d'un client | visible seulement par le membre qui a pris la demande | moins de regards, et chaque accès est noté |
+| 2026-12-29 | 9 | Remboursement impossible à envoyer | la somme reste due, un autre membre reprend | la dette ne disparaît jamais |
+| 2026-12-29 | 9 | Paiement en retard ou en double | le remboursement s'ouvre seul, l'envoi reste à la main | personne n'est oublié |
+| 2026-12-29 | 9 | Contrôle de caisse | plusieurs par jour possibles, un écart demande une explication | rien n'est corrigé en silence |
+| 2026-12-29 | 9 | Correction d'argent | administrateur seul, l'écart passe dans notre part | jamais sur l'argent d'une vendeuse |
+| 2026-12-29 | 9 | Essais de demande de retrait | 10 par heure au lieu de 5 par jour | une erreur de frappe ne bloque pas jusqu'au lendemain |
+| 2026-12-29 | 9 | Numéro utilisé pour rembourser | celui de la commande | l'agrégateur ne nous donne pas toujours celui qui a payé |

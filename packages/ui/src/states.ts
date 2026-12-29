@@ -5,7 +5,7 @@
  * @ Description: Les états d'une commande, d'un compte et d'un retrait : leur mot, leur couleur et leur icône, à un seul endroit.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 23:14
+ * @ Modified time: Mardi 29 Décembre 2026 23:45
  */
 
 import { Bike, Check, ChefHat, CircleAlert, Clock, X } from '@lucide/vue'
@@ -31,6 +31,10 @@ export const STATES = {
   refused: { label: 'Refusé', tone: 'error', icon: X },
   suspended: { label: 'Suspendu', tone: 'error', icon: X },
   requested: { label: 'Demandé', tone: 'wait', icon: Clock },
+  taken: { label: 'En cours', tone: 'wait', icon: Clock },
+  to_do: { label: 'À faire', tone: 'wait', icon: Clock },
+  to_retry: { label: 'À reprendre', tone: 'error', icon: CircleAlert },
+  failed: { label: 'Échoué', tone: 'error', icon: X },
   sent: { label: 'Versé', tone: 'ok', icon: Check },
 } satisfies Record<string, State>
 

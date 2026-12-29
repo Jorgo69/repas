@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 23:01
  *
  * @ Description: Enregistre un paiement confirmé : la commande et l'argent s'écrivent ensemble, ou pas du tout.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 23:45
  */
 
 declare(strict_types=1);
@@ -27,6 +33,8 @@ use App\Modules\Payments\Contracts\PaymentState;
 use App\Modules\Payments\Enums\PaymentIssue;
 use App\Modules\Payments\Enums\PaymentStatus;
 use App\Modules\Payments\Models\Payment;
+use App\Modules\Payouts\Enums\RefundCause;
+use App\Modules\Payouts\Services\Refunds;
 use App\Modules\Shops\Services\ShopAccess;
 use App\Shared\Errors\ApiException;
 use Illuminate\Support\Facades\DB;
@@ -41,7 +49,7 @@ final class PaymentRecorder
 
     public function __construct(
         private readonly Ledger $ledger, private readonly OrderSteps $steps, private readonly Portions $portions,
-        private readonly Messenger $messenger, private readonly ShopAccess $shops, private readonly TrackingLink $links,
+        private readonly Messenger $messenger, private readonly ShopAccess $shops, private readonly TrackingLink $links, private readonly Refunds $refunds,
     ) {}
 
     /** À appeler dans une transaction. Rejouée, elle ne fait rien de plus. */
@@ -70,6 +78,8 @@ final class PaymentRecorder
         $payment->update([
             'status' => $issue === PaymentIssue::Amount ? PaymentStatus::AmountMismatch : PaymentStatus::Confirmed, 'issue' => $issue, 'confirmed_at' => now(), 'next_check_at' => null,
             'debited_amount' => $state->debited, 'provider_fee' => $state->fee,
+            // En retard ou en double : le remboursement ouvert juste après suffit, il n'y a rien d'autre à regarder
+            'issue_resolved_at' => in_array($issue, [PaymentIssue::Late, PaymentIssue::Double], true) ? now() : null,
         ]);
         $issue === null || $issue === PaymentIssue::Fees ? $this->pay($order, $payment, $state) : $this->owe($order, $payment, $state);
 
@@ -117,6 +127,9 @@ final class PaymentRecorder
         $this->ledger->write(MoveReason::Payment, 'payment:'.$payment->id, [
             [AccountType::Aggregator, $state->debited - $state->fee], [AccountType::CustomerRefunds, -$state->debited], [AccountType::CommissionPending, $state->fee],
         ], ['order_id' => $order->id]);
+        $this->refunds->open($order, match ($payment->issue) {
+            PaymentIssue::Late => RefundCause::LatePayment, PaymentIssue::Double => RefundCause::DoublePayment, default => RefundCause::WrongPayment,
+        }, $state->debited, ['payment_id' => $payment->id]);
         $this->messenger->reach($order->customer_email, $order->customer_phone, 'payment_to_return', ['reference' => $order->reference, 'amount' => $state->debited, 'url' => $this->links->url($order)], $payment->id);
     }
 }

@@ -5,6 +5,9 @@ Morceaux d'écran propres au back-office.
 <!-- inventaire : écrit par scripts/readmes.mjs -->
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
+| `CashDialog.vue` | Les trois gestes de la caisse : contrôler, dire que nos fonds sont revenus, corriger un écart. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `PayoutSentDialog.vue` | « C'est envoyé » : d'où est parti l'argent, sa référence, son vrai coût et sa preuve. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `PayoutTable.vue` | Argent à envoyer : prendre, envoyer hors de Wadu, puis écrire la preuve. Sert aux retraits et aux remboursements. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `QrCode.vue` | Dessine un QR code, sans envoyer son contenu à un service extérieur. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `QueryState.vue` | Montre le chargement ou l'erreur d'une liste, puis son contenu. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `ReasonDialog.vue` | Demande la raison d'une décision, lue ensuite par la vendeuse. | Ibra Le Jorgo | 29 Décembre 2026 |

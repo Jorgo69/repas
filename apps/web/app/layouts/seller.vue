@@ -5,17 +5,18 @@
   @ Description: Espace vendeuse : quatre onglets sous le pouce.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 23:28
+  @ Modified time: Mardi 29 Décembre 2026 23:45
 -->
 <script setup lang="ts">
 import { UiTabBar } from '@repas/ui'
-import { CalendarDays, House, Store, UtensilsCrossed } from '@lucide/vue'
+import { CalendarDays, House, Store, UtensilsCrossed, Wallet } from '@lucide/vue'
 
 const route = useRoute()
 const tabs = [
   { href: '/ma-boutique', label: 'Accueil', icon: House },
   { href: '/ma-boutique/ventes', label: 'Ventes', icon: CalendarDays },
   { href: '/ma-boutique/plats', label: 'Plats', icon: UtensilsCrossed },
+  { href: '/ma-boutique/gains', label: 'Gains', icon: Wallet },
   { href: '/ma-boutique/fiche', label: 'Boutique', icon: Store },
 ]
 /** L'onglet reste marqué dans ses sous-pages. */

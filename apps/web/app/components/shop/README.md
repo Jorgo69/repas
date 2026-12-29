@@ -19,6 +19,7 @@ Formulaires de l'espace vendeuse.
 | `SaleDishes.vue` | Plats d'une vente : cocher, puis dire combien, à quel prix et combien par client. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `SaleForm.vue` | Vente unique, ou changement seulement cette semaine : vraies dates, heure limite et créneaux. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `ShareSale.vue` | Partager une vente : l'image prête pour le statut et le lien, en un geste. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `WithdrawalForm.vue` | Demande d'argent : elle voit les frais et la somme exacte reçue avant de confirmer. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->
 
 ## Historique

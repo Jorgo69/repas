@@ -192,6 +192,120 @@ export type TeamAuditLogsIndex200 = {
   next: string | null;
 };
 
+export type TeamCashShow200Now = {
+  aggregator: number;
+  advanced: number;
+  shops: number;
+  refunds: number;
+  ours_pending: number;
+  ours: number;
+};
+
+export type TeamCashShow200ChecksItem = {
+  id: string;
+  at: string;
+  expected: number;
+  real: number;
+  staff: string;
+  /** @nullable */
+  comment: string | null;
+};
+
+export type TeamCashShow200MovesItemReason = typeof TeamCashShow200MovesItemReason[keyof typeof TeamCashShow200MovesItemReason];
+
+
+export const TeamCashShow200MovesItemReason = {
+  payment: 'payment',
+  delivery: 'delivery',
+  withdrawal_requested: 'withdrawal_requested',
+  withdrawal_sent: 'withdrawal_sent',
+  withdrawal_returned: 'withdrawal_returned',
+  refund_due: 'refund_due',
+  refund_sent: 'refund_sent',
+  own_funds_recovered: 'own_funds_recovered',
+  correction: 'correction',
+} as const;
+
+export type TeamCashShow200MovesItem = {
+  id: string;
+  at: string;
+  reason: TeamCashShow200MovesItemReason;
+  /** @nullable */
+  reference: string | null;
+  aggregator: number;
+  /** @nullable */
+  comment: string | null;
+};
+
+export type TeamCashShow200 = {
+  now: TeamCashShow200Now;
+  checks: TeamCashShow200ChecksItem[];
+  moves: TeamCashShow200MovesItem[];
+};
+
+export type TeamCashCheckBody = {
+  /**
+     * @minimum 0
+     * @maximum 100000000000
+     */
+  real_amount: number;
+  /**
+     * @minLength 3
+     * @maxLength 500
+     * @nullable
+     */
+  comment?: string | null;
+};
+
+export type TeamCashCheck200 = {
+  gap: number;
+};
+
+export type TeamCashRecoverBody = {
+  /** @minimum 1 */
+  amount: number;
+  /**
+     * @minimum 0
+     * @maximum 100000
+     */
+  cost: number;
+  /**
+     * @minLength 3
+     * @maxLength 80
+     */
+  reference: string;
+};
+
+export type TeamCashRecover200 = {
+  saved: boolean;
+};
+
+export type TeamCashCorrectBodyAccount = typeof TeamCashCorrectBodyAccount[keyof typeof TeamCashCorrectBodyAccount];
+
+
+export const TeamCashCorrectBodyAccount = {
+  aggregator: 'aggregator',
+  own_funds: 'own_funds',
+} as const;
+
+export type TeamCashCorrectBody = {
+  account: TeamCashCorrectBodyAccount;
+  /**
+     * @minimum -10000000
+     * @maximum 10000000
+     */
+  amount: number;
+  /**
+     * @minLength 10
+     * @maxLength 500
+     */
+  comment: string;
+};
+
+export type TeamCashCorrect200 = {
+  saved: boolean;
+};
+
 export type CourierShow200SlotsItem = {
   id: string;
   starts_at: string;
@@ -637,6 +751,86 @@ export type MyShopDishesUpdate200 = {
   saved: boolean;
 };
 
+export type MyShopEarningsShow200AccountNetwork = typeof MyShopEarningsShow200AccountNetwork[keyof typeof MyShopEarningsShow200AccountNetwork];
+
+
+export const MyShopEarningsShow200AccountNetwork = {
+  mtn: 'mtn',
+  moov: 'moov',
+  celtiis: 'celtiis',
+} as const;
+
+/**
+ * @nullable
+ */
+export type MyShopEarningsShow200Account = {
+  network: MyShopEarningsShow200AccountNetwork;
+  last4: string;
+  holder_name: string;
+  usable_from: string;
+  is_usable: boolean;
+} | null;
+
+export type MyShopEarningsShow200WithdrawalsItemStatus = typeof MyShopEarningsShow200WithdrawalsItemStatus[keyof typeof MyShopEarningsShow200WithdrawalsItemStatus];
+
+
+export const MyShopEarningsShow200WithdrawalsItemStatus = {
+  requested: 'requested',
+  taken: 'taken',
+  sent: 'sent',
+  cancelled: 'cancelled',
+  failed: 'failed',
+} as const;
+
+export type MyShopEarningsShow200WithdrawalsItem = {
+  id: string;
+  reference: string;
+  amount: number;
+  fee_amount: number;
+  net_amount: number;
+  status: MyShopEarningsShow200WithdrawalsItemStatus;
+  /** @nullable */
+  failure_reason: string | null;
+  /** @nullable */
+  sent_reference: string | null;
+  /** @nullable */
+  proof_url: string | null;
+  requested_at: string;
+  /** @nullable */
+  sent_at: string | null;
+};
+
+export type MyShopEarningsShow200 = {
+  pending: number;
+  available: number;
+  requested: number;
+  min_amount: number;
+  fee_amount: number;
+  hours: number;
+  /** @nullable */
+  account: MyShopEarningsShow200Account;
+  withdrawals: MyShopEarningsShow200WithdrawalsItem[];
+};
+
+export type MyShopWithdrawalsStoreBody = {
+  /** @minimum 1 */
+  amount: number;
+};
+
+export type MyShopWithdrawalsStore200 = {
+  id: string;
+  reference: string;
+};
+
+export type MyShopWithdrawalsStore429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type MyShopWithdrawalsCancel200 = {
+  saved: boolean;
+};
+
 export type FilesStoreBodyPurpose = typeof FilesStoreBodyPurpose[keyof typeof FilesStoreBodyPurpose];
 
 
@@ -712,6 +906,29 @@ export const TeamFilesStore200State = {
 export type TeamFilesStore200 = {
   id: string;
   state: TeamFilesStore200State;
+  /** @nullable */
+  reason: string | null;
+  /** @nullable */
+  preview: string | null;
+};
+
+export type TeamProofsStoreBody = {
+  file: Blob | File;
+};
+
+export type TeamProofsStore200State = typeof TeamProofsStore200State[keyof typeof TeamProofsStore200State];
+
+
+export const TeamProofsStore200State = {
+  checking: 'checking',
+  published: 'published',
+  held: 'held',
+  refused: 'refused',
+} as const;
+
+export type TeamProofsStore200 = {
+  id: string;
+  state: TeamProofsStore200State;
   /** @nullable */
   reason: string | null;
   /** @nullable */
@@ -1309,6 +1526,45 @@ export type TrackingPaymentCheck200 = {
 export type TrackingPaymentCheck429 = {
   /** Error overview. */
   message: string;
+};
+
+export type TeamPaymentIssuesIndex200DataItemIssue = typeof TeamPaymentIssuesIndex200DataItemIssue[keyof typeof TeamPaymentIssuesIndex200DataItemIssue];
+
+
+export const TeamPaymentIssuesIndex200DataItemIssue = {
+  late: 'late',
+  double: 'double',
+  amount: 'amount',
+  fees: 'fees',
+} as const;
+
+export type TeamPaymentIssuesIndex200DataItem = {
+  id: string;
+  reference: string;
+  /** @nullable */
+  provider_reference: string | null;
+  order_reference: string;
+  issue: TeamPaymentIssuesIndex200DataItemIssue;
+  expected: number;
+  debited: number;
+  fee: number;
+  at: string;
+};
+
+export type TeamPaymentIssuesIndex200 = {
+  data: TeamPaymentIssuesIndex200DataItem[];
+};
+
+export type TeamPaymentIssuesResolveBody = {
+  /**
+     * @minLength 3
+     * @maxLength 200
+     */
+  reason: string;
+};
+
+export type TeamPaymentIssuesResolve200 = {
+  saved: boolean;
 };
 
 export type Config200CitiesItem = {
@@ -2688,6 +2944,140 @@ export type TeamOrdersIndex200 = {
   data: TeamOrdersIndex200DataItem[];
 };
 
+export type TeamWithdrawalsIndex200DataItemStatus = typeof TeamWithdrawalsIndex200DataItemStatus[keyof typeof TeamWithdrawalsIndex200DataItemStatus];
+
+
+export const TeamWithdrawalsIndex200DataItemStatus = {
+  requested: 'requested',
+  taken: 'taken',
+  sent: 'sent',
+  cancelled: 'cancelled',
+  failed: 'failed',
+} as const;
+
+export type TeamWithdrawalsIndex200DataItemNetwork = typeof TeamWithdrawalsIndex200DataItemNetwork[keyof typeof TeamWithdrawalsIndex200DataItemNetwork];
+
+
+export const TeamWithdrawalsIndex200DataItemNetwork = {
+  mtn: 'mtn',
+  moov: 'moov',
+  celtiis: 'celtiis',
+} as const;
+
+export type TeamWithdrawalsIndex200DataItem = {
+  id: string;
+  reference: string;
+  status: TeamWithdrawalsIndex200DataItemStatus;
+  name: string;
+  amount: number;
+  fee_amount: number;
+  net_amount: number;
+  network: TeamWithdrawalsIndex200DataItemNetwork;
+  last4: string;
+  holder_name: string;
+  /** @nullable */
+  phone: string | null;
+  is_mine: boolean;
+  /** @nullable */
+  failure_reason: string | null;
+  /** @nullable */
+  sent_reference: string | null;
+  created_at: string;
+};
+
+export type TeamWithdrawalsIndex200 = {
+  data: TeamWithdrawalsIndex200DataItem[];
+};
+
+export type TeamRefundsIndex200DataItemStatus = typeof TeamRefundsIndex200DataItemStatus[keyof typeof TeamRefundsIndex200DataItemStatus];
+
+
+export const TeamRefundsIndex200DataItemStatus = {
+  to_do: 'to_do',
+  taken: 'taken',
+  sent: 'sent',
+  to_retry: 'to_retry',
+} as const;
+
+export type TeamRefundsIndex200DataItemCause = typeof TeamRefundsIndex200DataItemCause[keyof typeof TeamRefundsIndex200DataItemCause];
+
+
+export const TeamRefundsIndex200DataItemCause = {
+  customer_cancel: 'customer_cancel',
+  shop_cancel: 'shop_cancel',
+  not_delivered: 'not_delivered',
+  late_payment: 'late_payment',
+  double_payment: 'double_payment',
+  wrong_payment: 'wrong_payment',
+  claim: 'claim',
+} as const;
+
+export type TeamRefundsIndex200DataItem = {
+  id: string;
+  reference: string;
+  status: TeamRefundsIndex200DataItemStatus;
+  order_reference: string;
+  cause: TeamRefundsIndex200DataItemCause;
+  name: string;
+  amount: number;
+  last4: string;
+  /** @nullable */
+  phone: string | null;
+  is_mine: boolean;
+  /** @nullable */
+  failure_reason: string | null;
+  /** @nullable */
+  sent_reference: string | null;
+  created_at: string;
+};
+
+export type TeamRefundsIndex200 = {
+  data: TeamRefundsIndex200DataItem[];
+};
+
+export type TeamPayoutsTake200 = {
+  saved: boolean;
+};
+
+export type TeamPayoutsSentBodyPaidFrom = typeof TeamPayoutsSentBodyPaidFrom[keyof typeof TeamPayoutsSentBodyPaidFrom];
+
+
+export const TeamPayoutsSentBodyPaidFrom = {
+  own_funds: 'own_funds',
+  aggregator: 'aggregator',
+} as const;
+
+export type TeamPayoutsSentBody = {
+  paid_from: TeamPayoutsSentBodyPaidFrom;
+  /**
+     * @minLength 3
+     * @maxLength 80
+     */
+  sent_reference: string;
+  proof_file_id: string;
+  /**
+     * @minimum 0
+     * @maximum 20000
+     */
+  send_cost: number;
+};
+
+export type TeamPayoutsSent200 = {
+  saved: boolean;
+};
+
+export type TeamPayoutsFailedBody = {
+  /**
+     * @minLength 3
+     * @maxLength 200
+     */
+  reason: string;
+};
+
+export type TeamPayoutsFailed200 = {
+  saved: boolean;
+};
+
 export type TeamCitiesIndex200DataItemTiersItem = {
   max_distance_m: number;
   price: number;
@@ -3093,6 +3483,11 @@ export const TrackingShow200PaymentIssue = {
   amount: 'amount',
 } as const;
 
+export type TrackingShow200RefundsItem = {
+  amount: number;
+  is_sent: boolean;
+};
+
 export type TrackingShow200StepsItem = {
   status: string;
   at: string;
@@ -3121,6 +3516,7 @@ export type TrackingShow200 = {
   customer_name: string;
   /** @nullable */
   payment_issue: TrackingShow200PaymentIssue;
+  refunds: TrackingShow200RefundsItem[];
   call_requested: boolean;
   steps: TrackingShow200StepsItem[];
 };

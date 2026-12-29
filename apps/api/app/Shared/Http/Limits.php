@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:14
+ * @ Modified time: Mardi 29 Décembre 2026 23:45
  */
 
 declare(strict_types=1);
@@ -47,7 +47,7 @@ final class Limits
         RateLimiter::for('payment', static fn (Request $r) => Limit::perMinutes(10, 5)->by('order:'.$r->route('token')));
         RateLimiter::for('payment-check', static fn (Request $r) => Limit::perMinute(30)->by('order:'.$r->route('token')));
         RateLimiter::for('upload', static fn (Request $r) => Limit::perHour(20)->by('user:'.(Auth::id() ?? self::device($r))));
-        RateLimiter::for('withdrawal', static fn (Request $r) => Limit::perDay(5)->by('user:'.Auth::id()));
+        RateLimiter::for('withdrawal', static fn (Request $r) => Limit::perHour(10)->by('user:'.Auth::id()));
         RateLimiter::for('payout-account', static fn (Request $r) => Limit::perDay(2)->by('user:'.Auth::id()));
         RateLimiter::for('help', static fn (Request $r) => Limit::perDay(5)->by('help:'.($r->route('token') ?? self::device($r))));
         RateLimiter::for('report', static fn (Request $r) => Limit::perDay(10)->by('device:'.self::device($r)));

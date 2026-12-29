@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 22:25
+ * @ Modified time: Mardi 29 Décembre 2026 23:45
  */
 
 declare(strict_types=1);
@@ -72,6 +72,22 @@ final class FileController
         $this->photos->publish($file);
 
         return new JsonResponse($this->view($file), 201);
+    }
+
+    /**
+     * Preuve d'un envoi d'argent, par la finance : chiffrée, jamais publique.
+     *
+     * @status 201
+     *
+     * @response array{id: string, state: 'checking'|'published'|'held'|'refused', reason: string|null, preview: string|null}
+     */
+    public function storeProof(Request $request): JsonResponse
+    {
+        $data = $request->validate(['file' => 'required|file']);
+        /** @var UploadedFile $upload */
+        $upload = $data['file'];
+
+        return new JsonResponse($this->view($this->photos->store($upload, FilePurpose::Proof, null)), 201);
     }
 
     /**

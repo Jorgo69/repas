@@ -108,9 +108,11 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `POST /sessions` · `GET /todo` | tous : connexion en deux temps, liste « À faire » |
 | `GET /shop-reviews` · `POST …/{id}/decision` · `GET …/{id}/document` | vérification |
 | `GET /withdrawals`, puis `take` · `sent` · `failed` | finance |
-| `GET /refunds`, puis `take` · `sent` · `retry` | finance |
+| `GET /refunds`, puis `take` · `sent` · `failed` | finance |
+| `POST /proofs` | finance : photo du reçu, chiffrée |
 | `GET /payment-issues` · `POST …/{id}/resolve` | finance : double, tardif, montant différent |
-| `GET, POST /cash-checks` · `POST /money-corrections` | finance |
+| `GET /cash` · `POST /cash-checks` · `POST /fund-recoveries` | finance : situation · contrôle · nos fonds sont revenus |
+| `POST /money-corrections` | administrateur seul |
 | `GET /orders` · `GET /claims` · `POST /claims/{id}/decision` | support |
 | `GET /help-requests` · `POST …/{id}/answer` | support |
 | `POST /dishes/{id}/hide` · `POST /ratings/{id}/hide` | support |
@@ -173,7 +175,7 @@ Valeurs de départ, réglables. Une limite dépassée répond `429` avec le dél
 | Lancer un paiement | 5 par commande en 10 min | demandes de paiement répétées |
 | Code de remise | 5 par commande, puis la vendeuse débloque, 2 fois au plus | deviner le code |
 | Lien de suivi ou de livreur inconnu | 20 par adresse internet en 10 min | chercher des liens au hasard |
-| Demande de retrait | 1 ouverte à la fois, 5 par jour | erreurs, abus |
+| Demande de retrait | 1 ouverte à la fois, 10 essais par heure | erreurs, abus |
 | Changer le numéro de retrait | 2 par jour, nouveau code exigé, retraits bloqués 24 h, vendeuse prévenue | détourner l'argent |
 | Envoi de pièce ou de photo | 20 par heure, 5 Mo, images seulement | remplir l'espace |
 | Aide, réclamation, « Demander sa position » | 5 par commande et par jour | messages en masse |

@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:28
+ * @ Modified time: Mardi 29 Décembre 2026 23:45
  */
 
 declare(strict_types=1);
@@ -47,7 +47,7 @@ final class OrderView
             'handover_code' => $open ? $order->handover_code_encrypted : null,
             'pickup_place' => $open && $order->mode === 'pickup' ? ['description' => $shop->place_description, 'landmark' => $shop->landmark?->name, 'latitude' => $shop->latitude, 'longitude' => $shop->longitude] : null,
             'place' => $order->mode === 'delivery' ? ['description' => (string) $order->place_description, 'landmark' => $order->landmark?->name, 'has_position' => $order->latitude !== null] : null,
-            'receiver_name' => $order->receiver_name, 'customer_name' => $order->customer_name, 'payment_issue' => $this->issue($order), 'call_requested' => $order->call_requested_at !== null,
+            'receiver_name' => $order->receiver_name, 'customer_name' => $order->customer_name, 'payment_issue' => $this->issue($order), 'refunds' => $this->refunds($order), 'call_requested' => $order->call_requested_at !== null,
             'steps' => DB::table('order_events')->where('order_id', $order->id)->whereRaw('from_status IS DISTINCT FROM to_status')->orderBy('created_at')->get(['to_status', 'created_at'])->map(static fn ($event): array => ['status' => (string) $event->to_status, 'at' => CarbonImmutable::parse($event->created_at)->toIso8601ZuluString()])->all(),
         ];
     }
@@ -68,6 +68,12 @@ final class OrderView
     public function items(Order $order): array
     {
         return array_values($order->items->map(static fn (OrderItem $item): array => ['name' => $item->dish_name, 'quantity' => $item->quantity, 'unit_price' => $item->unit_price, 'options' => array_values($item->options->pluck('option_name')->all())])->all());
+    }
+
+    /** @return list<array{amount: int, is_sent: bool}> argent que nous lui rendons */
+    private function refunds(Order $order): array
+    {
+        return array_values(DB::table('refunds')->where('order_id', $order->id)->orderBy('created_at')->get(['amount', 'status'])->map(static fn ($refund): array => ['amount' => (int) $refund->amount, 'is_sent' => $refund->status === 'sent'])->all());
     }
 
     /** Un paiement arrivé trop tard ou en double : l'équipe le rend. */
