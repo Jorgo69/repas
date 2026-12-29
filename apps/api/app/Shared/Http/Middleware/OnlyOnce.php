@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: Une action envoyée deux fois n'agit qu'une fois : même Idempotency-Key, même réponse (décision 19).
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -64,14 +70,14 @@ final class OnlyOnce
                 return $this->replay((string) $known->request_hash, $request, (string) $known->response);
             }
             $response = $next($request);
-            // Une panne n'est pas une réponse : on annule tout, et le nouvel essai repart de zéro
-            if ($response->getStatusCode() >= 500) {
+            // Une panne ou un refus ne laisse rien : ce qui était écrit avant l'erreur s'efface, et le nouvel essai repart de zéro
+            if ($response->getStatusCode() >= 400) {
                 DB::rollBack();
 
                 return $response;
             }
-            // Un refus n'a rien fait : seule une réussite est retenue
-            if ($response->isSuccessful() && $response instanceof JsonResponse) {
+            // Seule une réussite est retenue
+            if ($response instanceof JsonResponse) {
                 $this->remember($where, $request, $response);
             }
             DB::commit();

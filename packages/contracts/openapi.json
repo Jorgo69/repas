@@ -2990,6 +2990,288 @@
                 }
             }
         },
+        "/help": {
+            "get": {
+                "operationId": "help.show",
+                "summary": "D\u00e9lai de r\u00e9ponse annonc\u00e9",
+                "tags": [
+                    "Help"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "answer_hours": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "answer_hours"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/help-requests": {
+            "post": {
+                "operationId": "help.store",
+                "summary": "Demande de l'aide, avec ou sans compte",
+                "tags": [
+                    "Help"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "minLength": 5,
+                                        "maxLength": 1000
+                                    },
+                                    "contact": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 120
+                                    },
+                                    "tracking_token": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 100
+                                    }
+                                },
+                                "required": [
+                                    "message"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "answer_hours": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "answer_hours"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/team/help-requests": {
+            "get": {
+                "operationId": "team.help.index",
+                "summary": "Demandes : sans r\u00e9ponse d'abord, la plus en retard en haut",
+                "tags": [
+                    "Help"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "message": {
+                                                        "type": "string"
+                                                    },
+                                                    "contact": {
+                                                        "type": "string"
+                                                    },
+                                                    "order_reference": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "answer_before": {
+                                                        "type": "string"
+                                                    },
+                                                    "is_late": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "answer": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "answered_at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "created_at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "message",
+                                                    "contact",
+                                                    "order_reference",
+                                                    "answer_before",
+                                                    "is_late",
+                                                    "answer",
+                                                    "answered_at",
+                                                    "created_at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/help-requests/{id}/answer": {
+            "post": {
+                "operationId": "team.help.answer",
+                "summary": "R\u00e9pond. La r\u00e9ponse part par email, ou par SMS",
+                "tags": [
+                    "Help"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "answer": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 1000
+                                    }
+                                },
+                                "required": [
+                                    "answer"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/team/moderation": {
             "get": {
                 "operationId": "team.moderation.index",
@@ -5945,13 +6227,32 @@
                                                         "medium",
                                                         "large"
                                                     ]
+                                                },
+                                                "rating": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "average": {
+                                                            "type": "number"
+                                                        },
+                                                        "count": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "average",
+                                                        "count"
+                                                    ]
                                                 }
                                             },
                                             "required": [
                                                 "name",
                                                 "slug",
                                                 "city",
-                                                "photo"
+                                                "photo",
+                                                "rating"
                                             ]
                                         },
                                         "dishes": {
@@ -6288,6 +6589,67 @@
                                                 "large"
                                             ]
                                         },
+                                        "rating": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "average": {
+                                                    "type": "number"
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "average",
+                                                "count"
+                                            ]
+                                        },
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "reviews": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "score": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "comment": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "reply": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "score",
+                                                    "name",
+                                                    "comment",
+                                                    "reply",
+                                                    "at"
+                                                ]
+                                            }
+                                        },
                                         "sales": {
                                             "type": "array",
                                             "items": {
@@ -6445,6 +6807,9 @@
                                         "slug",
                                         "city",
                                         "photo",
+                                        "rating",
+                                        "id",
+                                        "reviews",
                                         "sales",
                                         "next_sale"
                                     ]
@@ -6766,12 +7131,16 @@
                                                                 },
                                                                 "ends_at": {
                                                                     "type": "string"
+                                                                },
+                                                                "is_closed": {
+                                                                    "type": "boolean"
                                                                 }
                                                             },
                                                             "required": [
                                                                 "id",
                                                                 "starts_at",
-                                                                "ends_at"
+                                                                "ends_at",
+                                                                "is_closed"
                                                             ]
                                                         }
                                                     },
@@ -7750,6 +8119,204 @@
                 }
             }
         },
+        "/my-shop/sales/{id}/impact": {
+            "get": {
+                "operationId": "my-shop.sales.impact",
+                "summary": "Ce qu'une annulation de la vente toucherait",
+                "tags": [
+                    "ShopChange"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "orders": {
+                                            "type": "integer"
+                                        },
+                                        "amount": {
+                                            "type": "integer"
+                                        },
+                                        "is_soon": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "orders",
+                                        "amount",
+                                        "is_soon"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/sales/{id}/date-changes": {
+            "post": {
+                "operationId": "my-shop.sales.date-changes",
+                "summary": "Propose une autre date pour un jour de vente. Chaque client r\u00e9pond",
+                "tags": [
+                    "ShopChange"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "slot_id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "starts_at": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "ends_at": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "slot_id",
+                                    "starts_at",
+                                    "ends_at",
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "asked": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "asked"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/orders/{id}/cancel": {
+            "post": {
+                "operationId": "my-shop.orders.cancel",
+                "summary": "Annule une commande. Le client est rembours\u00e9 en entier ; les frais de paiement sont pour la vendeuse",
+                "tags": [
+                    "ShopChange"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/my-shop/sales/{id}/orders": {
             "get": {
                 "operationId": "my-shop.sales.orders",
@@ -7918,6 +8485,9 @@
                                                     },
                                                     "code_blocked": {
                                                         "type": "boolean"
+                                                    },
+                                                    "date_pending": {
+                                                        "type": "boolean"
                                                     }
                                                 },
                                                 "required": [
@@ -7935,7 +8505,8 @@
                                                     "courier_link_id",
                                                     "shop_amount",
                                                     "call_requested",
-                                                    "code_blocked"
+                                                    "code_blocked",
+                                                    "date_pending"
                                                 ]
                                             }
                                         },
@@ -8109,6 +8680,395 @@
                                     },
                                     "required": [
                                         "status"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/claims": {
+            "get": {
+                "operationId": "my-shop.claims.index",
+                "summary": "Probl\u00e8mes signal\u00e9s par mes clients : \u00e0 r\u00e9pondre d'abord",
+                "tags": [
+                    "ShopTrust"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "not_received",
+                                                            "missing",
+                                                            "different",
+                                                            "bad_quality",
+                                                            "food_poisoning"
+                                                        ]
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "reported",
+                                                            "to_decide",
+                                                            "accepted",
+                                                            "refused"
+                                                        ]
+                                                    },
+                                                    "description": {
+                                                        "type": "string"
+                                                    },
+                                                    "wish": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "partial_refund",
+                                                            "full_refund",
+                                                            "new_dish"
+                                                        ]
+                                                    },
+                                                    "wished_amount": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "items": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "quantity": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "unit_price": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "options": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string"
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "name",
+                                                                "quantity",
+                                                                "unit_price",
+                                                                "options"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "photos": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "shop_answer": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "answer_before": {
+                                                        "type": "string"
+                                                    },
+                                                    "outcome": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "enum": [
+                                                            "refund",
+                                                            "new_dish",
+                                                            null
+                                                        ]
+                                                    },
+                                                    "refund_amount": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "decision_reason": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "created_at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "reference",
+                                                    "type",
+                                                    "status",
+                                                    "description",
+                                                    "wish",
+                                                    "wished_amount",
+                                                    "name",
+                                                    "items",
+                                                    "photos",
+                                                    "shop_answer",
+                                                    "answer_before",
+                                                    "outcome",
+                                                    "refund_amount",
+                                                    "decision_reason",
+                                                    "created_at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/claims/{id}/answer": {
+            "post": {
+                "operationId": "my-shop.claims.answer",
+                "summary": "D'accord avec la demande du client, ou ma version : l'\u00e9quipe tranche",
+                "tags": [
+                    "ShopTrust"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "agrees": {
+                                        "type": "boolean"
+                                    },
+                                    "answer": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "minLength": 3,
+                                        "maxLength": 1000
+                                    }
+                                },
+                                "required": [
+                                    "agrees"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/ratings": {
+            "get": {
+                "operationId": "my-shop.ratings.index",
+                "summary": "Mes avis",
+                "tags": [
+                    "ShopTrust"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "average": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ]
+                                        },
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "score": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "comment": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "reply": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "score",
+                                                    "name",
+                                                    "comment",
+                                                    "reply",
+                                                    "at"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "average",
+                                        "count",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/ratings/{id}/reply": {
+            "post": {
+                "operationId": "my-shop.ratings.reply",
+                "summary": "R\u00e9pond \u00e0 un avis, une fois. Elle ne peut pas le supprimer",
+                "tags": [
+                    "ShopTrust"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reply": {
+                                        "type": "string",
+                                        "minLength": 2,
+                                        "maxLength": 500
+                                    }
+                                },
+                                "required": [
+                                    "reply"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
                                     ]
                                 }
                             }
@@ -8989,6 +9949,348 @@
                 }
             }
         },
+        "/team/claims": {
+            "get": {
+                "operationId": "team.claims.index",
+                "summary": "R\u00e9clamations : client malade d'abord, puis \u00e0 trancher",
+                "tags": [
+                    "TeamClaim"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "reference": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "not_received",
+                                                            "missing",
+                                                            "different",
+                                                            "bad_quality",
+                                                            "food_poisoning"
+                                                        ]
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "reported",
+                                                            "to_decide",
+                                                            "accepted",
+                                                            "refused"
+                                                        ]
+                                                    },
+                                                    "description": {
+                                                        "type": "string"
+                                                    },
+                                                    "wish": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "partial_refund",
+                                                            "full_refund",
+                                                            "new_dish"
+                                                        ]
+                                                    },
+                                                    "wished_amount": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "items": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "quantity": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "unit_price": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "options": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "string"
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "name",
+                                                                "quantity",
+                                                                "unit_price",
+                                                                "options"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "photos": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "shop_answer": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "answer_before": {
+                                                        "type": "string"
+                                                    },
+                                                    "outcome": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "enum": [
+                                                            "refund",
+                                                            "new_dish",
+                                                            null
+                                                        ]
+                                                    },
+                                                    "refund_amount": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "decision_reason": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "created_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "shop_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "shop_name": {
+                                                        "type": "string"
+                                                    },
+                                                    "shop_phone": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "customer_phone": {
+                                                        "type": "string"
+                                                    },
+                                                    "order_status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "paid",
+                                                            "preparing",
+                                                            "on_the_way",
+                                                            "ready_for_pickup",
+                                                            "delivered",
+                                                            "customer_absent",
+                                                            "cancelled"
+                                                        ]
+                                                    },
+                                                    "delivery_proof": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "enum": [
+                                                            "code",
+                                                            "declared",
+                                                            null
+                                                        ]
+                                                    },
+                                                    "total": {
+                                                        "type": "integer"
+                                                    },
+                                                    "max_refund": {
+                                                        "type": "integer"
+                                                    },
+                                                    "is_released": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "customer_history": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "orders": {
+                                                                "type": "integer"
+                                                            },
+                                                            "claims": {
+                                                                "type": "integer"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "orders",
+                                                            "claims"
+                                                        ]
+                                                    },
+                                                    "shop_history": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "orders": {
+                                                                "type": "integer"
+                                                            },
+                                                            "claims": {
+                                                                "type": "integer"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "orders",
+                                                            "claims"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "reference",
+                                                    "type",
+                                                    "status",
+                                                    "description",
+                                                    "wish",
+                                                    "wished_amount",
+                                                    "name",
+                                                    "items",
+                                                    "photos",
+                                                    "shop_answer",
+                                                    "answer_before",
+                                                    "outcome",
+                                                    "refund_amount",
+                                                    "decision_reason",
+                                                    "created_at",
+                                                    "shop_id",
+                                                    "shop_name",
+                                                    "shop_phone",
+                                                    "customer_phone",
+                                                    "order_status",
+                                                    "delivery_proof",
+                                                    "total",
+                                                    "max_refund",
+                                                    "is_released",
+                                                    "customer_history",
+                                                    "shop_history"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/claims/{id}/decision": {
+            "post": {
+                "operationId": "team.claims.decide",
+                "summary": "Rend une somme, demande un autre plat, ou refuse. Toujours avec la raison",
+                "tags": [
+                    "TeamClaim"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "decision": {
+                                        "type": "string",
+                                        "enum": [
+                                            "refund",
+                                            "new_dish",
+                                            "refuse"
+                                        ]
+                                    },
+                                    "amount": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ],
+                                        "minimum": 1
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 500
+                                    }
+                                },
+                                "required": [
+                                    "decision",
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/team/orders": {
             "get": {
                 "operationId": "team.orders.index",
@@ -9006,6 +10308,20 @@
                                 "null"
                             ],
                             "maxLength": 60
+                        }
+                    },
+                    {
+                        "name": "left",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "enum": [
+                                "1",
+                                null
+                            ]
                         }
                     }
                 ],
@@ -9216,6 +10532,71 @@
                                     },
                                     "required": [
                                         "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/orders/{id}/cancel": {
+            "post": {
+                "operationId": "team.orders.cancel",
+                "summary": "Annule une commande jamais remise : le client est rembours\u00e9 en entier, les frais sont pour la vendeuse",
+                "tags": [
+                    "TeamOrder"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
                                     ]
                                 }
                             }
@@ -10820,10 +12201,64 @@
                 }
             }
         },
+        "/team/shops/{id}/impact": {
+            "get": {
+                "operationId": "team.shops.impact",
+                "summary": "Ce qu'une suspension toucherait",
+                "tags": [
+                    "TeamShop"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "orders": {
+                                            "type": "integer"
+                                        },
+                                        "amount": {
+                                            "type": "integer"
+                                        },
+                                        "is_soon": {
+                                            "type": "boolean"
+                                        },
+                                        "open_sales": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "orders",
+                                        "amount",
+                                        "is_soon",
+                                        "open_sales"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/team/shops/{id}/suspend": {
             "post": {
                 "operationId": "team.shops.suspend",
-                "summary": "Suspend une boutique",
+                "summary": "Suspend une boutique. Ses commandes pay\u00e9es continuent, ou sont annul\u00e9es et rembours\u00e9es",
                 "tags": [
                     "TeamShop"
                 ],
@@ -10848,6 +12283,12 @@
                                         "type": "string",
                                         "minLength": 3,
                                         "maxLength": 200
+                                    },
+                                    "cancel_orders": {
+                                        "type": [
+                                            "boolean",
+                                            "null"
+                                        ]
                                     }
                                 },
                                 "required": [
@@ -11080,13 +12521,28 @@
                                                         "items": {
                                                             "type": "string"
                                                         }
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "sale_dish_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "option_ids": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        }
                                                     }
                                                 },
                                                 "required": [
                                                     "name",
                                                     "quantity",
                                                     "unit_price",
-                                                    "options"
+                                                    "options",
+                                                    "id",
+                                                    "sale_dish_id",
+                                                    "option_ids"
                                                 ]
                                             }
                                         },
@@ -11111,6 +12567,50 @@
                                                 "delivery",
                                                 "payment_fee",
                                                 "total"
+                                            ]
+                                        },
+                                        "can_cancel": {
+                                            "type": "boolean"
+                                        },
+                                        "cancel_refund": {
+                                            "type": [
+                                                "integer",
+                                                "null"
+                                            ]
+                                        },
+                                        "can_change": {
+                                            "type": "boolean"
+                                        },
+                                        "cancel_reason": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "date_change": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "starts_at": {
+                                                    "type": "string"
+                                                },
+                                                "ends_at": {
+                                                    "type": "string"
+                                                },
+                                                "reason": {
+                                                    "type": "string"
+                                                },
+                                                "answer_before": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "starts_at",
+                                                "ends_at",
+                                                "reason",
+                                                "answer_before"
                                             ]
                                         },
                                         "handover_code": {
@@ -11238,6 +12738,114 @@
                                                     "at"
                                                 ]
                                             }
+                                        },
+                                        "claim": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "not_received",
+                                                        "missing",
+                                                        "different",
+                                                        "bad_quality",
+                                                        "food_poisoning"
+                                                    ]
+                                                },
+                                                "status": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "reported",
+                                                        "to_decide",
+                                                        "accepted",
+                                                        "refused"
+                                                    ]
+                                                },
+                                                "outcome": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "enum": [
+                                                        "refund",
+                                                        "new_dish",
+                                                        null
+                                                    ]
+                                                },
+                                                "refund_amount": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "shop_answer": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "decision_reason": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "type",
+                                                "status",
+                                                "outcome",
+                                                "refund_amount",
+                                                "shop_answer",
+                                                "decision_reason"
+                                            ]
+                                        },
+                                        "claim_types": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "not_received",
+                                                    "missing",
+                                                    "different",
+                                                    "bad_quality",
+                                                    "food_poisoning"
+                                                ]
+                                            }
+                                        },
+                                        "rating": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "score": {
+                                                    "type": "integer"
+                                                },
+                                                "comment": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "reply": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "score",
+                                                "comment",
+                                                "reply"
+                                            ]
+                                        },
+                                        "can_rate": {
+                                            "type": "boolean"
                                         }
                                     },
                                     "required": [
@@ -11251,6 +12859,11 @@
                                         "slot",
                                         "items",
                                         "amounts",
+                                        "can_cancel",
+                                        "cancel_refund",
+                                        "can_change",
+                                        "cancel_reason",
+                                        "date_change",
                                         "handover_code",
                                         "pickup_place",
                                         "place",
@@ -11259,7 +12872,11 @@
                                         "payment_issue",
                                         "refunds",
                                         "call_requested",
-                                        "steps"
+                                        "steps",
+                                        "claim",
+                                        "claim_types",
+                                        "rating",
+                                        "can_rate"
                                     ]
                                 }
                             }
@@ -11283,6 +12900,147 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "tracking.update",
+                "summary": "Change le lieu, le jour ou les choix, au m\u00eame prix",
+                "tags": [
+                    "TrackingChange"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "slot_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "uuid"
+                                    },
+                                    "place": {
+                                        "type": [
+                                            "object",
+                                            "null"
+                                        ],
+                                        "properties": {
+                                            "description": {
+                                                "type": "string",
+                                                "minLength": 3,
+                                                "maxLength": 300
+                                            },
+                                            "landmark_id": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ],
+                                                "format": "uuid"
+                                            },
+                                            "latitude": {
+                                                "type": [
+                                                    "number",
+                                                    "null"
+                                                ],
+                                                "minimum": 6,
+                                                "maximum": 13
+                                            },
+                                            "longitude": {
+                                                "type": [
+                                                    "number",
+                                                    "null"
+                                                ],
+                                                "minimum": 0.5,
+                                                "maximum": 4
+                                            }
+                                        }
+                                    },
+                                    "items": {
+                                        "type": [
+                                            "array",
+                                            "null"
+                                        ],
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                },
+                                                "option_ids": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string",
+                                                        "format": "uuid"
+                                                    },
+                                                    "maxItems": 60
+                                                }
+                                            },
+                                            "required": [
+                                                "id"
+                                            ]
+                                        },
+                                        "maxItems": 30,
+                                        "uniqueItems": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
                     }
                 }
             }
@@ -11432,6 +13190,448 @@
                 }
             }
         },
+        "/tracking/{token}/cancel": {
+            "post": {
+                "operationId": "tracking.cancel",
+                "summary": "Annule \u00e0 temps. L'\u00e9quipe rend l'argent, sauf les frais de paiement",
+                "tags": [
+                    "TrackingChange"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/tracking/{token}/date-answer": {
+            "post": {
+                "operationId": "tracking.date-answer",
+                "summary": "Accepte la nouvelle date, ou la refuse et r\u00e9cup\u00e8re tout son argent",
+                "tags": [
+                    "TrackingChange"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "accepts": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "accepts"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/tracking/{token}/photos": {
+            "post": {
+                "operationId": "tracking.photos.store",
+                "summary": "Photo d'un probl\u00e8me : chiffr\u00e9e, vue par la vendeuse et l'\u00e9quipe",
+                "tags": [
+                    "TrackingTrust"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "file": {
+                                        "type": "string",
+                                        "format": "binary",
+                                        "contentMediaType": "application/octet-stream"
+                                    }
+                                },
+                                "required": [
+                                    "file"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "state": {
+                                            "type": "string",
+                                            "enum": [
+                                                "checking",
+                                                "published",
+                                                "held",
+                                                "refused"
+                                            ]
+                                        },
+                                        "reason": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "preview": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "state",
+                                        "reason",
+                                        "preview"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/tracking/{token}/claims": {
+            "post": {
+                "operationId": "tracking.claims.store",
+                "summary": "Signale un probl\u00e8me",
+                "tags": [
+                    "TrackingTrust"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "$ref": "#/components/schemas/ClaimType"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "minLength": 5,
+                                        "maxLength": 1000
+                                    },
+                                    "wish": {
+                                        "type": "string",
+                                        "enum": [
+                                            "partial_refund",
+                                            "full_refund",
+                                            "new_dish"
+                                        ]
+                                    },
+                                    "amount": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ],
+                                        "minimum": 1
+                                    },
+                                    "file_ids": {
+                                        "type": [
+                                            "array",
+                                            "null"
+                                        ],
+                                        "items": {
+                                            "type": "string",
+                                            "format": "uuid"
+                                        },
+                                        "maxItems": 3
+                                    }
+                                },
+                                "required": [
+                                    "type",
+                                    "description",
+                                    "wish"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/tracking/{token}/rating": {
+            "post": {
+                "operationId": "tracking.rating.store",
+                "summary": "Donne son avis sur une commande livr\u00e9e",
+                "tags": [
+                    "TrackingTrust"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "score": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 5
+                                    },
+                                    "comment": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 500
+                                    }
+                                },
+                                "required": [
+                                    "score"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/webhooks/fedapay": {
             "post": {
                 "operationId": "webhooks.fedapay",
@@ -11486,6 +13686,17 @@
     },
     "components": {
         "schemas": {
+            "ClaimType": {
+                "type": "string",
+                "enum": [
+                    "not_received",
+                    "missing",
+                    "different",
+                    "bad_quality",
+                    "food_poisoning"
+                ],
+                "title": "ClaimType"
+            },
             "Network": {
                 "type": "string",
                 "enum": [

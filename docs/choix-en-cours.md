@@ -49,3 +49,14 @@
 | 2026-12-29 | 9 | Correction d'argent | administrateur seul, l'écart passe dans notre part | jamais sur l'argent d'une vendeuse |
 | 2026-12-29 | 9 | Essais de demande de retrait | 10 par heure au lieu de 5 par jour | une erreur de frappe ne bloque pas jusqu'au lendemain |
 | 2026-12-29 | 9 | Numéro utilisé pour rembourser | celui de la commande | l'agrégateur ne nous donne pas toujours celui qui a payé |
+| 2026-12-29 | 10 | Client qui annule à temps | tout rendu, sauf les frais de paiement | décision 02 ; la somme se lit avant de confirmer |
+| 2026-12-29 | 10 | Vendeuse qui annule, ou plat jamais remis | tout rendu, frais compris, à la charge de la vendeuse | le client n'y est pour rien |
+| 2026-12-29 | 10 | Nouvelle date | par jour entier, 14 jours au plus, réponse sous 12 h ; sans réponse, remboursé | le silence ne vaut jamais un accord |
+| 2026-12-29 | 10 | Modifier une commande | seulement au même prix | aucun paiement ni remboursement en plus |
+| 2026-12-29 | 10 | Vendeuse d'accord avec le client | accepté tout de suite, sans l'équipe | le client attend moins |
+| 2026-12-29 | 10 | Part de commission sur une somme rendue | rendue aussi, en proportion | nous ne gagnons rien sur un plat remboursé |
+| 2026-12-29 | 10 | Remboursement après un retrait | le solde passe sous zéro, les ventes suivantes le couvrent | on ne réclame rien à la vendeuse |
+| 2026-12-29 | 10 | Client malade | boutique suspendue tout de suite, l'équipe vérifie | la santé passe avant les ventes |
+| 2026-12-29 | 10 | Délai pour se plaindre | 21 jours, réglable | assez long, sans laisser l'argent en suspens pour toujours |
+| 2026-12-29 | 10 | Avis | une commande reçue, un avis, prénom seul ; jamais sur sa propre boutique | pas de faux avis |
+| 2026-12-29 | 10 | Action refusée à mi-chemin | rien n'est gardé en base ; le compteur du code de connexion vit hors de la base | une erreur ne laisse jamais une moitié d'action |

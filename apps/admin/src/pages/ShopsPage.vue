@@ -3,14 +3,17 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:13
   @ Description: Toutes les boutiques : chercher, voir les plats, suspendre ou rouvrir.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 00:14
 -->
 <script setup lang="ts">
-import { teamShopsRestore, teamShopsSuspend, useAction, useTeamShopsIndex, type TeamShopsIndex200DataItem } from '@repas/contracts'
+import { teamShopsRestore, useAction, useTeamShopsIndex, type TeamShopsIndex200DataItem } from '@repas/contracts'
 import { UiButton, UiDialog, UiInput, UiNotice, UiPill, UiTable, readablePhone, showToast, type Column } from '@repas/ui'
 import { computed, ref } from 'vue'
 import QueryState from '../components/QueryState.vue'
-import ReasonDialog from '../components/ReasonDialog.vue'
 import ShopDishes from '../components/ShopDishes.vue'
+import SuspendDialog from '../components/SuspendDialog.vue'
 import { hasRole } from '../session'
 
 type Shop = TeamShopsIndex200DataItem
@@ -24,11 +27,6 @@ const COLUMNS: Column<Shop>[] = [
   { key: 'city', label: 'Ville', value: (shop) => shop.city }, { key: 'status', label: 'État' },
 ]
 
-/** Suspend la boutique ouverte. */
-async function suspend(reason: string): Promise<void> {
-  await teamShopsSuspend(chosen.value!.id, { reason })
-  await done('Boutique suspendue')
-}
 const restore = useAction(async () => {
   await teamShopsRestore(chosen.value!.id)
   await done('Boutique rouverte')
@@ -37,6 +35,7 @@ const restore = useAction(async () => {
 /** Relit la liste, puis ferme la fiche. */
 async function done(text: string): Promise<void> {
   await refetch()
+  suspending.value = false
   chosen.value = null
   showToast({ text })
 }
@@ -49,7 +48,7 @@ async function done(text: string): Promise<void> {
       <template #name="{ row }"><UiButton variant="quiet" @click="chosen = row">{{ row.name }}</UiButton></template>
       <template #status="{ row }"><UiPill :state="row.status" /></template>
     </UiTable>
-    <UiDialog :open="Boolean(chosen)" :title="chosen?.name ?? ''" @update:open="chosen = null">
+    <UiDialog :open="Boolean(chosen) && !suspending" :title="chosen?.name ?? ''" @update:open="chosen = null">
       <template v-if="chosen">
         <UiPill :state="chosen.status" /><p v-if="chosen.status_reason">{{ chosen.status_reason }}</p>
         <ShopDishes :shop-id="chosen.id" />
@@ -58,8 +57,8 @@ async function done(text: string): Promise<void> {
           <UiButton v-if="chosen.status === 'suspended'" :pending="restore.pending.value" @click="restore.run()">Rouvrir</UiButton>
           <UiButton v-else-if="chosen.status === 'approved'" variant="danger" @click="suspending = true">Suspendre</UiButton>
         </template>
-        <ReasonDialog v-model:open="suspending" title="Suspendre la boutique" action="Suspendre" :submit="suspend" />
       </template>
     </UiDialog>
+    <SuspendDialog v-if="suspending && chosen" :shop-id="chosen.id" :name="chosen.name" @close="suspending = false" @done="done('Boutique suspendue')" />
   </QueryState>
 </template>

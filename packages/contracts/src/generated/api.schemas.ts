@@ -5,6 +5,17 @@
  * API de la plateforme.
  * OpenAPI spec version: 1
  */
+export type ClaimType = typeof ClaimType[keyof typeof ClaimType];
+
+
+export const ClaimType = {
+  not_received: 'not_received',
+  missing: 'missing',
+  different: 'different',
+  bad_quality: 'bad_quality',
+  food_poisoning: 'food_poisoning',
+} as const;
+
 export type Network = typeof Network[keyof typeof Network];
 
 
@@ -933,6 +944,73 @@ export type TeamProofsStore200 = {
   reason: string | null;
   /** @nullable */
   preview: string | null;
+};
+
+export type HelpShow200 = {
+  answer_hours: number;
+};
+
+export type HelpShow429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type HelpStoreBody = {
+  /**
+     * @minLength 5
+     * @maxLength 1000
+     */
+  message: string;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  contact?: string | null;
+  /**
+     * @maxLength 100
+     * @nullable
+     */
+  tracking_token?: string | null;
+};
+
+export type HelpStore200 = {
+  answer_hours: number;
+};
+
+export type HelpStore429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type TeamHelpIndex200DataItem = {
+  id: string;
+  message: string;
+  contact: string;
+  /** @nullable */
+  order_reference: string | null;
+  answer_before: string;
+  is_late: boolean;
+  /** @nullable */
+  answer: string | null;
+  /** @nullable */
+  answered_at: string | null;
+  created_at: string;
+};
+
+export type TeamHelpIndex200 = {
+  data: TeamHelpIndex200DataItem[];
+};
+
+export type TeamHelpAnswerBody = {
+  /**
+     * @minLength 3
+     * @maxLength 1000
+     */
+  answer: string;
+};
+
+export type TeamHelpAnswer200 = {
+  saved: boolean;
 };
 
 export type TeamModerationIndex200DataItemType = typeof TeamModerationIndex200DataItemType[keyof typeof TeamModerationIndex200DataItemType];
@@ -1905,12 +1983,22 @@ export type SalesShow200ShopPhoto = {
   large: string | null;
 } | null;
 
+/**
+ * @nullable
+ */
+export type SalesShow200ShopRating = {
+  average: number;
+  count: number;
+} | null;
+
 export type SalesShow200Shop = {
   name: string;
   slug: string;
   city: string;
   /** @nullable */
   photo: SalesShow200ShopPhoto;
+  /** @nullable */
+  rating: SalesShow200ShopRating;
 };
 
 export type SalesShow200DishesItemCategory = {
@@ -2006,6 +2094,25 @@ export type ShopsShow200Photo = {
   large: string | null;
 } | null;
 
+/**
+ * @nullable
+ */
+export type ShopsShow200Rating = {
+  average: number;
+  count: number;
+} | null;
+
+export type ShopsShow200ReviewsItem = {
+  id: string;
+  score: number;
+  name: string;
+  /** @nullable */
+  comment: string | null;
+  /** @nullable */
+  reply: string | null;
+  at: string;
+};
+
 export type ShopsShow200SalesItemState = typeof ShopsShow200SalesItemState[keyof typeof ShopsShow200SalesItemState];
 
 
@@ -2071,6 +2178,10 @@ export type ShopsShow200 = {
   city: string;
   /** @nullable */
   photo: ShopsShow200Photo;
+  /** @nullable */
+  rating: ShopsShow200Rating;
+  id: string;
+  reviews: ShopsShow200ReviewsItem[];
   sales: ShopsShow200SalesItem[];
   /** @nullable */
   next_sale: ShopsShow200NextSale;
@@ -2175,6 +2286,7 @@ export type MyShopSalesIndex200DataItemSlotsItem = {
   id: string;
   starts_at: string;
   ends_at: string;
+  is_closed: boolean;
 };
 
 /**
@@ -2432,6 +2544,39 @@ export type SessionsDestroy200 = {
   closed: boolean;
 };
 
+export type MyShopSalesImpact200 = {
+  orders: number;
+  amount: number;
+  is_soon: boolean;
+};
+
+export type MyShopSalesDateChangesBody = {
+  slot_id: string;
+  starts_at: string;
+  ends_at: string;
+  /**
+     * @minLength 3
+     * @maxLength 200
+     */
+  reason: string;
+};
+
+export type MyShopSalesDateChanges200 = {
+  asked: number;
+};
+
+export type MyShopOrdersCancelBody = {
+  /**
+     * @minLength 3
+     * @maxLength 200
+     */
+  reason: string;
+};
+
+export type MyShopOrdersCancel200 = {
+  saved: boolean;
+};
+
 export type MyShopSalesOrders200OrdersItemStatus = typeof MyShopSalesOrders200OrdersItemStatus[keyof typeof MyShopSalesOrders200OrdersItemStatus];
 
 
@@ -2507,6 +2652,7 @@ export type MyShopSalesOrders200OrdersItem = {
   shop_amount: number;
   call_requested: boolean;
   code_blocked: boolean;
+  date_pending: boolean;
 };
 
 export type MyShopSalesOrders200CouriersItem = {
@@ -2549,6 +2695,126 @@ export const MyShopOrdersAct200Status = {
 
 export type MyShopOrdersAct200 = {
   status: MyShopOrdersAct200Status;
+};
+
+export type MyShopClaimsIndex200DataItemType = typeof MyShopClaimsIndex200DataItemType[keyof typeof MyShopClaimsIndex200DataItemType];
+
+
+export const MyShopClaimsIndex200DataItemType = {
+  not_received: 'not_received',
+  missing: 'missing',
+  different: 'different',
+  bad_quality: 'bad_quality',
+  food_poisoning: 'food_poisoning',
+} as const;
+
+export type MyShopClaimsIndex200DataItemStatus = typeof MyShopClaimsIndex200DataItemStatus[keyof typeof MyShopClaimsIndex200DataItemStatus];
+
+
+export const MyShopClaimsIndex200DataItemStatus = {
+  reported: 'reported',
+  to_decide: 'to_decide',
+  accepted: 'accepted',
+  refused: 'refused',
+} as const;
+
+export type MyShopClaimsIndex200DataItemWish = typeof MyShopClaimsIndex200DataItemWish[keyof typeof MyShopClaimsIndex200DataItemWish];
+
+
+export const MyShopClaimsIndex200DataItemWish = {
+  partial_refund: 'partial_refund',
+  full_refund: 'full_refund',
+  new_dish: 'new_dish',
+} as const;
+
+export type MyShopClaimsIndex200DataItemItemsItem = {
+  name: string;
+  quantity: number;
+  unit_price: number;
+  options: string[];
+};
+
+/**
+ * @nullable
+ */
+export type MyShopClaimsIndex200DataItemOutcome = typeof MyShopClaimsIndex200DataItemOutcome[keyof typeof MyShopClaimsIndex200DataItemOutcome] | null;
+
+
+export const MyShopClaimsIndex200DataItemOutcome = {
+  refund: 'refund',
+  new_dish: 'new_dish',
+} as const;
+
+export type MyShopClaimsIndex200DataItem = {
+  id: string;
+  reference: string;
+  type: MyShopClaimsIndex200DataItemType;
+  status: MyShopClaimsIndex200DataItemStatus;
+  description: string;
+  wish: MyShopClaimsIndex200DataItemWish;
+  /** @nullable */
+  wished_amount: number | null;
+  name: string;
+  items: MyShopClaimsIndex200DataItemItemsItem[];
+  photos: string[];
+  /** @nullable */
+  shop_answer: string | null;
+  answer_before: string;
+  /** @nullable */
+  outcome: MyShopClaimsIndex200DataItemOutcome;
+  /** @nullable */
+  refund_amount: number | null;
+  /** @nullable */
+  decision_reason: string | null;
+  created_at: string;
+};
+
+export type MyShopClaimsIndex200 = {
+  data: MyShopClaimsIndex200DataItem[];
+};
+
+export type MyShopClaimsAnswerBody = {
+  agrees: boolean;
+  /**
+     * @minLength 3
+     * @maxLength 1000
+     * @nullable
+     */
+  answer?: string | null;
+};
+
+export type MyShopClaimsAnswer200 = {
+  saved: boolean;
+};
+
+export type MyShopRatingsIndex200DataItem = {
+  id: string;
+  score: number;
+  name: string;
+  /** @nullable */
+  comment: string | null;
+  /** @nullable */
+  reply: string | null;
+  at: string;
+};
+
+export type MyShopRatingsIndex200 = {
+  /** @nullable */
+  average: number | null;
+  count: number;
+  data: MyShopRatingsIndex200DataItem[];
+};
+
+export type MyShopRatingsReplyBody = {
+  /**
+     * @minLength 2
+     * @maxLength 500
+     */
+  reply: string;
+};
+
+export type MyShopRatingsReply200 = {
+  saved: boolean;
 };
 
 export type SimulatedPaymentsStoreBodyResult = typeof SimulatedPaymentsStoreBodyResult[keyof typeof SimulatedPaymentsStoreBodyResult];
@@ -2837,13 +3103,172 @@ export type TeamDishesHide200 = {
   saved: boolean;
 };
 
+export type TeamClaimsIndex200DataItemType = typeof TeamClaimsIndex200DataItemType[keyof typeof TeamClaimsIndex200DataItemType];
+
+
+export const TeamClaimsIndex200DataItemType = {
+  not_received: 'not_received',
+  missing: 'missing',
+  different: 'different',
+  bad_quality: 'bad_quality',
+  food_poisoning: 'food_poisoning',
+} as const;
+
+export type TeamClaimsIndex200DataItemStatus = typeof TeamClaimsIndex200DataItemStatus[keyof typeof TeamClaimsIndex200DataItemStatus];
+
+
+export const TeamClaimsIndex200DataItemStatus = {
+  reported: 'reported',
+  to_decide: 'to_decide',
+  accepted: 'accepted',
+  refused: 'refused',
+} as const;
+
+export type TeamClaimsIndex200DataItemWish = typeof TeamClaimsIndex200DataItemWish[keyof typeof TeamClaimsIndex200DataItemWish];
+
+
+export const TeamClaimsIndex200DataItemWish = {
+  partial_refund: 'partial_refund',
+  full_refund: 'full_refund',
+  new_dish: 'new_dish',
+} as const;
+
+export type TeamClaimsIndex200DataItemItemsItem = {
+  name: string;
+  quantity: number;
+  unit_price: number;
+  options: string[];
+};
+
+/**
+ * @nullable
+ */
+export type TeamClaimsIndex200DataItemOutcome = typeof TeamClaimsIndex200DataItemOutcome[keyof typeof TeamClaimsIndex200DataItemOutcome] | null;
+
+
+export const TeamClaimsIndex200DataItemOutcome = {
+  refund: 'refund',
+  new_dish: 'new_dish',
+} as const;
+
+export type TeamClaimsIndex200DataItemOrderStatus = typeof TeamClaimsIndex200DataItemOrderStatus[keyof typeof TeamClaimsIndex200DataItemOrderStatus];
+
+
+export const TeamClaimsIndex200DataItemOrderStatus = {
+  paid: 'paid',
+  preparing: 'preparing',
+  on_the_way: 'on_the_way',
+  ready_for_pickup: 'ready_for_pickup',
+  delivered: 'delivered',
+  customer_absent: 'customer_absent',
+  cancelled: 'cancelled',
+} as const;
+
+/**
+ * @nullable
+ */
+export type TeamClaimsIndex200DataItemDeliveryProof = typeof TeamClaimsIndex200DataItemDeliveryProof[keyof typeof TeamClaimsIndex200DataItemDeliveryProof] | null;
+
+
+export const TeamClaimsIndex200DataItemDeliveryProof = {
+  code: 'code',
+  declared: 'declared',
+} as const;
+
+export type TeamClaimsIndex200DataItemCustomerHistory = {
+  orders: number;
+  claims: number;
+};
+
+export type TeamClaimsIndex200DataItemShopHistory = {
+  orders: number;
+  claims: number;
+};
+
+export type TeamClaimsIndex200DataItem = {
+  id: string;
+  reference: string;
+  type: TeamClaimsIndex200DataItemType;
+  status: TeamClaimsIndex200DataItemStatus;
+  description: string;
+  wish: TeamClaimsIndex200DataItemWish;
+  /** @nullable */
+  wished_amount: number | null;
+  name: string;
+  items: TeamClaimsIndex200DataItemItemsItem[];
+  photos: string[];
+  /** @nullable */
+  shop_answer: string | null;
+  answer_before: string;
+  /** @nullable */
+  outcome: TeamClaimsIndex200DataItemOutcome;
+  /** @nullable */
+  refund_amount: number | null;
+  /** @nullable */
+  decision_reason: string | null;
+  created_at: string;
+  shop_id: string;
+  shop_name: string;
+  /** @nullable */
+  shop_phone: string | null;
+  customer_phone: string;
+  order_status: TeamClaimsIndex200DataItemOrderStatus;
+  /** @nullable */
+  delivery_proof: TeamClaimsIndex200DataItemDeliveryProof;
+  total: number;
+  max_refund: number;
+  is_released: boolean;
+  customer_history: TeamClaimsIndex200DataItemCustomerHistory;
+  shop_history: TeamClaimsIndex200DataItemShopHistory;
+};
+
+export type TeamClaimsIndex200 = {
+  data: TeamClaimsIndex200DataItem[];
+};
+
+export type TeamClaimsDecideBodyDecision = typeof TeamClaimsDecideBodyDecision[keyof typeof TeamClaimsDecideBodyDecision];
+
+
+export const TeamClaimsDecideBodyDecision = {
+  refund: 'refund',
+  new_dish: 'new_dish',
+  refuse: 'refuse',
+} as const;
+
+export type TeamClaimsDecideBody = {
+  decision: TeamClaimsDecideBodyDecision;
+  /**
+     * @minimum 1
+     * @nullable
+     */
+  amount?: number | null;
+  /**
+     * @minLength 3
+     * @maxLength 500
+     */
+  reason: string;
+};
+
+export type TeamClaimsDecide200 = {
+  saved: boolean;
+};
+
 export type TeamOrdersIndexParams = {
   /**
    * @maxLength 60
    * @nullable
    */
   q?: string | null;
+  /** @nullable */
+  left?: TeamOrdersIndexLeft;
 };
+
+export type TeamOrdersIndexLeft = typeof TeamOrdersIndexLeft[keyof typeof TeamOrdersIndexLeft] | null;
+
+
+export const TeamOrdersIndexLeft = {
+  NUMBER_1: '1',
+} as const;
 
 export type TeamOrdersIndex200DataItemStatus = typeof TeamOrdersIndex200DataItemStatus[keyof typeof TeamOrdersIndex200DataItemStatus];
 
@@ -2942,6 +3367,18 @@ export type TeamOrdersIndex200DataItem = {
 
 export type TeamOrdersIndex200 = {
   data: TeamOrdersIndex200DataItem[];
+};
+
+export type TeamOrdersCancelBody = {
+  /**
+     * @minLength 3
+     * @maxLength 200
+     */
+  reason: string;
+};
+
+export type TeamOrdersCancel200 = {
+  saved: boolean;
 };
 
 export type TeamWithdrawalsIndex200DataItemStatus = typeof TeamWithdrawalsIndex200DataItemStatus[keyof typeof TeamWithdrawalsIndex200DataItemStatus];
@@ -3370,12 +3807,21 @@ export type TeamShopsIndex200 = {
   data: TeamShopsIndex200DataItem[];
 };
 
+export type TeamShopsImpact200 = {
+  orders: number;
+  amount: number;
+  is_soon: boolean;
+  open_sales: number;
+};
+
 export type TeamShopsSuspendBody = {
   /**
      * @minLength 3
      * @maxLength 200
      */
   reason: string;
+  /** @nullable */
+  cancel_orders?: boolean | null;
 };
 
 export type TeamShopsSuspend200 = {
@@ -3439,6 +3885,9 @@ export type TrackingShow200ItemsItem = {
   quantity: number;
   unit_price: number;
   options: string[];
+  id: string;
+  sale_dish_id: string;
+  option_ids: string[];
 };
 
 export type TrackingShow200Amounts = {
@@ -3447,6 +3896,16 @@ export type TrackingShow200Amounts = {
   payment_fee: number;
   total: number;
 };
+
+/**
+ * @nullable
+ */
+export type TrackingShow200DateChange = {
+  starts_at: string;
+  ends_at: string;
+  reason: string;
+  answer_before: string;
+} | null;
 
 /**
  * @nullable
@@ -3493,6 +3952,76 @@ export type TrackingShow200StepsItem = {
   at: string;
 };
 
+export type TrackingShow200ClaimType = typeof TrackingShow200ClaimType[keyof typeof TrackingShow200ClaimType];
+
+
+export const TrackingShow200ClaimType = {
+  not_received: 'not_received',
+  missing: 'missing',
+  different: 'different',
+  bad_quality: 'bad_quality',
+  food_poisoning: 'food_poisoning',
+} as const;
+
+export type TrackingShow200ClaimStatus = typeof TrackingShow200ClaimStatus[keyof typeof TrackingShow200ClaimStatus];
+
+
+export const TrackingShow200ClaimStatus = {
+  reported: 'reported',
+  to_decide: 'to_decide',
+  accepted: 'accepted',
+  refused: 'refused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type TrackingShow200ClaimOutcome = typeof TrackingShow200ClaimOutcome[keyof typeof TrackingShow200ClaimOutcome] | null;
+
+
+export const TrackingShow200ClaimOutcome = {
+  refund: 'refund',
+  new_dish: 'new_dish',
+} as const;
+
+/**
+ * @nullable
+ */
+export type TrackingShow200Claim = {
+  type: TrackingShow200ClaimType;
+  status: TrackingShow200ClaimStatus;
+  /** @nullable */
+  outcome: TrackingShow200ClaimOutcome;
+  /** @nullable */
+  refund_amount: number | null;
+  /** @nullable */
+  shop_answer: string | null;
+  /** @nullable */
+  decision_reason: string | null;
+} | null;
+
+export type TrackingShow200ClaimTypesItem = typeof TrackingShow200ClaimTypesItem[keyof typeof TrackingShow200ClaimTypesItem];
+
+
+export const TrackingShow200ClaimTypesItem = {
+  not_received: 'not_received',
+  missing: 'missing',
+  different: 'different',
+  bad_quality: 'bad_quality',
+  food_poisoning: 'food_poisoning',
+} as const;
+
+/**
+ * @nullable
+ */
+export type TrackingShow200Rating = {
+  score: number;
+  /** @nullable */
+  comment: string | null;
+  /** @nullable */
+  reply: string | null;
+} | null;
+
 export type TrackingShow200 = {
   reference: string;
   status: TrackingShow200Status;
@@ -3505,6 +4034,14 @@ export type TrackingShow200 = {
   slot: TrackingShow200Slot;
   items: TrackingShow200ItemsItem[];
   amounts: TrackingShow200Amounts;
+  can_cancel: boolean;
+  /** @nullable */
+  cancel_refund: number | null;
+  can_change: boolean;
+  /** @nullable */
+  cancel_reason: string | null;
+  /** @nullable */
+  date_change: TrackingShow200DateChange;
   /** @nullable */
   handover_code: string | null;
   /** @nullable */
@@ -3519,9 +4056,67 @@ export type TrackingShow200 = {
   refunds: TrackingShow200RefundsItem[];
   call_requested: boolean;
   steps: TrackingShow200StepsItem[];
+  /** @nullable */
+  claim: TrackingShow200Claim;
+  claim_types: TrackingShow200ClaimTypesItem[];
+  /** @nullable */
+  rating: TrackingShow200Rating;
+  can_rate: boolean;
 };
 
 export type TrackingShow429 = {
+  /** Error overview. */
+  message: string;
+};
+
+/**
+ * @nullable
+ */
+export type TrackingUpdateBodyPlace = {
+  /**
+     * @minLength 3
+     * @maxLength 300
+     */
+  description?: string;
+  /** @nullable */
+  landmark_id?: string | null;
+  /**
+     * @minimum 6
+     * @maximum 13
+     * @nullable
+     */
+  latitude?: number | null;
+  /**
+     * @minimum 0.5
+     * @maximum 4
+     * @nullable
+     */
+  longitude?: number | null;
+} | null;
+
+export type TrackingUpdateBodyItemsItem = {
+  id: string;
+  /** @maxItems 60 */
+  option_ids?: string[];
+};
+
+export type TrackingUpdateBody = {
+  /** @nullable */
+  slot_id?: string | null;
+  /** @nullable */
+  place?: TrackingUpdateBodyPlace;
+  /**
+     * @maxItems 30
+     * @nullable
+     */
+  items?: TrackingUpdateBodyItemsItem[] | null;
+};
+
+export type TrackingUpdate200 = {
+  saved: boolean;
+};
+
+export type TrackingUpdate429 = {
   /** Error overview. */
   message: string;
 };
@@ -3553,6 +4148,116 @@ export type TrackingCallRequest200 = {
 };
 
 export type TrackingCallRequest429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type TrackingCancel200 = {
+  saved: boolean;
+};
+
+export type TrackingCancel429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type TrackingDateAnswerBody = {
+  accepts: boolean;
+};
+
+export type TrackingDateAnswer200 = {
+  saved: boolean;
+};
+
+export type TrackingDateAnswer429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type TrackingPhotosStoreBody = {
+  file: Blob | File;
+};
+
+export type TrackingPhotosStore200State = typeof TrackingPhotosStore200State[keyof typeof TrackingPhotosStore200State];
+
+
+export const TrackingPhotosStore200State = {
+  checking: 'checking',
+  published: 'published',
+  held: 'held',
+  refused: 'refused',
+} as const;
+
+export type TrackingPhotosStore200 = {
+  id: string;
+  state: TrackingPhotosStore200State;
+  /** @nullable */
+  reason: string | null;
+  /** @nullable */
+  preview: string | null;
+};
+
+export type TrackingPhotosStore429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type TrackingClaimsStoreBodyWish = typeof TrackingClaimsStoreBodyWish[keyof typeof TrackingClaimsStoreBodyWish];
+
+
+export const TrackingClaimsStoreBodyWish = {
+  partial_refund: 'partial_refund',
+  full_refund: 'full_refund',
+  new_dish: 'new_dish',
+} as const;
+
+export type TrackingClaimsStoreBody = {
+  type: ClaimType;
+  /**
+     * @minLength 5
+     * @maxLength 1000
+     */
+  description: string;
+  wish: TrackingClaimsStoreBodyWish;
+  /**
+     * @minimum 1
+     * @nullable
+     */
+  amount?: number | null;
+  /**
+     * @maxItems 3
+     * @nullable
+     */
+  file_ids?: string[] | null;
+};
+
+export type TrackingClaimsStore200 = {
+  id: string;
+};
+
+export type TrackingClaimsStore429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type TrackingRatingStoreBody = {
+  /**
+     * @minimum 1
+     * @maximum 5
+     */
+  score: number;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  comment?: string | null;
+};
+
+export type TrackingRatingStore200 = {
+  saved: boolean;
+};
+
+export type TrackingRatingStore429 = {
   /** Error overview. */
   message: string;
 };

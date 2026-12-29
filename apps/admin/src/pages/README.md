@@ -8,6 +8,8 @@ Les pages du back-office.
 | `AuditPage.vue` | Journal des actions sensibles, les plus récentes d'abord. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `CashPage.vue` | Caisse : ce que Wadu calcule face au solde réel, nos fonds avancés, et les écarts expliqués. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `CatalogPage.vue` | Catégories proposées par les vendeuses, catégories actives et plats modèles. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `ClaimsPage.vue` | Réclamations : les deux versions, l'historique, puis la décision avec sa raison. | Ibra Le Jorgo | 30 Décembre 2026 |
+| `HelpPage.vue` | Demandes d'aide : les plus en retard en haut, une réponse chacune. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `HomePage.vue` | « À faire » : ce qui attend l'équipe. Le plus urgent en haut. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `LoginPage.vue` | Connexion de l'équipe : mot de passe, puis code de l'application d'authentification. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `ModerationPage.vue` | Photos, textes et personnes à vérifier : le plus grave d'abord, une décision par carte. | Ibra Le Jorgo | 29 Décembre 2026 |

@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:32
  *
  * @ Description: « Cette semaine » : les plats rangés par jour de remise, toutes vendeuses confondues (décision 17).
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -80,7 +86,7 @@ final class SearchDishesHandler implements QueryHandler
             ->when($filtered && $query->categoryId !== null, static fn ($q) => $q->where('dishes.category_id', $query->categoryId))
             ->when($filtered && $query->text !== '', static fn ($q) => $q->where(static fn ($or) => $or->where('dishes.search_name', 'like', $like)->orWhere('shops.search_name', 'like', $like)))
             ->when($day, static fn ($q, CarbonImmutable $day) => $q->whereBetween('sale_slots.starts_at', [$day->startOfDay()->utc(), $day->endOfDay()->utc()]))
-            ->orderBy('sale_slots.starts_at')->orderBy('closes_at')->limit(self::LIMIT)
+            ->where('sale_slots.is_closed', false)->orderBy('sale_slots.starts_at')->orderBy('closes_at')->limit(self::LIMIT)
             ->get(['sale_dishes.id as sale_dish_id', 'sale_dishes.dish_id', 'sale_dishes.price', 'max_quantity', 'taken_quantity', 'sales.slug as sale_slug', 'closes_at', 'sale_slots.starts_at',
                 'shops.name as shop_name', 'shops.slug as shop_slug', 'cities.name as city', DB::raw('coalesce(shops.latitude, landmarks.latitude) as lat'), DB::raw('coalesce(shops.longitude, landmarks.longitude) as lng')])->all());
     }

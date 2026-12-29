@@ -88,7 +88,6 @@ Table login_codes {
   contact varchar [not null, note: 'numéro ou email']
   code_hash varchar [not null]
   purpose varchar [not null, note: 'login | find_orders | confirm_follow']
-  attempts smallint [not null]
   expires_at timestamptz [not null]
   used_at timestamptz
 }
@@ -260,6 +259,7 @@ Table sale_slots {
   sale_id uuid [not null, ref: > sales.id]
   starts_at timestamptz [not null]
   ends_at timestamptz [not null]
+  is_closed boolean [not null, note: 'jour déplacé : plus proposé']
 }
 Table followers {
   id uuid [pk]

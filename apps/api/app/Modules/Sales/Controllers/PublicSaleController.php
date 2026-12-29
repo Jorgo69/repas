@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:32
  *
  * @ Description: Pages publiques : recherche, vente, boutique, prix de livraison, image à partager.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -51,7 +57,7 @@ final class PublicSaleController
     /**
      * Page d'une vente.
      *
-     * @response array{slug: string, state: 'open'|'paused'|'closed'|'cancelled', opens_at: string, closes_at: string, allows_pickup: bool, allows_delivery: bool, slots: list<array{id: string, starts_at: string, ends_at: string}>, shop: array{name: string, slug: string, city: string, photo: array{small: string, medium: string|null, large: string|null}|null}, dishes: list<array{id: string, dish_id: string, name: string, description: string|null, category: array{id: string, name: string}, photo: array{small: string, medium: string|null, large: string|null}|null, price: int, left: int, max_per_customer: int|null, option_groups: list<array{id: string, name: string, min_choices: int, max_choices: int, options: list<array{id: string, name: string, extra_price: int, sold_out: bool}>}>}>, next_sale: array{slug: string|null, opens_at: string}|null}
+     * @response array{slug: string, state: 'open'|'paused'|'closed'|'cancelled', opens_at: string, closes_at: string, allows_pickup: bool, allows_delivery: bool, slots: list<array{id: string, starts_at: string, ends_at: string}>, shop: array{name: string, slug: string, city: string, photo: array{small: string, medium: string|null, large: string|null}|null, rating: array{average: float, count: int}|null}, dishes: list<array{id: string, dish_id: string, name: string, description: string|null, category: array{id: string, name: string}, photo: array{small: string, medium: string|null, large: string|null}|null, price: int, left: int, max_per_customer: int|null, option_groups: list<array{id: string, name: string, min_choices: int, max_choices: int, options: list<array{id: string, name: string, extra_price: int, sold_out: bool}>}>}>, next_sale: array{slug: string|null, opens_at: string}|null}
      */
     public function show(string $slug): JsonResponse
     {
@@ -61,7 +67,7 @@ final class PublicSaleController
     /**
      * Page d'une boutique, avec ses ventes ouvertes.
      *
-     * @response array{name: string, slug: string, city: string, photo: array{small: string, medium: string|null, large: string|null}|null, sales: list<array{slug: string, state: 'open'|'paused'|'closed'|'cancelled', opens_at: string, closes_at: string, allows_pickup: bool, allows_delivery: bool, slots: list<array{id: string, starts_at: string, ends_at: string}>, dishes: list<array{id: string, dish_id: string, name: string, description: string|null, photo: array{small: string, medium: string|null, large: string|null}|null, price: int, left: int}>}>, next_sale: array{slug: string|null, opens_at: string}|null}
+     * @response array{name: string, slug: string, city: string, photo: array{small: string, medium: string|null, large: string|null}|null, rating: array{average: float, count: int}|null, id: string, reviews: list<array{id: string, score: int, name: string, comment: string|null, reply: string|null, at: string}>, sales: list<array{slug: string, state: 'open'|'paused'|'closed'|'cancelled', opens_at: string, closes_at: string, allows_pickup: bool, allows_delivery: bool, slots: list<array{id: string, starts_at: string, ends_at: string}>, dishes: list<array{id: string, dish_id: string, name: string, description: string|null, photo: array{small: string, medium: string|null, large: string|null}|null, price: int, left: int}>}>, next_sale: array{slug: string|null, opens_at: string}|null}
      */
     public function shop(string $slug): JsonResponse
     {

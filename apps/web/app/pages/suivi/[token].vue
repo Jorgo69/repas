@@ -5,7 +5,7 @@
   @ Description: Suivi d'une commande par son lien secret : payer, montrer le code, savoir où elle en est.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 23:45
+  @ Modified time: Mercredi 30 Décembre 2026 00:14
 -->
 <script setup lang="ts">
 import { trackingCallRequest, trackingPaymentCheck, trackingPaymentsStore, trackingPosition, useAction, useTrackingShow } from '@repas/contracts'
@@ -58,6 +58,8 @@ const callMe = useAction(async () => { await trackingCallRequest(token); await r
         <template v-else><UiNotice tone="wait">Rien n’a été payé. Vos plats ne sont plus gardés.</UiNotice><UiButton block :pending="pay.pending.value" @click="pay.run()">Réessayer de payer</UiButton></template>
         <UiButton :href="`/vente/${order.sale_slug}`" variant="secondary" block>Revoir la vente</UiButton>
       </template>
+      <OrderDateChange v-if="order.date_change" :token :change="order.date_change" :refresh="refetch" />
+      <p v-if="order.cancel_reason">Raison : {{ order.cancel_reason }}</p>
       <UiNotice v-if="order.payment_issue && order.status !== 'expired'" tone="wait">Un paiement de trop est arrivé.</UiNotice>
       <UiNotice v-for="(refund, i) in order.refunds" :key="i" :tone="refund.is_sent ? 'ok' : 'wait'">{{ refund.is_sent ? `Nous vous avons rendu ${money(refund.amount)}.` : `Nous vous rendons ${money(refund.amount)} sur le numéro de la commande.` }}</UiNotice>
       <UiNotice v-if="pay.message.value" tone="error">{{ pay.message.value }}</UiNotice>
@@ -72,20 +74,27 @@ const callMe = useAction(async () => { await trackingCallRequest(token); await r
         <b class="first-letter:uppercase">{{ saySlot(order.slot) }}</b>
         <template v-if="order.place"><p>Livré : {{ order.place.description }}</p><p v-if="order.place.landmark" class="text-soft">Près de {{ order.place.landmark }}</p><p v-if="order.receiver_name">Pour {{ order.receiver_name }}</p></template>
         <template v-else-if="order.pickup_place"><p>À retirer : {{ order.pickup_place.description }}</p><p v-if="order.pickup_place.landmark" class="text-soft">Près de {{ order.pickup_place.landmark }}</p><UiButton v-if="map" :href="map" variant="secondary">Itinéraire</UiButton></template>
-        <p v-else>À retirer. L’adresse s’affiche après le paiement.</p>
+        <p v-else>À retirer.{{ order.status === 'to_pay' ? ' L’adresse s’affiche après le paiement.' : '' }}</p>
       </UiCard>
       <section v-if="isLive && order.mode === 'delivery' && !order.place?.has_position" class="grid gap-2"><p>Vous êtes sur place ? Aidez le livreur à vous trouver.</p><PlaceLocateButton v-model="position" /><UiNotice v-if="share.message.value" tone="error">{{ share.message.value }}</UiNotice></section>
+      <OrderClaimCard v-if="order.claim" :claim="order.claim" />
+      <OrderRateOrder v-if="order.can_rate" :token :shop="order.shop.name" :refresh="refetch" />
+      <UiCard v-if="order.rating"><b>Votre avis : {{ order.rating.score }} sur 5</b><p v-if="order.rating.comment">{{ order.rating.comment }}</p><p v-if="order.rating.reply" class="text-soft">La vendeuse : {{ order.rating.reply }}</p></UiCard>
       <UiTimeline v-if="!['to_pay', 'expired', 'cancelled'].includes(order.status)" :steps="orderTimeline(order.mode, order.status, order.steps)" />
       <section class="grid gap-3">
         <h2 class="text-sub font-bold">Ma commande</h2>
         <ul class="grid gap-2"><li v-for="(item, i) in order.items" :key="i"><b>{{ item.quantity }} {{ item.name }}</b><p v-if="item.options.length" class="text-soft">{{ item.options.join(', ') }}</p></li></ul>
         <OrderAmounts :dishes="order.amounts.dishes" :delivery="order.mode === 'delivery' ? order.amounts.delivery : null" :payment-fee="order.amounts.payment_fee" />
       </section>
+      <OrderReportProblem v-if="order.claim_types.length" :token :types="order.claim_types" :total="order.amounts.total" :refresh="refetch" />
+      <OrderChangeOrder v-if="order.can_change" :token :order :refresh="refetch" />
       <template v-if="isLive">
         <UiNotice v-if="order.call_requested">La vendeuse sait que vous voulez lui parler. Elle vous appelle.</UiNotice>
         <UiButton v-else variant="secondary" block :pending="callMe.pending.value" @click="callMe.run()">Demander à être appelé</UiButton>
         <UiNotice v-if="callMe.message.value" tone="error">{{ callMe.message.value }}</UiNotice>
       </template>
+      <HelpDialog :token><UiButton variant="secondary" block>Besoin d’aide</UiButton></HelpDialog>
+      <OrderCancelOrder v-if="order.can_cancel" :token :refund="order.cancel_refund" :fee="order.amounts.payment_fee" :refresh="refetch" />
     </template>
   </QueryState>
 </template>

@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 23:01
  *
  * @ Description: Vérifie tout, réserve les portions et crée la commande : ensemble, ou pas du tout.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -22,13 +28,11 @@ use App\Modules\Orders\Models\Order;
 use App\Modules\Orders\Models\OrderItem;
 use App\Modules\Orders\Services\Amounts;
 use App\Modules\Orders\Services\Cart;
+use App\Modules\Orders\Services\OrderPlace;
 use App\Modules\Orders\Services\OrderSteps;
 use App\Modules\Orders\Services\Portions;
 use App\Modules\Orders\Services\TrackingLink;
-use App\Modules\Places\Models\Landmark;
-use App\Modules\Places\Services\Distance;
 use App\Modules\Sales\Models\Sale;
-use App\Modules\Shops\Services\DeliveryPrices;
 use App\Shared\Bus\Command;
 use App\Shared\Bus\CommandHandler;
 use App\Shared\Errors\ApiException;
@@ -45,7 +49,7 @@ final class PlaceOrderHandler implements CommandHandler
 
     public function __construct(
         private readonly Cart $cart, private readonly Amounts $amounts, private readonly Portions $portions, private readonly OrderSteps $steps,
-        private readonly TrackingLink $links, private readonly DeliveryPrices $prices, private readonly Consents $consents, private readonly Settings $settings,
+        private readonly TrackingLink $links, private readonly OrderPlace $places, private readonly Consents $consents, private readonly Settings $settings,
     ) {}
 
     /**
@@ -65,7 +69,7 @@ final class PlaceOrderHandler implements CommandHandler
             if (! $sale->takesOrders()) {
                 throw new ApiException(ErrorCode::SaleClosed);
             }
-            $slot = $sale->slots()->find($command->slotId) ?? throw ApiException::field('slot_id', 'Choisissez un jour proposé.');
+            $slot = $sale->slots()->where('is_closed', false)->find($command->slotId) ?? throw ApiException::field('slot_id', 'Choisissez un jour proposé.');
             $place = $this->place($sale, $command);
             $lines = $this->cart->read($sale, $command->items);
             $dishes = array_sum(array_map(static fn (array $line): int => $line['unit_price'] * $line['quantity'], $lines));
@@ -101,21 +105,8 @@ final class PlaceOrderHandler implements CommandHandler
         if ($command->mode === 'pickup') {
             return $sale->allows_pickup ? ['price' => 0, 'values' => []] : throw ApiException::field('mode', 'Cette vente ne propose que la livraison.');
         }
-        $from = $this->prices->origin($sale->shop);
-        if (! $sale->allows_delivery || $from === null) {
-            throw ApiException::field('mode', 'Cette vente ne propose que le retrait.');
-        }
-        $place = $command->place;
-        $landmark = isset($place['landmark_id']) ? Landmark::query()->where('is_active', true)->find($place['landmark_id']) : null;
-        // Le GPS passe avant le repère : il est plus juste
-        $to = isset($place['latitude'], $place['longitude']) ? [(float) $place['latitude'], (float) $place['longitude']] : ($landmark === null ? null : [$landmark->latitude, $landmark->longitude]);
-        if ($to === null) {
-            throw ApiException::field('place.landmark_id', 'Donnez votre position ou un repère proche.');
-        }
-        $meters = Distance::meters($from[0], $from[1], $to[0], $to[1]);
-        $price = $this->prices->price($sale->shop, $meters) ?? throw new ApiException(ErrorCode::TooFar);
 
-        return ['price' => $price, 'values' => ['place_description' => trim((string) ($place['description'] ?? '')), 'landmark_id' => $landmark?->id, 'latitude' => $place['latitude'] ?? null, 'longitude' => $place['longitude'] ?? null, 'distance_m' => $meters]];
+        return $this->places->read($sale, $command->place);
     }
 
     /** Refuse une troisième réservation non payée. Verrou par numéro : deux envois ensemble se comptent. */

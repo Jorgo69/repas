@@ -15,6 +15,7 @@ Un fichier par parcours.
 | `seller.spec.ts` | Parcours de la vendeuse : ouvrir sa boutique, composer un Atassi, être validée par l'équipe. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `team-settings.spec.ts` | Back-office : connexion en deux temps, réglage daté, rôles. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `team.ts` | Outils des parcours de l'équipe : se connecter au back-office avec un membre d'essai. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `trust.spec.ts` | Imprévus joués en entier : annuler, se plaindre, trancher, noter, changer de date, demander de l'aide. | Ibra Le Jorgo | 30 Décembre 2026 |
 <!-- fin inventaire -->
 
 ## Historique

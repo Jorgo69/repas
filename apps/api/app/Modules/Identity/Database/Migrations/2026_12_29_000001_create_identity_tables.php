@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: Personnes, appareils, sessions et codes de connexion.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:14
  */
 
 declare(strict_types=1);
@@ -65,7 +71,6 @@ return new class extends Migration
             $table->string('contact');
             $table->string('code_hash');
             $table->string('purpose', 20);
-            $table->unsignedSmallInteger('attempts')->default(0);
             $table->timestampTz('expires_at');
             $table->timestampTz('used_at')->nullable();
             $table->timestampsTz();

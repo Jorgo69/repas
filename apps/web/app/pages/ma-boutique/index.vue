@@ -5,16 +5,18 @@
   @ Description: Accueil de la vendeuse : où en est son compte, et la seule chose à faire ensuite.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 22:52
+  @ Modified time: Mercredi 30 Décembre 2026 00:14
 -->
 <script setup lang="ts">
-import { useMyShopDishesIndex } from '@repas/contracts'
+import { useMyShopClaimsIndex, useMyShopDishesIndex } from '@repas/contracts'
 import { UiButton, UiCard, UiNotice, UiPill } from '@repas/ui'
 import { Check, Circle } from '@lucide/vue'
 
 definePageMeta({ middleware: 'connecte', layout: 'seller' })
 const { data: shop, isPending, error, refetch } = useShop()
 const { data: dishes } = useMyShopDishesIndex()
+const { data: claims } = useMyShopClaimsIndex()
+const toAnswer = computed(() => claims.value?.data.filter((one) => one.status === 'reported').length ?? 0)
 const { sales, plans } = useSales()
 const sale = computed(() => sales.data.value?.data.find((one) => !['done', 'cancelled'].includes(one.status)))
 const steps = computed(() => (shop.value ? [
@@ -32,6 +34,7 @@ const next = computed(() => steps.value.find((step) => !step.done))
       <div class="flex items-start justify-between gap-3"><PageTitle :title="shop.name" /><UiPill :state="shop.status" /></div>
       <UiNotice v-if="shop.status === 'to_review'" tone="wait">Nous vérifions votre compte. Préparez vos plats en attendant.</UiNotice>
       <UiNotice v-else-if="shop.status_reason" tone="error">{{ shop.status_reason }}</UiNotice>
+      <UiCard v-if="claims?.data.length" href="/ma-boutique/problemes" class="flex items-center justify-between gap-3"><b>Problèmes signalés</b><UiPill v-if="toAnswer" tone="wait">{{ toAnswer }} à répondre</UiPill></UiCard>
       <UiButton v-if="shop.status === 'to_fix'" href="/ma-boutique/verification" block>Corriger</UiButton>
       <UiCard v-if="next && !['refused', 'suspended'].includes(shop.status)" class="grid gap-3">
         <h2 class="text-sub font-bold">Avant votre première vente</h2>

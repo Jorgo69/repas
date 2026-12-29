@@ -5,7 +5,7 @@
   @ Description: Fiche de la boutique : nom, photo, lieu, numéro de retrait.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 22:52
+  @ Modified time: Mercredi 30 Décembre 2026 00:14
 -->
 <script setup lang="ts">
 import { contactWarning, myShopUpdate, useAction } from '@repas/contracts'
@@ -49,6 +49,7 @@ const save = useAction(async () => {
     </form>
     <UiCard href="/ma-boutique/livraison"><b>Prix de livraison</b><p class="text-help text-soft">{{ shop?.delivery_prices === 'own' ? 'Les vôtres' : 'Nos modèles' }}</p></UiCard>
     <UiCard href="/ma-boutique/verification"><b>Pièce et numéro de retrait</b><p class="text-help text-soft">{{ shop?.payout_accounts[0] ? `Vos gains vont au •• ${shop.payout_accounts[0].last4}` : 'À donner' }}</p></UiCard>
+    <UiCard href="/ma-boutique/avis"><b>Avis</b><p class="text-help text-soft">Lire et répondre</p></UiCard>
     <UiCard href="/compte"><b>Mon compte</b><p class="text-help text-soft">Se déconnecter</p></UiCard>
   </QueryState>
 </template>

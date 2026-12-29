@@ -43,7 +43,7 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `POST /shops/{slug}/followers` · `POST /follows/confirm` · `POST /follows/stop` | suivre · confirmer · arrêter |
 | `POST /sale-dishes/{id}/waiting-list` | « Prévenez-moi » |
 | `POST /login-codes` · `POST /sessions` · `DELETE /sessions/current` | recevoir un code · se connecter · sortir |
-| `POST /help-requests` | « Besoin d'aide » |
+| `GET /help` · `POST /help-requests` | délai annoncé · « Besoin d'aide » |
 | `POST /reports` | signale un plat, une boutique ou un avis |
 
 ## 4. Client
@@ -59,6 +59,7 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `POST /tracking/{token}/cancel` | annule à temps ; l'équipe s'occupe du remboursement |
 | `POST /tracking/{token}/date-answer` | accepte ou refuse la nouvelle date |
 | `POST /tracking/{token}/call-request` | demande à être appelé |
+| `POST /tracking/{token}/photos` | photo d'un problème, chiffrée |
 | `POST /tracking/{token}/claims` | signale un problème, avec photo |
 | `POST /tracking/{token}/rating` | donne son avis |
 | `GET /me/orders` | ses commandes, après un code reçu |
@@ -86,9 +87,11 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `POST /sales/{id}/start-cooking` | passe les commandes en préparation |
 | `POST /orders/{id}/ready` · `handover` · `absent` · `called` · `unblock-code` | prête · remise · absent · client rappelé · 5 nouveaux essais |
 | `POST /orders/{id}/cancel` | annule une commande |
-| `POST /orders/{id}/date-changes` | propose une autre date |
+| `GET /sales/{id}/impact` | clients et somme touchés, avant d'annuler |
+| `POST /sales/{id}/date-changes` | propose une autre date à tous les clients d'un jour |
 | `POST /sales/{id}/courier-links` · `DELETE /courier-links/{id}` | confie des commandes · coupe le lien |
 | `GET /earnings` · `POST /withdrawals` · `POST /withdrawals/{id}/cancel` | mes gains · demander · annuler |
+| `GET /claims` · `GET /ratings` | problèmes signalés · avis |
 | `POST /claims/{id}/answer` · `POST /ratings/{id}/reply` | répond à un problème · à un avis |
 
 ## 6. Livreur (`/courier/{token}`)
@@ -113,9 +116,11 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `GET /payment-issues` · `POST …/{id}/resolve` | finance : double, tardif, montant différent |
 | `GET /cash` · `POST /cash-checks` · `POST /fund-recoveries` | finance : situation · contrôle · nos fonds sont revenus |
 | `POST /money-corrections` | administrateur seul |
-| `GET /orders` · `GET /claims` · `POST /claims/{id}/decision` | support |
+| `GET /orders` · `POST /orders/{id}/cancel` | support ; `left=1` : payées, jamais remises |
+| `GET /claims` · `POST /claims/{id}/decision` | support |
+| `GET /shops/{id}/impact` | ce qu'une suspension touche |
 | `GET /help-requests` · `POST …/{id}/answer` | support |
-| `POST /dishes/{id}/hide` · `POST /ratings/{id}/hide` | support |
+| `POST /dishes/{id}/hide` | support ; un avis se retire par le contrôle des contenus |
 | `POST /files` | catalogue : photo d'un plat modèle, publiée sans attendre |
 | `GET /moderation` · `POST …/{id}/decision` | support : photos et textes à vérifier |
 | `GET, POST, PATCH /blocked-terms` · `POST /blocked-terms/test` | administrateur : mots interdits · essayer un texte |
