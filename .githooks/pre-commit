@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# @ Author: Ibra Le Jorgo
+# @ Create Time: Mardi 29 Décembre 2026 20:50
+# @ Description: Refuse un commit qui n'est pas au nom de Jorgo69 ou qui contient une clé secrète.
+set -euo pipefail
+
+# L'auteur et le committer doivent être Jorgo69
+for role in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+  [[ "$(git var "$role")" == "Jorgo69 <"* ]] || { echo "pre-commit : refusé, identité autre que Jorgo69." >&2; exit 1; }
+done
+
+# Le dépôt est public : aucune clé ne doit y entrer, même de test
+if git diff --cached -U0 --no-color | grep -E '^\+' | grep -Eq '(sk|pk)_(live|sandbox)_[A-Za-z0-9]{8,}|-----BEGIN [A-Z ]*PRIVATE KEY|gh[opsu]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}'; then
+  echo "pre-commit : refusé, une clé secrète est présente dans les changements." >&2
+  exit 1
+fi

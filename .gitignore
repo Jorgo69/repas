@@ -1,0 +1,22 @@
+# Documents et outils personnels, jamais publiés
+/prive/
+/CLAUDE.md
+/.claude/
+/TASKS.md
+# Secrets
+.env
+.env.*
+!.env.example
+# Dépendances et fichiers générés
+node_modules/
+vendor/
+.nuxt/
+.output/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.idea/
+.vscode/

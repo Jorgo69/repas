@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# @ Author: Ibra Le Jorgo
+# @ Create Time: Mardi 29 Décembre 2026 20:50
+# @ Description: Vérifie qu'un message de commit suit Conventional Commits et ne nomme aucun outil ni co-auteur.
+set -euo pipefail
+
+# Les lignes de commentaire sont retirées par git : on les ignore aussi
+message="$(grep -v '^#' "$1" || true)"
+
+# Un commit n'a qu'un auteur : ni co-auteur, ni signature d'outil
+if printf '%s' "$message" | grep -Eiq 'co-authored-by|generated (with|by)|anthropic|claude|copilot|chatgpt|🤖'; then
+  echo "commit-msg : refusé, le message nomme un outil ou un co-auteur." >&2
+  exit 1
+fi
+
+# Première ligne au format Conventional Commits
+if ! printf '%s\n' "$message" | sed -n '1p' | grep -Eq '^(feat|fix|chore|docs|test|refactor|perf|build|ci|style|revert)(\([a-z0-9._-]+\))?!?: .+'; then
+  echo "commit-msg : refusé, écrire par exemple « feat(ventes): semaine type »." >&2
+  exit 1
+fi

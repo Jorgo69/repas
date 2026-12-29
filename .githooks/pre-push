@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# @ Author: Ibra Le Jorgo
+# @ Create Time: Mardi 29 Décembre 2026 20:50
+# @ Description: Refuse tout push direct vers dev, staging et main, sauf leur création.
+set -euo pipefail
+
+while read -r _ _ remote_ref remote_sha; do
+  # Seules les trois branches permanentes sont protégées
+  [[ "$remote_ref" =~ ^refs/heads/(dev|staging|main)$ ]] || continue
+  # Une suite de zéros : la branche n'existe pas encore, on la crée
+  [[ "$remote_sha" =~ ^0+$ ]] && continue
+  echo "pre-push : refusé, passer par une branche dédiée et une PR." >&2
+  exit 1
+done
