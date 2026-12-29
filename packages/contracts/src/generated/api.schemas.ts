@@ -960,6 +960,194 @@ export type MyShopDeliveryPricesDestroy200 = {
   saved: boolean;
 };
 
+export type OrdersStoreBodyMode = typeof OrdersStoreBodyMode[keyof typeof OrdersStoreBodyMode];
+
+
+export const OrdersStoreBodyMode = {
+  pickup: 'pickup',
+  delivery: 'delivery',
+} as const;
+
+export type OrdersStoreBodyAcceptTerms = typeof OrdersStoreBodyAcceptTerms[keyof typeof OrdersStoreBodyAcceptTerms];
+
+
+export const OrdersStoreBodyAcceptTerms = {
+  yes: 'yes',
+  on: 'on',
+  STRING_1: '1',
+  NUMBER_1: 1,
+  STRING_true: 'true',
+  BOOLEAN_true: true,
+} as const;
+
+export type OrdersStoreBodyItemsItem = {
+  sale_dish_id: string;
+  /**
+     * @minimum 1
+     * @maximum 100
+     */
+  quantity: number;
+  /** @maxItems 60 */
+  option_ids?: string[];
+};
+
+/**
+ * @nullable
+ */
+export type OrdersStoreBodyPlace = {
+  /**
+     * @minLength 3
+     * @maxLength 300
+     * @nullable
+     */
+  description?: string | null;
+  /** @nullable */
+  landmark_id?: string | null;
+  /**
+     * @minimum 6
+     * @maximum 13
+     * @nullable
+     */
+  latitude?: number | null;
+  /**
+     * @minimum 0.5
+     * @maximum 4
+     * @nullable
+     */
+  longitude?: number | null;
+} | null;
+
+export type OrdersStoreBodyCustomer = {
+  /**
+     * @minLength 2
+     * @maxLength 80
+     */
+  name: string;
+  /** @maxLength 30 */
+  phone: string;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  email?: string | null;
+};
+
+/**
+ * @nullable
+ */
+export type OrdersStoreBodyReceiver = {
+  /**
+     * @minLength 2
+     * @maxLength 80
+     */
+  name?: string;
+  /** @maxLength 30 */
+  phone?: string;
+} | null;
+
+export type OrdersStoreBody = {
+  /** @maxLength 90 */
+  sale_slug: string;
+  slot_id: string;
+  mode: OrdersStoreBodyMode;
+  /** @nullable */
+  expected_total?: number | null;
+  accept_terms?: OrdersStoreBodyAcceptTerms;
+  /**
+     * @minItems 1
+     * @maxItems 30
+     */
+  items: OrdersStoreBodyItemsItem[];
+  /** @nullable */
+  place?: OrdersStoreBodyPlace;
+  customer: OrdersStoreBodyCustomer;
+  /** @nullable */
+  receiver?: OrdersStoreBodyReceiver;
+};
+
+export type OrdersStore200Amounts = {
+  dishes: number;
+  delivery: number;
+  payment_fee: number;
+  total: number;
+};
+
+export type OrdersStore200 = {
+  reference: string;
+  tracking_token: string;
+  status: 'to_pay';
+  reserved_until: string;
+  amounts: OrdersStore200Amounts;
+};
+
+export type OrdersStore429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type MeOrdersIndex200DataItemStatus = typeof MeOrdersIndex200DataItemStatus[keyof typeof MeOrdersIndex200DataItemStatus];
+
+
+export const MeOrdersIndex200DataItemStatus = {
+  to_pay: 'to_pay',
+  expired: 'expired',
+  paid: 'paid',
+  preparing: 'preparing',
+  on_the_way: 'on_the_way',
+  ready_for_pickup: 'ready_for_pickup',
+  delivered: 'delivered',
+  customer_absent: 'customer_absent',
+  cancelled: 'cancelled',
+} as const;
+
+export type MeOrdersIndex200DataItem = {
+  reference: string;
+  token: string;
+  status: MeOrdersIndex200DataItemStatus;
+  shop_name: string;
+  summary: string;
+  total: number;
+  slot_starts_at: string;
+};
+
+export type MeOrdersIndex200 = {
+  data: MeOrdersIndex200DataItem[];
+};
+
+export type TrackingPaymentsStore200 = {
+  /** @nullable */
+  url: string | null;
+};
+
+export type TrackingPaymentsStore429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type TrackingPaymentCheck200Status = typeof TrackingPaymentCheck200Status[keyof typeof TrackingPaymentCheck200Status];
+
+
+export const TrackingPaymentCheck200Status = {
+  to_pay: 'to_pay',
+  expired: 'expired',
+  paid: 'paid',
+  preparing: 'preparing',
+  on_the_way: 'on_the_way',
+  ready_for_pickup: 'ready_for_pickup',
+  delivered: 'delivered',
+  customer_absent: 'customer_absent',
+  cancelled: 'cancelled',
+} as const;
+
+export type TrackingPaymentCheck200 = {
+  status: TrackingPaymentCheck200Status;
+};
+
+export type TrackingPaymentCheck429 = {
+  /** Error overview. */
+  message: string;
+};
+
 export type Config200CitiesItem = {
   id: string;
   name: string;
@@ -1825,6 +2013,23 @@ export type SessionsDestroy200 = {
   closed: boolean;
 };
 
+export type SimulatedPaymentsStoreBodyResult = typeof SimulatedPaymentsStoreBodyResult[keyof typeof SimulatedPaymentsStoreBodyResult];
+
+
+export const SimulatedPaymentsStoreBodyResult = {
+  approved: 'approved',
+  refused: 'refused',
+  wrong_amount: 'wrong_amount',
+} as const;
+
+export type SimulatedPaymentsStoreBody = {
+  result: SimulatedPaymentsStoreBodyResult;
+};
+
+export type SimulatedPaymentsStore200 = {
+  return_url: string;
+};
+
 export type TeamCategoriesIndex200DataItemStatus = typeof TeamCategoriesIndex200DataItemStatus[keyof typeof TeamCategoriesIndex200DataItemStatus];
 
 
@@ -2092,6 +2297,113 @@ export type TeamDishesHideBody = {
 
 export type TeamDishesHide200 = {
   saved: boolean;
+};
+
+export type TeamOrdersIndexParams = {
+  /**
+   * @maxLength 60
+   * @nullable
+   */
+  q?: string | null;
+};
+
+export type TeamOrdersIndex200DataItemStatus = typeof TeamOrdersIndex200DataItemStatus[keyof typeof TeamOrdersIndex200DataItemStatus];
+
+
+export const TeamOrdersIndex200DataItemStatus = {
+  to_pay: 'to_pay',
+  expired: 'expired',
+  paid: 'paid',
+  preparing: 'preparing',
+  on_the_way: 'on_the_way',
+  ready_for_pickup: 'ready_for_pickup',
+  delivered: 'delivered',
+  customer_absent: 'customer_absent',
+  cancelled: 'cancelled',
+} as const;
+
+export type TeamOrdersIndex200DataItemMode = typeof TeamOrdersIndex200DataItemMode[keyof typeof TeamOrdersIndex200DataItemMode];
+
+
+export const TeamOrdersIndex200DataItemMode = {
+  pickup: 'pickup',
+  delivery: 'delivery',
+} as const;
+
+export type TeamOrdersIndex200DataItemItemsItem = {
+  name: string;
+  quantity: number;
+  unit_price: number;
+  options: string[];
+};
+
+export type TeamOrdersIndex200DataItemAmounts = {
+  dishes: number;
+  delivery: number;
+  payment_fee: number;
+  total: number;
+};
+
+export type TeamOrdersIndex200DataItemPaymentsItemStatus = typeof TeamOrdersIndex200DataItemPaymentsItemStatus[keyof typeof TeamOrdersIndex200DataItemPaymentsItemStatus];
+
+
+export const TeamOrdersIndex200DataItemPaymentsItemStatus = {
+  started: 'started',
+  confirmed: 'confirmed',
+  expired: 'expired',
+  amount_mismatch: 'amount_mismatch',
+} as const;
+
+export type TeamOrdersIndex200DataItemPaymentsItem = {
+  reference: string;
+  status: TeamOrdersIndex200DataItemPaymentsItemStatus;
+  /** @nullable */
+  issue: string | null;
+  amount: number;
+  at: string;
+};
+
+export type TeamOrdersIndex200DataItemStepsItemStatus = typeof TeamOrdersIndex200DataItemStepsItemStatus[keyof typeof TeamOrdersIndex200DataItemStepsItemStatus];
+
+
+export const TeamOrdersIndex200DataItemStepsItemStatus = {
+  to_pay: 'to_pay',
+  expired: 'expired',
+  paid: 'paid',
+  preparing: 'preparing',
+  on_the_way: 'on_the_way',
+  ready_for_pickup: 'ready_for_pickup',
+  delivered: 'delivered',
+  customer_absent: 'customer_absent',
+  cancelled: 'cancelled',
+} as const;
+
+export type TeamOrdersIndex200DataItemStepsItem = {
+  status: TeamOrdersIndex200DataItemStepsItemStatus;
+  actor: string;
+  /** @nullable */
+  reason: string | null;
+  at: string;
+};
+
+export type TeamOrdersIndex200DataItem = {
+  id: string;
+  reference: string;
+  status: TeamOrdersIndex200DataItemStatus;
+  created_at: string;
+  shop_name: string;
+  customer_name: string;
+  customer_phone: string;
+  mode: TeamOrdersIndex200DataItemMode;
+  slot_starts_at: string;
+  items: TeamOrdersIndex200DataItemItemsItem[];
+  amounts: TeamOrdersIndex200DataItemAmounts;
+  payments: TeamOrdersIndex200DataItemPaymentsItem[];
+  steps: TeamOrdersIndex200DataItemStepsItem[];
+};
+
+export type TeamOrdersIndex200 = {
+  data: TeamOrdersIndex200DataItem[];
 };
 
 export type TeamCitiesIndex200DataItemTiersItem = {
@@ -2400,5 +2712,151 @@ export type TeamShopsSuspend200 = {
 
 export type TeamShopsRestore200 = {
   saved: boolean;
+};
+
+export type TrackingShow200Status = typeof TrackingShow200Status[keyof typeof TrackingShow200Status];
+
+
+export const TrackingShow200Status = {
+  to_pay: 'to_pay',
+  expired: 'expired',
+  paid: 'paid',
+  preparing: 'preparing',
+  on_the_way: 'on_the_way',
+  ready_for_pickup: 'ready_for_pickup',
+  delivered: 'delivered',
+  customer_absent: 'customer_absent',
+  cancelled: 'cancelled',
+} as const;
+
+/**
+ * @nullable
+ */
+export type TrackingShow200ShopPhoto = {
+  small: string;
+  /** @nullable */
+  medium: string | null;
+  /** @nullable */
+  large: string | null;
+} | null;
+
+export type TrackingShow200Shop = {
+  name: string;
+  slug: string;
+  city: string;
+  /** @nullable */
+  photo: TrackingShow200ShopPhoto;
+};
+
+export type TrackingShow200Mode = typeof TrackingShow200Mode[keyof typeof TrackingShow200Mode];
+
+
+export const TrackingShow200Mode = {
+  pickup: 'pickup',
+  delivery: 'delivery',
+} as const;
+
+export type TrackingShow200Slot = {
+  id: string;
+  starts_at: string;
+  ends_at: string;
+};
+
+export type TrackingShow200ItemsItem = {
+  name: string;
+  quantity: number;
+  unit_price: number;
+  options: string[];
+};
+
+export type TrackingShow200Amounts = {
+  dishes: number;
+  delivery: number;
+  payment_fee: number;
+  total: number;
+};
+
+/**
+ * @nullable
+ */
+export type TrackingShow200PickupPlace = {
+  description: string;
+  /** @nullable */
+  landmark: string | null;
+  /** @nullable */
+  latitude: number | null;
+  /** @nullable */
+  longitude: number | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type TrackingShow200Place = {
+  description: string;
+  /** @nullable */
+  landmark: string | null;
+  has_position: boolean;
+} | null;
+
+/**
+ * @nullable
+ */
+export type TrackingShow200PaymentIssue = typeof TrackingShow200PaymentIssue[keyof typeof TrackingShow200PaymentIssue] | null;
+
+
+export const TrackingShow200PaymentIssue = {
+  late: 'late',
+  double: 'double',
+  amount: 'amount',
+} as const;
+
+export type TrackingShow200StepsItem = {
+  status: string;
+  at: string;
+};
+
+export type TrackingShow200 = {
+  reference: string;
+  status: TrackingShow200Status;
+  /** @nullable */
+  reserved_until: string | null;
+  sale_slug: string;
+  closes_at: string;
+  shop: TrackingShow200Shop;
+  mode: TrackingShow200Mode;
+  slot: TrackingShow200Slot;
+  items: TrackingShow200ItemsItem[];
+  amounts: TrackingShow200Amounts;
+  /** @nullable */
+  handover_code: string | null;
+  /** @nullable */
+  pickup_place: TrackingShow200PickupPlace;
+  /** @nullable */
+  place: TrackingShow200Place;
+  /** @nullable */
+  receiver_name: string | null;
+  customer_name: string;
+  /** @nullable */
+  payment_issue: TrackingShow200PaymentIssue;
+  steps: TrackingShow200StepsItem[];
+};
+
+export type TrackingShow429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type WebhooksFedapayBodyEntity = {
+  id?: string;
+  status?: string;
+};
+
+export type WebhooksFedapayBody = {
+  entity?: WebhooksFedapayBodyEntity;
+};
+
+export type WebhooksFedapay200 = {
+  received: boolean;
 };
 

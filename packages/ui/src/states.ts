@@ -5,7 +5,7 @@
  * @ Description: Les états d'une commande, d'un compte et d'un retrait : leur mot, leur couleur et leur icône, à un seul endroit.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 22:25
+ * @ Modified time: Mardi 29 Décembre 2026 23:14
  */
 
 import { Bike, Check, ChefHat, CircleAlert, Clock, X } from '@lucide/vue'
@@ -15,10 +15,13 @@ export type Tone = 'neutral' | 'ok' | 'wait' | 'error' | 'action'
 interface State { label: string; tone: Tone; icon: Component }
 
 export const STATES = {
-  pending_payment: { label: 'À payer', tone: 'wait', icon: Clock },
+  to_pay: { label: 'À payer', tone: 'wait', icon: Clock },
+  expired: { label: 'Non payée', tone: 'neutral', icon: X },
   paid: { label: 'Payée', tone: 'ok', icon: Check },
   preparing: { label: 'En préparation', tone: 'wait', icon: ChefHat },
   on_the_way: { label: 'En route', tone: 'action', icon: Bike },
+  ready_for_pickup: { label: 'Prête', tone: 'action', icon: Check },
+  customer_absent: { label: 'Client absent', tone: 'error', icon: CircleAlert },
   delivered: { label: 'Livrée', tone: 'ok', icon: Check },
   cancelled: { label: 'Annulée', tone: 'error', icon: X },
   to_review: { label: 'À vérifier', tone: 'wait', icon: Clock },

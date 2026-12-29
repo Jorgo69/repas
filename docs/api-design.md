@@ -51,7 +51,8 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | Appel | Fait |
 |---|---|
 | `POST /orders` | crée la commande et réserve 10 minutes |
-| `POST /tracking/{token}/payments` | lance ou relance le paiement |
+| `POST /tracking/{token}/payments` | lance ou relance le paiement ; `url` vide si c'est déjà payé |
+| `POST /tracking/{token}/payment-check` | demande à l'agrégateur l'état réel du paiement |
 | `GET /tracking/{token}` | étapes, total, code de remise |
 | `PATCH /tracking/{token}` | lieu, créneau ou options au même prix |
 | `PUT /tracking/{token}/position` | ajoute son GPS |
@@ -201,6 +202,8 @@ La base tranche toujours, jamais l'écran. Le perdant reçoit `409` et une phras
 
 ## 11. Exemple : commander
 
+`expected_total` est le total affiché au client : s'il a changé entre-temps, l'API refuse avec le nouveau. En développement seulement, `POST /simulated-payments/{reference}` rejoue la réponse de l'agrégateur.
+
 Envoi de `POST /v1/orders` :
 ```http
 X-Device-Id: 0194a7c0-…
@@ -225,6 +228,6 @@ Réponse `201` :
   "tracking_token": "…",
   "status": "to_pay",
   "reserved_until": "2027-01-08T10:10:00Z",
-  "amounts": { "dishes": 4000, "delivery": 500, "payment_fee": 90, "total": 4590 }
+  "amounts": { "dishes": 4000, "delivery": 500, "payment_fee": 188, "total": 4688 }
 }
 ```

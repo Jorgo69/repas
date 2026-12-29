@@ -1,0 +1,44 @@
+<!--
+  @ Author: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Create Time: Mardi 29 Décembre 2026 23:08
+  @ Description: Où livrer : une indication toujours, un repère ou la position pour le prix, et le prix tout de suite.
+-->
+<script setup lang="ts">
+import { errorMessage, useDeliveryQuotesStore } from '@repas/contracts'
+import { UiChoice, UiInput, UiNotice, UiPhoneInput, money } from '@repas/ui'
+import type { Position } from '../place/LocateButton.vue'
+
+export interface OrderPlace { description: string; landmark: { id: string; name: string } | null; position: Position | null; for_other: boolean; receiver_name: string; receiver_phone: string }
+const props = defineProps<{ saleSlug: string; field: (name: string) => string | null; canPickup: boolean }>()
+const place = defineModel<OrderPlace>({ required: true })
+/** Prix trouvé ; rien tant que le lieu manque ou s'il est trop loin */
+const price = defineModel<number | null>('price', { required: true })
+const { data: quote, error, mutate, reset, isPending } = useDeliveryQuotesStore()
+
+watch(() => [place.value.position, place.value.landmark?.id], () => {
+  price.value = null
+  reset()
+  const at = place.value.position ?? (place.value.landmark ? { landmark_id: place.value.landmark.id } : null)
+  if (at) mutate({ data: { sale_slug: props.saleSlug, ...at } }, { onSuccess: (found) => { price.value = found.price } })
+}, { immediate: true, deep: true })
+</script>
+
+<template>
+  <div class="grid gap-4">
+    <UiInput v-model="place.description" label="Où livrer ?" help="Portail bleu, en face de la pharmacie…" multiline :maxlength="300" :error="field('place.description')" />
+    <PlaceLocateButton v-model="place.position" />
+    <PlaceLandmarkPicker v-if="!place.position" v-model="place.landmark" label="Ou un repère connu, tout près" :error="field('place.landmark_id')" />
+    <div role="status">
+      <p v-if="isPending" class="text-soft">Calcul du prix…</p>
+      <UiNotice v-else-if="error" tone="error">{{ errorMessage(error) }}</UiNotice>
+      <UiNotice v-else-if="quote && quote.price === null" tone="error">C’est trop loin pour cette vendeuse.{{ canPickup ? ' Vous pouvez venir chercher votre plat.' : '' }}</UiNotice>
+      <p v-else-if="quote" class="font-semibold">Livraison : {{ money(quote.price ?? 0) }}</p>
+    </div>
+    <UiChoice v-model="place.for_other" type="switch" label="C’est pour une autre personne" />
+    <template v-if="place.for_other">
+      <UiInput v-model="place.receiver_name" label="Son nom" :maxlength="80" :error="field('receiver.name')" />
+      <UiPhoneInput v-model="place.receiver_phone" label="Son numéro" :error="field('receiver.phone')" />
+    </template>
+  </div>
+</template>

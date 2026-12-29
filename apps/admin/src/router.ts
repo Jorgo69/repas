@@ -5,7 +5,7 @@
  * @ Description: Adresses du back-office. Chaque page se télécharge à sa première ouverture et dit quels rôles elle demande.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 22:25
+ * @ Modified time: Mardi 29 Décembre 2026 23:14
  */
 
 import { createRouter, createWebHistory } from 'vue-router'
@@ -29,6 +29,7 @@ export const router = createRouter({
     { path: '/', component: () => import('./pages/HomePage.vue'), meta: { title: 'À faire', menu: 1 } },
     { path: '/comptes', component: () => import('./pages/ShopReviewsPage.vue'), meta: { title: 'Comptes à valider', roles: ['verification'], menu: 10 } },
     { path: '/boutiques', component: () => import('./pages/ShopsPage.vue'), meta: { title: 'Boutiques', roles: ['verification', 'support'], menu: 20 } },
+    { path: '/commandes', component: () => import('./pages/OrdersPage.vue'), meta: { title: 'Commandes', roles: ['support', 'finance'], menu: 30 } },
     { path: '/a-verifier', component: () => import('./pages/ModerationPage.vue'), meta: { title: 'Contenus', roles: ['support'], menu: 40 } },
     { path: '/catalogue', component: () => import('./pages/CatalogPage.vue'), meta: { title: 'Catalogue', roles: ['catalog'], menu: 50 } },
     { path: '/villes', component: () => import('./pages/PlacesPage.vue'), meta: { title: 'Villes et livraison', roles: [], menu: 60 } },

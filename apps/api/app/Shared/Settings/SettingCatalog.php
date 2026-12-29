@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 21:55
+ * @ Modified time: Mardi 29 Décembre 2026 23:14
  */
 
 declare(strict_types=1);
@@ -37,7 +37,7 @@ final class SettingCatalog
             // Taux en points de base : 1000 = 10 %
             'commission_rate_bp' => $int('Argent', 'Commission sur les plats', 1000, 0, 5000, 'pb'),
             'delivery_commission_rate_bp' => $int('Argent', 'Commission sur la livraison', 0, 0, 5000, 'pb'),
-            'payment_fee_rate_bp' => $int('Argent', 'Frais de paiement', 200, 0, 1000, 'pb'),
+            'payment_fee_rate_bp' => $int('Argent', 'Frais de paiement', 400, 0, 1000, 'pb'),
             'withdrawal_min_amount' => $int('Argent', 'Retrait minimum', 2000, 100, 1000000, 'F'),
             'withdrawal_fee_amount' => $int('Argent', 'Frais d’envoi d’un retrait', 100, 0, 10000, 'F'),
             'refund_send_fee_amount' => $int('Argent', 'Frais d’envoi d’un remboursement, au client', 0, 0, 10000, 'F'),

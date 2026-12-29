@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 22:52
+ * @ Modified time: Mardi 29 Décembre 2026 23:14
  */
 
 declare(strict_types=1);
@@ -29,4 +29,7 @@ return [
     'dish_hidden' => ['title' => 'Un plat est masqué', 'text' => '« :dish » n’est plus visible : :reason', 'action' => 'Voir mes plats'],
     'sale_tomorrow' => ['title' => 'Votre vente ouvre bientôt', 'text' => ':shop ouvre :when. Rien à faire : elle s’ouvre seule. Pas cette semaine ? Dites-le ici.', 'action' => 'Voir ma vente'],
     'plan_forgotten' => ['title' => 'Votre semaine est en pause', 'text' => 'Vos deux dernières ventes se sont ouvertes sans vous voir. Nous avons mis :shop en pause pour ne pas faire attendre vos clients.', 'action' => 'Reprendre'],
+    'order_paid' => ['title' => 'Commande :reference payée', 'text' => 'Votre commande chez :shop est payée. Suivez-la ici : votre code de remise y est. Gardez ce lien pour vous.', 'action' => 'Suivre ma commande'],
+    'order_new' => ['title' => 'Nouvelle commande payée', 'text' => 'On vous a commandé : :summary.', 'action' => 'Voir ma vente'],
+    'payment_to_return' => ['title' => 'Nous vous rendons votre argent', 'text' => 'Votre paiement de :amount F pour la commande :reference ne peut pas être servi. Notre équipe vous le rend, sans frais.', 'action' => 'Voir'],
 ];

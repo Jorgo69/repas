@@ -3,9 +3,7 @@
 Page publique d'une vente.
 
 <!-- inventaire : écrit par scripts/readmes.mjs -->
-| Fichier | Rôle | Auteur | Date |
-|---|---|---|---|
-| `[slug].vue` | Page publique d'une vente : les plats, jusqu'à quand commander, quand recevoir. | Ibra Le Jorgo | 29 Décembre 2026 |
+Aucun fichier signé ici : voir les sous-dossiers.
 <!-- fin inventaire -->
 
 ## Historique

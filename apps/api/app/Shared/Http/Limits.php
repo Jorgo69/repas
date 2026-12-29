@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: Limites d'appels des routes sensibles (API design, partie 10). S'utilisent avec le middleware « throttle:nom ».
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 23:14
  */
 
 declare(strict_types=1);
@@ -39,6 +45,7 @@ final class Limits
             Limit::perHour(5)->by('phone:'.preg_replace('/\D/', '', $r->string('customer.phone')->toString())),
         ]);
         RateLimiter::for('payment', static fn (Request $r) => Limit::perMinutes(10, 5)->by('order:'.$r->route('token')));
+        RateLimiter::for('payment-check', static fn (Request $r) => Limit::perMinute(30)->by('order:'.$r->route('token')));
         RateLimiter::for('upload', static fn (Request $r) => Limit::perHour(20)->by('user:'.(Auth::id() ?? self::device($r))));
         RateLimiter::for('withdrawal', static fn (Request $r) => Limit::perDay(5)->by('user:'.Auth::id()));
         RateLimiter::for('payout-account', static fn (Request $r) => Limit::perDay(2)->by('user:'.Auth::id()));
