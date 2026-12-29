@@ -1,0 +1,66 @@
+# @ Author: Ibra Le Jorgo
+# @ Create Time: Mardi 29 Décembre 2026
+# @ Description: Environnement local : API, tâches de fond, PostgreSQL, Redis et faux email.
+#   Ports en 57xxx, ouverts sur ce poste seulement, pour ne gêner aucun autre projet.
+name: repas
+
+x-api: &api
+  image: repas-api:dev
+  build:
+    context: ./api
+    target: dev
+  volumes:
+    - ../apps/api:/var/www/html
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  api:
+    <<: *api
+    ports: ["127.0.0.1:57080:8080"]
+
+  # Envois d'emails, photos et autres tâches de fond
+  horizon:
+    <<: *api
+    command: ["php", "artisan", "horizon"]
+    healthcheck: { disable: true }
+
+  # Ouvre et ferme les ventes à l'heure
+  scheduler:
+    <<: *api
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck: { disable: true }
+
+  postgres:
+    image: postgres:17.11-bookworm
+    environment:
+      POSTGRES_DB: repas
+      POSTGRES_USER: repas
+      POSTGRES_PASSWORD: repas_local
+    ports: ["127.0.0.1:57432:5432"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U repas -d repas"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:57379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Reçoit tous les emails sans jamais en envoyer : http://localhost:57025
+  mail:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:57025:8025"]
+
+volumes:
+  postgres_data:
