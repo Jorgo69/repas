@@ -1003,6 +1003,507 @@ export type LandmarksIndex429 = {
   message: string;
 };
 
+export type MyShopWeeklyPlansIndex200DataItemStatus = typeof MyShopWeeklyPlansIndex200DataItemStatus[keyof typeof MyShopWeeklyPlansIndex200DataItemStatus];
+
+
+export const MyShopWeeklyPlansIndex200DataItemStatus = {
+  active: 'active',
+  paused: 'paused',
+} as const;
+
+export type MyShopWeeklyPlansIndex200DataItemDishesItem = {
+  dish_id: string;
+  price: number;
+  max_quantity: number;
+  /** @nullable */
+  max_per_customer: number | null;
+};
+
+export type MyShopWeeklyPlansIndex200DataItemSlotsItem = {
+  days_after_closing: number;
+  starts_time: string;
+  ends_time: string;
+};
+
+export type MyShopWeeklyPlansIndex200DataItem = {
+  id: string;
+  name: string;
+  opens_day: number;
+  opens_time: string;
+  closes_day: number;
+  closes_time: string;
+  allows_pickup: boolean;
+  allows_delivery: boolean;
+  status: MyShopWeeklyPlansIndex200DataItemStatus;
+  /** @nullable */
+  paused_until: string | null;
+  dishes: MyShopWeeklyPlansIndex200DataItemDishesItem[];
+  slots: MyShopWeeklyPlansIndex200DataItemSlotsItem[];
+  skips: string[];
+};
+
+export type MyShopWeeklyPlansIndex200 = {
+  data: MyShopWeeklyPlansIndex200DataItem[];
+};
+
+export type MyShopWeeklyPlansStoreBodyDishesItem = {
+  dish_id: string;
+  /**
+     * @minimum 50
+     * @maximum 500000
+     */
+  price: number;
+  /**
+     * @minimum 1
+     * @maximum 2000
+     */
+  max_quantity: number;
+  /**
+     * @minimum 1
+     * @maximum 100
+     * @nullable
+     */
+  max_per_customer?: number | null;
+};
+
+export type MyShopWeeklyPlansStoreBodySlotsItem = {
+  /**
+     * @minimum 0
+     * @maximum 6
+     */
+  days_after_closing: number;
+  starts_time: string;
+  ends_time: string;
+};
+
+export type MyShopWeeklyPlansStoreBody = {
+  /**
+     * @minLength 2
+     * @maxLength 60
+     */
+  name: string;
+  /**
+     * @minimum 1
+     * @maximum 7
+     */
+  opens_day: number;
+  opens_time: string;
+  /**
+     * @minimum 1
+     * @maximum 7
+     */
+  closes_day: number;
+  closes_time: string;
+  allows_pickup: boolean;
+  allows_delivery: boolean;
+  /**
+     * @minItems 1
+     * @maxItems 30
+     */
+  dishes: MyShopWeeklyPlansStoreBodyDishesItem[];
+  /**
+     * @minItems 1
+     * @maxItems 14
+     */
+  slots: MyShopWeeklyPlansStoreBodySlotsItem[];
+};
+
+export type MyShopWeeklyPlansStore200 = {
+  id: string;
+};
+
+export type MyShopWeeklyPlansUpdateBodyDishesItem = {
+  dish_id: string;
+  /**
+     * @minimum 50
+     * @maximum 500000
+     */
+  price: number;
+  /**
+     * @minimum 1
+     * @maximum 2000
+     */
+  max_quantity: number;
+  /**
+     * @minimum 1
+     * @maximum 100
+     * @nullable
+     */
+  max_per_customer?: number | null;
+};
+
+export type MyShopWeeklyPlansUpdateBodySlotsItem = {
+  /**
+     * @minimum 0
+     * @maximum 6
+     */
+  days_after_closing: number;
+  starts_time: string;
+  ends_time: string;
+};
+
+export type MyShopWeeklyPlansUpdateBody = {
+  /**
+     * @minLength 2
+     * @maxLength 60
+     */
+  name: string;
+  /**
+     * @minimum 1
+     * @maximum 7
+     */
+  opens_day: number;
+  opens_time: string;
+  /**
+     * @minimum 1
+     * @maximum 7
+     */
+  closes_day: number;
+  closes_time: string;
+  allows_pickup: boolean;
+  allows_delivery: boolean;
+  /**
+     * @minItems 1
+     * @maxItems 30
+     */
+  dishes: MyShopWeeklyPlansUpdateBodyDishesItem[];
+  /**
+     * @minItems 1
+     * @maxItems 14
+     */
+  slots: MyShopWeeklyPlansUpdateBodySlotsItem[];
+};
+
+export type MyShopWeeklyPlansUpdate200 = {
+  id: string;
+};
+
+export type MyShopWeeklyPlansSkipBody = {
+  week_start: string;
+};
+
+export type MyShopWeeklyPlansSkip200 = {
+  saved: boolean;
+};
+
+export type MyShopWeeklyPlansUnskip200 = {
+  saved: boolean;
+};
+
+export type MyShopWeeklyPlansPauseBody = {
+  /** @nullable */
+  until?: string | null;
+};
+
+export type MyShopWeeklyPlansPause200 = {
+  saved: boolean;
+};
+
+export type MyShopWeeklyPlansResume200 = {
+  saved: boolean;
+};
+
+export type SearchBody = {
+  /**
+     * @maxLength 60
+     * @nullable
+     */
+  q?: string | null;
+  /** @nullable */
+  day?: string | null;
+  /** @nullable */
+  city_id?: string | null;
+  /** @nullable */
+  category_id?: string | null;
+  /**
+     * @minimum 6
+     * @maximum 13
+     * @nullable
+     */
+  latitude?: number | null;
+  /**
+     * @minimum 0.5
+     * @maximum 4
+     * @nullable
+     */
+  longitude?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type Search200DaysItemDishesItemPhoto = {
+  small: string;
+  /** @nullable */
+  medium: string | null;
+  /** @nullable */
+  large: string | null;
+} | null;
+
+export type Search200DaysItemDishesItem = {
+  sale_dish_id: string;
+  sale_slug: string;
+  name: string;
+  /** @nullable */
+  photo: Search200DaysItemDishesItemPhoto;
+  price: number;
+  left: number;
+  shop_name: string;
+  shop_slug: string;
+  city: string;
+  closes_at: string;
+  /** @nullable */
+  distance_m: number | null;
+};
+
+export type Search200DaysItem = {
+  date: string;
+  dishes: Search200DaysItemDishesItem[];
+};
+
+export type Search200 = {
+  exact: boolean;
+  days: Search200DaysItem[];
+};
+
+export type Search429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type SalesShow200State = typeof SalesShow200State[keyof typeof SalesShow200State];
+
+
+export const SalesShow200State = {
+  open: 'open',
+  paused: 'paused',
+  closed: 'closed',
+  cancelled: 'cancelled',
+} as const;
+
+export type SalesShow200SlotsItem = {
+  id: string;
+  starts_at: string;
+  ends_at: string;
+};
+
+/**
+ * @nullable
+ */
+export type SalesShow200ShopPhoto = {
+  small: string;
+  /** @nullable */
+  medium: string | null;
+  /** @nullable */
+  large: string | null;
+} | null;
+
+export type SalesShow200Shop = {
+  name: string;
+  slug: string;
+  city: string;
+  /** @nullable */
+  photo: SalesShow200ShopPhoto;
+};
+
+export type SalesShow200DishesItemCategory = {
+  id: string;
+  name: string;
+};
+
+/**
+ * @nullable
+ */
+export type SalesShow200DishesItemPhoto = {
+  small: string;
+  /** @nullable */
+  medium: string | null;
+  /** @nullable */
+  large: string | null;
+} | null;
+
+export type SalesShow200DishesItemOptionGroupsItemOptionsItem = {
+  id: string;
+  name: string;
+  extra_price: number;
+  sold_out: boolean;
+};
+
+export type SalesShow200DishesItemOptionGroupsItem = {
+  id: string;
+  name: string;
+  min_choices: number;
+  max_choices: number;
+  options: SalesShow200DishesItemOptionGroupsItemOptionsItem[];
+};
+
+export type SalesShow200DishesItem = {
+  id: string;
+  dish_id: string;
+  name: string;
+  /** @nullable */
+  description: string | null;
+  category: SalesShow200DishesItemCategory;
+  /** @nullable */
+  photo: SalesShow200DishesItemPhoto;
+  price: number;
+  left: number;
+  /** @nullable */
+  max_per_customer: number | null;
+  option_groups: SalesShow200DishesItemOptionGroupsItem[];
+};
+
+/**
+ * @nullable
+ */
+export type SalesShow200NextSale = {
+  /** @nullable */
+  slug: string | null;
+  opens_at: string;
+} | null;
+
+export type SalesShow200 = {
+  slug: string;
+  state: SalesShow200State;
+  opens_at: string;
+  closes_at: string;
+  allows_pickup: boolean;
+  allows_delivery: boolean;
+  slots: SalesShow200SlotsItem[];
+  shop: SalesShow200Shop;
+  dishes: SalesShow200DishesItem[];
+  /** @nullable */
+  next_sale: SalesShow200NextSale;
+};
+
+export type SalesShow429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type SalesImage200 = string | { [key: string]: unknown };
+
+export type SalesImage429 = {
+  /** Error overview. */
+  message: string;
+};
+
+/**
+ * @nullable
+ */
+export type ShopsShow200Photo = {
+  small: string;
+  /** @nullable */
+  medium: string | null;
+  /** @nullable */
+  large: string | null;
+} | null;
+
+export type ShopsShow200SalesItemState = typeof ShopsShow200SalesItemState[keyof typeof ShopsShow200SalesItemState];
+
+
+export const ShopsShow200SalesItemState = {
+  open: 'open',
+  paused: 'paused',
+  closed: 'closed',
+  cancelled: 'cancelled',
+} as const;
+
+export type ShopsShow200SalesItemSlotsItem = {
+  id: string;
+  starts_at: string;
+  ends_at: string;
+};
+
+/**
+ * @nullable
+ */
+export type ShopsShow200SalesItemDishesItemPhoto = {
+  small: string;
+  /** @nullable */
+  medium: string | null;
+  /** @nullable */
+  large: string | null;
+} | null;
+
+export type ShopsShow200SalesItemDishesItem = {
+  id: string;
+  dish_id: string;
+  name: string;
+  /** @nullable */
+  description: string | null;
+  /** @nullable */
+  photo: ShopsShow200SalesItemDishesItemPhoto;
+  price: number;
+  left: number;
+};
+
+export type ShopsShow200SalesItem = {
+  slug: string;
+  state: ShopsShow200SalesItemState;
+  opens_at: string;
+  closes_at: string;
+  allows_pickup: boolean;
+  allows_delivery: boolean;
+  slots: ShopsShow200SalesItemSlotsItem[];
+  dishes: ShopsShow200SalesItemDishesItem[];
+};
+
+/**
+ * @nullable
+ */
+export type ShopsShow200NextSale = {
+  /** @nullable */
+  slug: string | null;
+  opens_at: string;
+} | null;
+
+export type ShopsShow200 = {
+  name: string;
+  slug: string;
+  city: string;
+  /** @nullable */
+  photo: ShopsShow200Photo;
+  sales: ShopsShow200SalesItem[];
+  /** @nullable */
+  next_sale: ShopsShow200NextSale;
+};
+
+export type ShopsShow429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type DeliveryQuotesStoreBody = {
+  /** @maxLength 90 */
+  sale_slug: string;
+  /** @nullable */
+  landmark_id?: string | null;
+  /**
+     * @minimum 6
+     * @maximum 13
+     * @nullable
+     */
+  latitude?: number | null;
+  /**
+     * @minimum 0.5
+     * @maximum 4
+     * @nullable
+     */
+  longitude?: number | null;
+};
+
+export type DeliveryQuotesStore200 = {
+  /** @nullable */
+  price: number | null;
+  distance_m: number;
+};
+
+export type DeliveryQuotesStore429 = {
+  /** Error overview. */
+  message: string;
+};
+
 export type ReportsStoreBodyType = typeof ReportsStoreBodyType[keyof typeof ReportsStoreBodyType];
 
 
@@ -1040,6 +1541,221 @@ export type ReportsStore200 = {
 export type ReportsStore429 = {
   /** Error overview. */
   message: string;
+};
+
+export type MyShopSalesIndex200DataItemStatus = typeof MyShopSalesIndex200DataItemStatus[keyof typeof MyShopSalesIndex200DataItemStatus];
+
+
+export const MyShopSalesIndex200DataItemStatus = {
+  draft: 'draft',
+  ready: 'ready',
+  open: 'open',
+  paused: 'paused',
+  closed: 'closed',
+  done: 'done',
+  cancelled: 'cancelled',
+} as const;
+
+/**
+ * @nullable
+ */
+export type MyShopSalesIndex200DataItemPlan = {
+  id: string;
+  name: string;
+} | null;
+
+export type MyShopSalesIndex200DataItemSlotsItem = {
+  id: string;
+  starts_at: string;
+  ends_at: string;
+};
+
+/**
+ * @nullable
+ */
+export type MyShopSalesIndex200DataItemDishesItemPhoto = {
+  small: string;
+  /** @nullable */
+  medium: string | null;
+  /** @nullable */
+  large: string | null;
+} | null;
+
+export type MyShopSalesIndex200DataItemDishesItemOptionGroupsItemOptionsItem = {
+  id: string;
+  name: string;
+  extra_price: number;
+};
+
+export type MyShopSalesIndex200DataItemDishesItemOptionGroupsItem = {
+  id: string;
+  name: string;
+  min_choices: number;
+  max_choices: number;
+  options: MyShopSalesIndex200DataItemDishesItemOptionGroupsItemOptionsItem[];
+};
+
+export type MyShopSalesIndex200DataItemDishesItem = {
+  id: string;
+  dish_id: string;
+  name: string;
+  /** @nullable */
+  photo: MyShopSalesIndex200DataItemDishesItemPhoto;
+  price: number;
+  max_quantity: number;
+  /** @nullable */
+  max_per_customer: number | null;
+  taken_quantity: number;
+  option_groups: MyShopSalesIndex200DataItemDishesItemOptionGroupsItem[];
+};
+
+export type MyShopSalesIndex200DataItem = {
+  id: string;
+  slug: string;
+  status: MyShopSalesIndex200DataItemStatus;
+  opens_at: string;
+  closes_at: string;
+  allows_pickup: boolean;
+  allows_delivery: boolean;
+  /** @nullable */
+  cancel_reason: string | null;
+  is_custom: boolean;
+  /** @nullable */
+  plan: MyShopSalesIndex200DataItemPlan;
+  /** @nullable */
+  week_start: string | null;
+  slots: MyShopSalesIndex200DataItemSlotsItem[];
+  dishes: MyShopSalesIndex200DataItemDishesItem[];
+  sold_out_options: string[];
+};
+
+export type MyShopSalesIndex200 = {
+  data: MyShopSalesIndex200DataItem[];
+};
+
+export type MyShopSalesStoreBodyDishesItem = {
+  dish_id: string;
+  /**
+     * @minimum 50
+     * @maximum 500000
+     */
+  price: number;
+  /**
+     * @minimum 1
+     * @maximum 2000
+     */
+  max_quantity: number;
+  /**
+     * @minimum 1
+     * @maximum 100
+     * @nullable
+     */
+  max_per_customer?: number | null;
+};
+
+export type MyShopSalesStoreBodySlotsItem = {
+  starts_at: string;
+  ends_at: string;
+};
+
+export type MyShopSalesStoreBody = {
+  /** @nullable */
+  opens_at?: string | null;
+  closes_at: string;
+  allows_pickup: boolean;
+  allows_delivery: boolean;
+  /**
+     * @minItems 1
+     * @maxItems 30
+     */
+  dishes: MyShopSalesStoreBodyDishesItem[];
+  /**
+     * @minItems 1
+     * @maxItems 14
+     */
+  slots: MyShopSalesStoreBodySlotsItem[];
+};
+
+export type MyShopSalesStore200 = {
+  id: string;
+  slug: string;
+};
+
+export type MyShopSalesUpdateBodyDishesItem = {
+  dish_id: string;
+  /**
+     * @minimum 50
+     * @maximum 500000
+     */
+  price: number;
+  /**
+     * @minimum 1
+     * @maximum 2000
+     */
+  max_quantity: number;
+  /**
+     * @minimum 1
+     * @maximum 100
+     * @nullable
+     */
+  max_per_customer?: number | null;
+};
+
+export type MyShopSalesUpdateBodySlotsItem = {
+  starts_at: string;
+  ends_at: string;
+};
+
+export type MyShopSalesUpdateBody = {
+  /** @nullable */
+  opens_at?: string | null;
+  closes_at?: string;
+  allows_pickup?: boolean;
+  allows_delivery?: boolean;
+  /**
+     * @minItems 1
+     * @maxItems 30
+     */
+  dishes: MyShopSalesUpdateBodyDishesItem[];
+  /**
+     * @minItems 1
+     * @maxItems 14
+     */
+  slots?: MyShopSalesUpdateBodySlotsItem[];
+};
+
+export type MyShopSalesUpdate200 = {
+  id: string;
+  slug: string;
+};
+
+export type MyShopSalesOpen200 = {
+  saved: boolean;
+};
+
+export type MyShopSalesPause200 = {
+  saved: boolean;
+};
+
+export type MyShopSalesCancelBody = {
+  /**
+     * @minLength 3
+     * @maxLength 200
+     */
+  reason: string;
+};
+
+export type MyShopSalesCancel200 = {
+  saved: boolean;
+};
+
+export type MyShopSalesSoldOutOptionsBody = {
+  /** @maxItems 100 */
+  option_ids: string[];
+};
+
+export type MyShopSalesSoldOutOptions200 = {
+  saved: boolean;
 };
 
 export type LoginCodesStoreBody = {

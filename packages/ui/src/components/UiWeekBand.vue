@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 21:09
   @ Description: La bande de la semaine, notre signature : sept jours, quand on commande et quand on reçoit. Se règle au doigt ou se lit seulement.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mardi 29 Décembre 2026 22:52
 -->
 <script setup lang="ts">
 import { DAYS, nextRole, roleLabel, roleSentence, type DayRole } from '../week.ts'
@@ -26,11 +29,12 @@ function turn(index: number): void {
         :key="i"
         :type="readonly ? undefined : 'button'"
         :role="readonly ? 'img' : undefined"
-        :aria-label="`${DAYS[i]} : ${roleSentence(role)}`"
+        :aria-label="readonly ? `${DAYS[i]} : ${roleSentence(role)}` : undefined"
         class="grid min-h-16 content-center justify-items-center rounded-[10px] font-bold"
         :class="role ? colors[role] : 'bg-block text-soft'"
         @click="readonly || turn(i)"
       >
+        <span v-if="!readonly" class="sr-only">{{ DAYS[i] }} : {{ roleSentence(role) }}</span>
         <span aria-hidden="true">{{ DAYS[i]?.[0] }}</span>
         <span aria-hidden="true" class="min-h-5 text-help font-medium tracking-tight" :class="role === 'both' && 'text-on-maize'">{{ roleLabel(role) }}</span>
       </component>

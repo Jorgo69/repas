@@ -38,6 +38,7 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `GET /shops/{slug}` · `GET /sales/{slug}` | boutique · vente, avec ce qu'il reste |
 | `GET /landmarks?q=` | repères connus |
 | `GET /config` · `GET /categories` | villes ouvertes et règles affichées · catégories |
+| `GET /sales/{slug}/image/{status\|link}` | image du statut · aperçu du lien |
 | `POST /delivery-quotes` | prix de livraison d'une vente pour un lieu |
 | `POST /shops/{slug}/followers` · `POST /follows/confirm` · `POST /follows/stop` | suivre · confirmer · arrêter |
 | `POST /sale-dishes/{id}/waiting-list` | « Prévenez-moi » |
@@ -79,7 +80,6 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 | `GET, POST, PATCH /sales` | ventes ; `PATCH` = seulement cette semaine |
 | `POST /sales/{id}/open` · `pause` · `cancel` | ouvre · met en pause · annule avec la raison |
 | `PUT /sales/{id}/sold-out-options` | options épuisées |
-| `GET /sales/{id}/share-image` | image du statut |
 | `GET /sales/{id}/orders` · `cooking-list` · `labels` | commandes · total à cuisiner · étiquettes |
 | `POST /sales/{id}/orders` | saisit une commande reçue en privé ; le client reçoit le lien pour payer |
 | `POST /sales/{id}/start-cooking` | passe les commandes en préparation |

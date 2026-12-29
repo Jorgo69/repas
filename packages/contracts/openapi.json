@@ -3031,6 +3031,1620 @@
                 }
             }
         },
+        "/my-shop/weekly-plans": {
+            "get": {
+                "operationId": "my-shop.weekly-plans.index",
+                "summary": "Mes semaines types",
+                "tags": [
+                    "Plan"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "opens_day": {
+                                                        "type": "integer"
+                                                    },
+                                                    "opens_time": {
+                                                        "type": "string"
+                                                    },
+                                                    "closes_day": {
+                                                        "type": "integer"
+                                                    },
+                                                    "closes_time": {
+                                                        "type": "string"
+                                                    },
+                                                    "allows_pickup": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "allows_delivery": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "active",
+                                                            "paused"
+                                                        ]
+                                                    },
+                                                    "paused_until": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "dishes": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "dish_id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "price": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "max_quantity": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "max_per_customer": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "dish_id",
+                                                                "price",
+                                                                "max_quantity",
+                                                                "max_per_customer"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "slots": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "days_after_closing": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "starts_time": {
+                                                                    "type": "string"
+                                                                },
+                                                                "ends_time": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "days_after_closing",
+                                                                "starts_time",
+                                                                "ends_time"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "skips": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "opens_day",
+                                                    "opens_time",
+                                                    "closes_day",
+                                                    "closes_time",
+                                                    "allows_pickup",
+                                                    "allows_delivery",
+                                                    "status",
+                                                    "paused_until",
+                                                    "dishes",
+                                                    "slots",
+                                                    "skips"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "my-shop.weekly-plans.store",
+                "summary": "R\u00e8gle une semaine type. La premi\u00e8re vente se pr\u00e9pare aussit\u00f4t",
+                "tags": [
+                    "Plan"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "minLength": 2,
+                                        "maxLength": 60
+                                    },
+                                    "opens_day": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 7
+                                    },
+                                    "opens_time": {
+                                        "type": "string"
+                                    },
+                                    "closes_day": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 7
+                                    },
+                                    "closes_time": {
+                                        "type": "string"
+                                    },
+                                    "allows_pickup": {
+                                        "type": "boolean"
+                                    },
+                                    "allows_delivery": {
+                                        "type": "boolean"
+                                    },
+                                    "dishes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "dish_id": {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                },
+                                                "price": {
+                                                    "type": "integer",
+                                                    "minimum": 50,
+                                                    "maximum": 500000
+                                                },
+                                                "max_quantity": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 2000
+                                                },
+                                                "max_per_customer": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
+                                                    "minimum": 1,
+                                                    "maximum": 100
+                                                }
+                                            },
+                                            "required": [
+                                                "dish_id",
+                                                "price",
+                                                "max_quantity"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 30,
+                                        "uniqueItems": true
+                                    },
+                                    "slots": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "days_after_closing": {
+                                                    "type": "integer",
+                                                    "minimum": 0,
+                                                    "maximum": 6
+                                                },
+                                                "starts_time": {
+                                                    "type": "string"
+                                                },
+                                                "ends_time": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "days_after_closing",
+                                                "starts_time",
+                                                "ends_time"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 14
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "opens_day",
+                                    "opens_time",
+                                    "closes_day",
+                                    "closes_time",
+                                    "allows_pickup",
+                                    "allows_delivery",
+                                    "dishes",
+                                    "slots"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/weekly-plans/{id}": {
+            "patch": {
+                "operationId": "my-shop.weekly-plans.update",
+                "summary": "Change la semaine type pour les prochaines ventes",
+                "tags": [
+                    "Plan"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "minLength": 2,
+                                        "maxLength": 60
+                                    },
+                                    "opens_day": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 7
+                                    },
+                                    "opens_time": {
+                                        "type": "string"
+                                    },
+                                    "closes_day": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 7
+                                    },
+                                    "closes_time": {
+                                        "type": "string"
+                                    },
+                                    "allows_pickup": {
+                                        "type": "boolean"
+                                    },
+                                    "allows_delivery": {
+                                        "type": "boolean"
+                                    },
+                                    "dishes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "dish_id": {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                },
+                                                "price": {
+                                                    "type": "integer",
+                                                    "minimum": 50,
+                                                    "maximum": 500000
+                                                },
+                                                "max_quantity": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 2000
+                                                },
+                                                "max_per_customer": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
+                                                    "minimum": 1,
+                                                    "maximum": 100
+                                                }
+                                            },
+                                            "required": [
+                                                "dish_id",
+                                                "price",
+                                                "max_quantity"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 30,
+                                        "uniqueItems": true
+                                    },
+                                    "slots": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "days_after_closing": {
+                                                    "type": "integer",
+                                                    "minimum": 0,
+                                                    "maximum": 6
+                                                },
+                                                "starts_time": {
+                                                    "type": "string"
+                                                },
+                                                "ends_time": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "days_after_closing",
+                                                "starts_time",
+                                                "ends_time"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 14
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "opens_day",
+                                    "opens_time",
+                                    "closes_day",
+                                    "closes_time",
+                                    "allows_pickup",
+                                    "allows_delivery",
+                                    "dishes",
+                                    "slots"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/weekly-plans/{id}/skips": {
+            "post": {
+                "operationId": "my-shop.weekly-plans.skip",
+                "summary": "\u00ab Pas cette semaine \u00bb",
+                "tags": [
+                    "Plan"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "week_start": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                },
+                                "required": [
+                                    "week_start"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/weekly-plans/{id}/skips/{week}": {
+            "delete": {
+                "operationId": "my-shop.weekly-plans.unskip",
+                "summary": "Reprend une semaine saut\u00e9e",
+                "tags": [
+                    "Plan"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "week",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/weekly-plans/{id}/pause": {
+            "post": {
+                "operationId": "my-shop.weekly-plans.pause",
+                "summary": "Met en pause, jusqu'\u00e0 une date ou sans date",
+                "tags": [
+                    "Plan"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "until": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "date"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/weekly-plans/{id}/resume": {
+            "post": {
+                "operationId": "my-shop.weekly-plans.resume",
+                "summary": "Reprend apr\u00e8s une pause",
+                "tags": [
+                    "Plan"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/search": {
+            "post": {
+                "operationId": "search",
+                "summary": "Cherche un plat \u00e0 commander. En POST : une position ne doit pas rester dans une adresse",
+                "tags": [
+                    "PublicSale"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "q": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 60
+                                    },
+                                    "day": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "date"
+                                    },
+                                    "city_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "uuid"
+                                    },
+                                    "category_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "uuid"
+                                    },
+                                    "latitude": {
+                                        "type": [
+                                            "number",
+                                            "null"
+                                        ],
+                                        "minimum": 6,
+                                        "maximum": 13
+                                    },
+                                    "longitude": {
+                                        "type": [
+                                            "number",
+                                            "null"
+                                        ],
+                                        "minimum": 0.5,
+                                        "maximum": 4
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "exact": {
+                                            "type": "boolean"
+                                        },
+                                        "days": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "date": {
+                                                        "type": "string"
+                                                    },
+                                                    "dishes": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "sale_dish_id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "sale_slug": {
+                                                                    "type": "string"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "photo": {
+                                                                    "type": [
+                                                                        "object",
+                                                                        "null"
+                                                                    ],
+                                                                    "properties": {
+                                                                        "small": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "medium": {
+                                                                            "type": [
+                                                                                "string",
+                                                                                "null"
+                                                                            ]
+                                                                        },
+                                                                        "large": {
+                                                                            "type": [
+                                                                                "string",
+                                                                                "null"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "small",
+                                                                        "medium",
+                                                                        "large"
+                                                                    ]
+                                                                },
+                                                                "price": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "left": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "shop_name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "shop_slug": {
+                                                                    "type": "string"
+                                                                },
+                                                                "city": {
+                                                                    "type": "string"
+                                                                },
+                                                                "closes_at": {
+                                                                    "type": "string"
+                                                                },
+                                                                "distance_m": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "sale_dish_id",
+                                                                "sale_slug",
+                                                                "name",
+                                                                "photo",
+                                                                "price",
+                                                                "left",
+                                                                "shop_name",
+                                                                "shop_slug",
+                                                                "city",
+                                                                "closes_at",
+                                                                "distance_m"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "date",
+                                                    "dishes"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "exact",
+                                        "days"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/sales/{slug}": {
+            "get": {
+                "operationId": "sales.show",
+                "summary": "Page d'une vente",
+                "tags": [
+                    "PublicSale"
+                ],
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "slug": {
+                                            "type": "string"
+                                        },
+                                        "state": {
+                                            "type": "string",
+                                            "enum": [
+                                                "open",
+                                                "paused",
+                                                "closed",
+                                                "cancelled"
+                                            ]
+                                        },
+                                        "opens_at": {
+                                            "type": "string"
+                                        },
+                                        "closes_at": {
+                                            "type": "string"
+                                        },
+                                        "allows_pickup": {
+                                            "type": "boolean"
+                                        },
+                                        "allows_delivery": {
+                                            "type": "boolean"
+                                        },
+                                        "slots": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "starts_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "ends_at": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "starts_at",
+                                                    "ends_at"
+                                                ]
+                                            }
+                                        },
+                                        "shop": {
+                                            "type": "object",
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "city": {
+                                                    "type": "string"
+                                                },
+                                                "photo": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "small": {
+                                                            "type": "string"
+                                                        },
+                                                        "medium": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "large": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "small",
+                                                        "medium",
+                                                        "large"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "name",
+                                                "slug",
+                                                "city",
+                                                "photo"
+                                            ]
+                                        },
+                                        "dishes": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "dish_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "description": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "category": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name"
+                                                        ]
+                                                    },
+                                                    "photo": {
+                                                        "type": [
+                                                            "object",
+                                                            "null"
+                                                        ],
+                                                        "properties": {
+                                                            "small": {
+                                                                "type": "string"
+                                                            },
+                                                            "medium": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "large": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "small",
+                                                            "medium",
+                                                            "large"
+                                                        ]
+                                                    },
+                                                    "price": {
+                                                        "type": "integer"
+                                                    },
+                                                    "left": {
+                                                        "type": "integer"
+                                                    },
+                                                    "max_per_customer": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "option_groups": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "min_choices": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "max_choices": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "options": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "id": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "name": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "extra_price": {
+                                                                                "type": "integer"
+                                                                            },
+                                                                            "sold_out": {
+                                                                                "type": "boolean"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "id",
+                                                                            "name",
+                                                                            "extra_price",
+                                                                            "sold_out"
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "name",
+                                                                "min_choices",
+                                                                "max_choices",
+                                                                "options"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "dish_id",
+                                                    "name",
+                                                    "description",
+                                                    "category",
+                                                    "photo",
+                                                    "price",
+                                                    "left",
+                                                    "max_per_customer",
+                                                    "option_groups"
+                                                ]
+                                            }
+                                        },
+                                        "next_sale": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "slug": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "opens_at": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "opens_at"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "slug",
+                                        "state",
+                                        "opens_at",
+                                        "closes_at",
+                                        "allows_pickup",
+                                        "allows_delivery",
+                                        "slots",
+                                        "shop",
+                                        "dishes",
+                                        "next_sale"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sales/{slug}/image/{format}": {
+            "get": {
+                "operationId": "sales.image",
+                "summary": "Image d'une vente : \u00ab status \u00bb en hauteur, \u00ab link \u00bb pour l'aper\u00e7u d'un lien",
+                "tags": [
+                    "PublicSale"
+                ],
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "format",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "image/jpeg": {
+                                "schema": {
+                                    "type": [
+                                        "string",
+                                        "object"
+                                    ]
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Cache-Control": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "public, max-age=600"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/shops/{slug}": {
+            "get": {
+                "operationId": "shops.show",
+                "summary": "Page d'une boutique, avec ses ventes ouvertes",
+                "tags": [
+                    "PublicSale"
+                ],
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "slug": {
+                                            "type": "string"
+                                        },
+                                        "city": {
+                                            "type": "string"
+                                        },
+                                        "photo": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "small": {
+                                                    "type": "string"
+                                                },
+                                                "medium": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "large": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "small",
+                                                "medium",
+                                                "large"
+                                            ]
+                                        },
+                                        "sales": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "state": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "open",
+                                                            "paused",
+                                                            "closed",
+                                                            "cancelled"
+                                                        ]
+                                                    },
+                                                    "opens_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "closes_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "allows_pickup": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "allows_delivery": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "slots": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "starts_at": {
+                                                                    "type": "string"
+                                                                },
+                                                                "ends_at": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "starts_at",
+                                                                "ends_at"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "dishes": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "dish_id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "description": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "photo": {
+                                                                    "type": [
+                                                                        "object",
+                                                                        "null"
+                                                                    ],
+                                                                    "properties": {
+                                                                        "small": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "medium": {
+                                                                            "type": [
+                                                                                "string",
+                                                                                "null"
+                                                                            ]
+                                                                        },
+                                                                        "large": {
+                                                                            "type": [
+                                                                                "string",
+                                                                                "null"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "small",
+                                                                        "medium",
+                                                                        "large"
+                                                                    ]
+                                                                },
+                                                                "price": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "left": {
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "dish_id",
+                                                                "name",
+                                                                "description",
+                                                                "photo",
+                                                                "price",
+                                                                "left"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "slug",
+                                                    "state",
+                                                    "opens_at",
+                                                    "closes_at",
+                                                    "allows_pickup",
+                                                    "allows_delivery",
+                                                    "slots",
+                                                    "dishes"
+                                                ]
+                                            }
+                                        },
+                                        "next_sale": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "slug": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "opens_at": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "opens_at"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "name",
+                                        "slug",
+                                        "city",
+                                        "photo",
+                                        "sales",
+                                        "next_sale"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/delivery-quotes": {
+            "post": {
+                "operationId": "delivery-quotes.store",
+                "summary": "Prix de livraison d'une vente pour un lieu. La distance est arrondie : elle ne situe pas la boutique",
+                "tags": [
+                    "PublicSale"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "sale_slug": {
+                                        "type": "string",
+                                        "maxLength": 90
+                                    },
+                                    "landmark_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "uuid"
+                                    },
+                                    "latitude": {
+                                        "type": [
+                                            "number",
+                                            "null"
+                                        ],
+                                        "minimum": 6,
+                                        "maximum": 13
+                                    },
+                                    "longitude": {
+                                        "type": [
+                                            "number",
+                                            "null"
+                                        ],
+                                        "minimum": 0.5,
+                                        "maximum": 4
+                                    }
+                                },
+                                "required": [
+                                    "sale_slug"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "price": {
+                                            "type": [
+                                                "integer",
+                                                "null"
+                                            ]
+                                        },
+                                        "distance_m": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "price",
+                                        "distance_m"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/reports": {
             "post": {
                 "operationId": "reports.store",
@@ -3123,6 +4737,762 @@
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/sales": {
+            "get": {
+                "operationId": "my-shop.sales.index",
+                "summary": "Mes ventes : en cours et \u00e0 venir d'abord",
+                "tags": [
+                    "Sale"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "draft",
+                                                            "ready",
+                                                            "open",
+                                                            "paused",
+                                                            "closed",
+                                                            "done",
+                                                            "cancelled"
+                                                        ]
+                                                    },
+                                                    "opens_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "closes_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "allows_pickup": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "allows_delivery": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "cancel_reason": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "is_custom": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "plan": {
+                                                        "type": [
+                                                            "object",
+                                                            "null"
+                                                        ],
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name"
+                                                        ]
+                                                    },
+                                                    "week_start": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "slots": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "starts_at": {
+                                                                    "type": "string"
+                                                                },
+                                                                "ends_at": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "starts_at",
+                                                                "ends_at"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "dishes": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "dish_id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "photo": {
+                                                                    "type": [
+                                                                        "object",
+                                                                        "null"
+                                                                    ],
+                                                                    "properties": {
+                                                                        "small": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "medium": {
+                                                                            "type": [
+                                                                                "string",
+                                                                                "null"
+                                                                            ]
+                                                                        },
+                                                                        "large": {
+                                                                            "type": [
+                                                                                "string",
+                                                                                "null"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "small",
+                                                                        "medium",
+                                                                        "large"
+                                                                    ]
+                                                                },
+                                                                "price": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "max_quantity": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "max_per_customer": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "taken_quantity": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "option_groups": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "id": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "name": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "min_choices": {
+                                                                                "type": "integer"
+                                                                            },
+                                                                            "max_choices": {
+                                                                                "type": "integer"
+                                                                            },
+                                                                            "options": {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "object",
+                                                                                    "properties": {
+                                                                                        "id": {
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "name": {
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "extra_price": {
+                                                                                            "type": "integer"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "id",
+                                                                                        "name",
+                                                                                        "extra_price"
+                                                                                    ]
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "id",
+                                                                            "name",
+                                                                            "min_choices",
+                                                                            "max_choices",
+                                                                            "options"
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "dish_id",
+                                                                "name",
+                                                                "photo",
+                                                                "price",
+                                                                "max_quantity",
+                                                                "max_per_customer",
+                                                                "taken_quantity",
+                                                                "option_groups"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "sold_out_options": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "slug",
+                                                    "status",
+                                                    "opens_at",
+                                                    "closes_at",
+                                                    "allows_pickup",
+                                                    "allows_delivery",
+                                                    "cancel_reason",
+                                                    "is_custom",
+                                                    "plan",
+                                                    "week_start",
+                                                    "slots",
+                                                    "dishes",
+                                                    "sold_out_options"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "my-shop.sales.store",
+                "summary": "Cr\u00e9e une vente unique",
+                "tags": [
+                    "Sale"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "opens_at": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "date-time"
+                                    },
+                                    "closes_at": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "allows_pickup": {
+                                        "type": "boolean"
+                                    },
+                                    "allows_delivery": {
+                                        "type": "boolean"
+                                    },
+                                    "dishes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "dish_id": {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                },
+                                                "price": {
+                                                    "type": "integer",
+                                                    "minimum": 50,
+                                                    "maximum": 500000
+                                                },
+                                                "max_quantity": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 2000
+                                                },
+                                                "max_per_customer": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
+                                                    "minimum": 1,
+                                                    "maximum": 100
+                                                }
+                                            },
+                                            "required": [
+                                                "dish_id",
+                                                "price",
+                                                "max_quantity"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 30,
+                                        "uniqueItems": true
+                                    },
+                                    "slots": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "starts_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "ends_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                }
+                                            },
+                                            "required": [
+                                                "starts_at",
+                                                "ends_at"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 14
+                                    }
+                                },
+                                "required": [
+                                    "closes_at",
+                                    "allows_pickup",
+                                    "allows_delivery",
+                                    "dishes",
+                                    "slots"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "slug": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "slug"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/sales/{id}": {
+            "patch": {
+                "operationId": "my-shop.sales.update",
+                "summary": "Change une vente, seulement celle-ci. D\u00e9j\u00e0 ouverte : envoyer \u00ab dishes \u00bb seul",
+                "tags": [
+                    "Sale"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "opens_at": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "date-time"
+                                    },
+                                    "closes_at": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "allows_pickup": {
+                                        "type": "boolean"
+                                    },
+                                    "allows_delivery": {
+                                        "type": "boolean"
+                                    },
+                                    "dishes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "dish_id": {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                },
+                                                "price": {
+                                                    "type": "integer",
+                                                    "minimum": 50,
+                                                    "maximum": 500000
+                                                },
+                                                "max_quantity": {
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 2000
+                                                },
+                                                "max_per_customer": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
+                                                    "minimum": 1,
+                                                    "maximum": 100
+                                                }
+                                            },
+                                            "required": [
+                                                "dish_id",
+                                                "price",
+                                                "max_quantity"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 30,
+                                        "uniqueItems": true
+                                    },
+                                    "slots": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "starts_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "ends_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                }
+                                            },
+                                            "required": [
+                                                "starts_at",
+                                                "ends_at"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 14
+                                    }
+                                },
+                                "required": [
+                                    "dishes"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "slug": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "slug"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/sales/{id}/open": {
+            "post": {
+                "operationId": "my-shop.sales.open",
+                "summary": "Ouvre maintenant, ou reprend apr\u00e8s une pause",
+                "tags": [
+                    "Sale"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/sales/{id}/pause": {
+            "post": {
+                "operationId": "my-shop.sales.pause",
+                "summary": "Arr\u00eate de prendre des commandes. Celles re\u00e7ues restent \u00e0 livrer",
+                "tags": [
+                    "Sale"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/sales/{id}/cancel": {
+            "post": {
+                "operationId": "my-shop.sales.cancel",
+                "summary": "Annule la vente, avec la raison dite aux clients",
+                "tags": [
+                    "Sale"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "reason"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/my-shop/sales/{id}/sold-out-options": {
+            "put": {
+                "operationId": "my-shop.sales.sold-out-options",
+                "summary": "Options \u00e9puis\u00e9es de cette vente",
+                "tags": [
+                    "Sale"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "option_ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "uuid"
+                                        },
+                                        "maxItems": 100,
+                                        "uniqueItems": true
+                                    }
+                                },
+                                "required": [
+                                    "option_ids"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
                     }
                 }
             }

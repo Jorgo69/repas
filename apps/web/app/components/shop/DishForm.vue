@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:11
   @ Description: Fiche d'un plat, pour l'ajouter ou le changer. Demande confirmation quand le prix surprend.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mardi 29 Décembre 2026 22:52
 -->
 <script setup lang="ts">
 import { contactWarning, useAction, useCategoriesIndex, type MyShopDishesStoreBody } from '@repas/contracts'
@@ -18,6 +21,7 @@ const USUAL = { from: 200, to: 20_000 }
 const { data: categories } = useCategoriesIndex()
 const picker = usePhoto('dish')
 const asking = ref(false)
+const sending = ref(false)
 const options = computed(() => (categories.value?.data ?? []).map((category) => ({ value: category.id, label: category.name })))
 
 const save = useAction(async () => {
@@ -35,7 +39,7 @@ function check(): void {
 
 <template>
   <form class="grid gap-5" @submit.prevent="check">
-    <UiPhotoPicker v-model="dish.photo_file_id" label="Votre photo" help="Votre vrai plat, sans numéro dessus." :current="photo" :send="picker.send" :follow="picker.follow" :error="save.field('photo_file_id') ?? photoProblem" />
+    <UiPhotoPicker v-model="dish.photo_file_id" v-model:sending="sending" label="Votre photo" help="Votre vrai plat, sans numéro dessus." :current="photo" :send="picker.send" :follow="picker.follow" :error="save.field('photo_file_id') ?? photoProblem" />
     <UiInput v-model="dish.name" label="Nom du plat" :maxlength="80" :error="save.field('name') ?? contactWarning(dish.name)" />
     <UiMoneyInput v-model="dish.price" label="Votre prix" :error="save.field('price')" />
     <UiSelect v-model="dish.category_id" label="Catégorie" :options :error="save.field('category_id')" />
@@ -47,7 +51,7 @@ function check(): void {
       <ShopOptionGroups v-model="dish.option_groups" :field="save.field" />
     </section>
     <UiNotice v-if="save.message.value" tone="error">{{ save.message.value }}</UiNotice>
-    <UiButton type="submit" block :pending="save.pending.value">{{ label }}</UiButton>
+    <UiButton type="submit" block :pending="save.pending.value" :disabled="sending">{{ sending ? 'Envoi de la photo…' : label }}</UiButton>
     <UiDialog v-model:open="asking" :title="`C’est bien ${money(dish.price ?? 0)} ?`" text="Ce prix est inhabituel pour un plat.">
       <UiButton block @click="save.run()">Oui, c’est mon prix</UiButton>
       <UiButton variant="secondary" block @click="asking = false">Corriger</UiButton>

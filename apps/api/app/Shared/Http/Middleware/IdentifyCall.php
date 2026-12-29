@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 21:55
+ * @ Modified time: Mardi 29 Décembre 2026 22:52
  */
 
 declare(strict_types=1);
@@ -32,7 +32,7 @@ use Symfony\Component\HttpFoundation\Response;
 final class IdentifyCall
 {
     /** Adresses appelées sans nos en-têtes : services extérieurs, et balise image d'une page. */
-    private const WITHOUT_HEADERS = ['v1/health', 'v1/webhooks/*', 'v1/private-files/*'];
+    private const WITHOUT_HEADERS = ['v1/health', 'v1/webhooks/*', 'v1/private-files/*', 'v1/sales/*/image/*'];
 
     /**
      * Vérifie les identifiants avant tout traitement.

@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 22:25
+ * @ Modified time: Mardi 29 Décembre 2026 22:52
  */
 
 declare(strict_types=1);
@@ -151,6 +151,12 @@ final class Photos
         $size = $size === 'private' || $this->closed()->exists($this->path($file->id, $size)) ? $size : 'small';
 
         return rtrim((string) config('app.url'), '/').URL::temporarySignedRoute('files.private', now()->addMinutes(self::LINK_MINUTES), ['id' => $file->id, 'size' => $size], absolute: false);
+    }
+
+    /** Contenu d'une photo publiée, pour la redessiner. */
+    public function readPublished(StoredFile $file, string $size): ?string
+    {
+        return $file->review_state === ReviewState::Published && $file->visibility === 'public' ? $this->open()->get($this->path($file->id, $size)) : null;
     }
 
     /** Contenu d'une image fermée. */
