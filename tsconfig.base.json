@@ -2,6 +2,6 @@
   "compilerOptions": {
     "target": "ESNext", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "jsx": "preserve", "strict": true, "noUncheckedIndexedAccess": true, "skipLibCheck": true, "noEmit": true,
-    "allowImportingTsExtensions": true, "types": ["vite/client"]
+    "allowImportingTsExtensions": true, "types": ["vite/client", "node"]
   }
 }
