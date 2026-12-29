@@ -7,6 +7,7 @@ Cadres des pages : public et vendeuse.
 |---|---|---|---|
 | `default.vue` | Pages ouvertes à tous : nom du site en haut, contenu étroit et lisible. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `seller.vue` | Espace vendeuse : quatre onglets sous le pouce. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `simple.vue` | Page seule, sans menu : le livreur n'a pas de compte. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->
 
 ## Historique

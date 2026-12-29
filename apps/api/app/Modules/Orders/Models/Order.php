@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 23:01
  *
  * @ Description: Une commande.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mardi 29 Décembre 2026 23:28
  */
 
 declare(strict_types=1);
@@ -53,6 +59,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $reserved_until
  * @property int $reservations
  * @property CarbonImmutable|null $paid_at
+ * @property CarbonImmutable|null $delivered_at
+ * @property CarbonImmutable|null $released_at
+ * @property CarbonImmutable|null $call_requested_at
+ * @property string|null $courier_link_id
+ * @property string|null $delivery_problem
+ * @property string|null $delivery_proof
  * @property CarbonImmutable $created_at
  * @property-read Sale $sale
  * @property-read SaleSlot $slot
@@ -64,7 +76,7 @@ final class Order extends Model
     protected $hidden = ['handover_code_encrypted', 'tracking_token_hash'];
 
     protected $casts = [
-        'status' => OrderStatus::class, 'rules' => 'array', 'reserved_until' => 'immutable_datetime', 'paid_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime',
+        'status' => OrderStatus::class, 'rules' => 'array', 'reserved_until' => 'immutable_datetime', 'paid_at' => 'immutable_datetime', 'delivered_at' => 'immutable_datetime', 'released_at' => 'immutable_datetime', 'call_requested_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime',
         'handover_code_encrypted' => 'encrypted', 'latitude' => 'float', 'longitude' => 'float',
         'dishes_amount' => 'integer', 'delivery_amount' => 'integer', 'payment_fee_amount' => 'integer', 'total_amount' => 'integer', 'commission_amount' => 'integer', 'shop_amount' => 'integer',
     ];

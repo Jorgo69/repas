@@ -5,7 +5,7 @@
   @ Description: Compte de la personne : son contact, sa boutique, se déconnecter.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 23:14
+  @ Modified time: Mardi 29 Décembre 2026 23:28
 -->
 <script setup lang="ts">
 import { sessionsDestroy, useAction, useMeShow } from '@repas/contracts'
@@ -18,6 +18,7 @@ const { $queryClient } = useNuxtApp()
 const leave = useAction(async () => {
   await sessionsDestroy()
   $queryClient.clear()
+  forgetKept()
   await navigateTo('/')
 })
 </script>

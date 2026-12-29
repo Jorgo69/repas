@@ -6,13 +6,17 @@
  * OpenAPI spec version: 1
  */
 import {
+  useMutation,
   useQuery
 } from '@tanstack/vue-query';
 import type {
   DataTag,
+  MutationFunction,
   QueryClient,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationReturnType,
   UseQueryOptions,
   UseQueryReturnType
 } from '@tanstack/vue-query';
@@ -27,8 +31,14 @@ import type {
 } from 'vue';
 
 import type {
+  TrackingCallRequest200,
+  TrackingCallRequest429,
+  TrackingPosition200,
+  TrackingPosition429,
+  TrackingPositionBody,
   TrackingShow200,
-  TrackingShow429
+  TrackingShow429,
+  ValidationExceptionResponse
 } from '../api.schemas.ts';
 
 import { call } from '../../call.ts';
@@ -36,6 +46,26 @@ import { call } from '../../call.ts';
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
 
 
 export const getTrackingShowUrl = (token: string,) => {
@@ -114,3 +144,146 @@ export function useTrackingShow<TData = Awaited<ReturnType<typeof trackingShow>>
 
 
 
+export const getTrackingPositionUrl = (token: string,) => {
+
+
+
+
+  return `/tracking/${token}/position`
+}
+
+/**
+ * @summary Ajoute sa position après avoir payé. Le prix ne change pas
+ */
+export const trackingPosition = async (token: string,
+    trackingPositionBody: TrackingPositionBody, options?: Parameters<typeof call>[1]): Promise<TrackingPosition200> => {
+
+  return call<TrackingPosition200>(getTrackingPositionUrl(token),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(trackingPositionBody)
+  }
+);}
+
+
+
+
+
+export const getTrackingPositionMutationKey = () => ['trackingPosition'] as const;
+
+export const getTrackingPositionMutationOptions = <TError = ValidationExceptionResponse | TrackingPosition429,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trackingPosition>>, TError,TrackingPositionMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+): UseMutationOptions<Awaited<ReturnType<typeof trackingPosition>>, TError,TrackingPositionMutationVariables, TContext> => {
+
+const mutationKey = getTrackingPositionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof trackingPosition>>, TrackingPositionMutationVariables> = (props) => {
+          const {token,data} = props ?? {};
+
+          return  trackingPosition(token,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TrackingPositionMutationResult = NonNullable<Awaited<ReturnType<typeof trackingPosition>>>
+    export type TrackingPositionMutationBody = TrackingPositionBody
+    export type TrackingPositionMutationError = ValidationExceptionResponse | TrackingPosition429
+    export type TrackingPositionMutationVariables = {token: string;data: TrackingPositionBody}
+
+    /** @summary Ajoute sa position après avoir payé. Le prix ne change pas */
+export const useTrackingPosition = <TError = ValidationExceptionResponse | TrackingPosition429,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trackingPosition>>, TError,TrackingPositionMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof trackingPosition>>,
+        TError,
+        TrackingPositionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTrackingPositionMutationOptions(options), queryClient);
+    }
+    export const getTrackingCallRequestUrl = (token: string,) => {
+
+
+
+
+  return `/tracking/${token}/call-request`
+}
+
+/**
+ * @summary Demande à être appelé par la vendeuse, dont le numéro reste privé
+ */
+export const trackingCallRequest = async (token: string, options?: Parameters<typeof call>[1]): Promise<TrackingCallRequest200> => {
+
+  return call<TrackingCallRequest200>(getTrackingCallRequestUrl(token),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getTrackingCallRequestMutationKey = () => ['trackingCallRequest'] as const;
+
+export const getTrackingCallRequestMutationOptions = <TError = TrackingCallRequest429,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trackingCallRequest>>, TError,TrackingCallRequestMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+): UseMutationOptions<Awaited<ReturnType<typeof trackingCallRequest>>, TError,TrackingCallRequestMutationVariables, TContext> => {
+
+const mutationKey = getTrackingCallRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof trackingCallRequest>>, TrackingCallRequestMutationVariables> = (props) => {
+          const {token} = props ?? {};
+
+          return  trackingCallRequest(token,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TrackingCallRequestMutationResult = NonNullable<Awaited<ReturnType<typeof trackingCallRequest>>>
+
+    export type TrackingCallRequestMutationError = TrackingCallRequest429
+    export type TrackingCallRequestMutationVariables = {token: string}
+
+    /** @summary Demande à être appelé par la vendeuse, dont le numéro reste privé */
+export const useTrackingCallRequest = <TError = TrackingCallRequest429,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trackingCallRequest>>, TError,TrackingCallRequestMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof trackingCallRequest>>,
+        TError,
+        TrackingCallRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTrackingCallRequestMutationOptions(options), queryClient);
+    }

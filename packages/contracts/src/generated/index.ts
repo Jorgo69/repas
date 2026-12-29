@@ -1,4 +1,6 @@
 export * from './administration/administration.ts';
+export * from './courier/courier.ts';
+export * from './courier-link/courier-link.ts';
 export * from './dish/dish.ts';
 export * from './file/file.ts';
 export * from './health/health.ts';
@@ -12,6 +14,7 @@ export * from './public-sale/public-sale.ts';
 export * from './report/report.ts';
 export * from './sale/sale.ts';
 export * from './session/session.ts';
+export * from './shop-order/shop-order.ts';
 export * from './simulated-payment/simulated-payment.ts';
 export * from './team-catalog/team-catalog.ts';
 export * from './team-order/team-order.ts';

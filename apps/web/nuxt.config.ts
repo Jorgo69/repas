@@ -5,7 +5,7 @@
  * @ Description: Site public, espace client, espace vendeuse et espace livreur. Les pages publiques sont rendues sur le serveur, pour Google et les aperçus WhatsApp.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 23:14
+ * @ Modified time: Mardi 29 Décembre 2026 23:28
  */
 
 import tailwindcss from '@tailwindcss/vite'
@@ -20,7 +20,7 @@ export default defineNuxtConfig({
   app: { head: { htmlAttrs: { lang: 'fr' }, viewport: 'width=device-width, initial-scale=1, viewport-fit=cover', script: [{ innerHTML: themeScript, tagPosition: 'head' }] } },
   build: { transpile: ['@repas/ui', '@repas/contracts'] },
   // Espaces privés : construits dans le téléphone, avec sa session
-  routeRules: Object.fromEntries(['/connexion', '/compte', '/mes-commandes', '/ma-boutique/**', '/vente/*/commander', '/suivi/**', '/paiement-simule/**'].map((path) => [path, { ssr: false }])),
+  routeRules: Object.fromEntries(['/connexion', '/compte', '/mes-commandes', '/ma-boutique/**', '/vente/*/commander', '/suivi/**', '/livraisons/**', '/paiement-simule/**'].map((path) => [path, { ssr: false }])),
   runtimeConfig: {
     // Adresse de l'API vue depuis le serveur (NUXT_API_URL), puis depuis le navigateur (NUXT_PUBLIC_API_URL)
     apiUrl: 'http://localhost:57080',

@@ -3,11 +3,14 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 23:11
  * @ Description: Parcours du client : composer, commander sans compte, payer (essai), suivre, retrouver ses commandes.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mardi 29 Décembre 2026 23:28
  */
 
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { lastMessage, newPhone } from './person.ts'
+import { loginCode, newPhone } from './person.ts'
 import { openTeam } from './team.ts'
 
 test.setTimeout(120_000)
@@ -67,9 +70,7 @@ test('compose, commande sans compte, paie et suit', async ({ page, request, brow
   await page.getByLabel('Votre numéro').fill(phone)
   await page.getByRole('button', { name: 'Recevoir mon code' }).click()
   await expect(page.getByRole('heading', { name: 'Votre code' })).toBeVisible()
-  // La boîte d'essai garde aussi le message « commande payée » : on attend celui du code
-  await expect.poll(async () => /\b\d{6}\b/.test(await lastMessage(request, phone))).toBe(true)
-  await page.getByLabel('Code reçu').fill((await lastMessage(request, phone)).match(/\b\d{6}\b/)![0])
+  await page.getByLabel('Code reçu').fill(await loginCode(request, phone))
   await expect(page.getByRole('link', { name: new RegExp(reference) })).toBeVisible()
   await sound(page, 'mes-commandes')
 
