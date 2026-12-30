@@ -5,12 +5,12 @@
   @ Description: Suivi d'une commande par son lien secret : payer, montrer le code, savoir où elle en est.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 11:26
+  @ Modified time: Mercredi 30 Décembre 2026 15:24
 -->
 <script setup lang="ts">
 import { trackingCallRequest, trackingPaymentCheck, trackingPaymentsStore, trackingPosition, useAction, useTrackingShow } from '@repas/contracts'
 import { UiButton, UiCard, UiChoice, UiNotice, UiTimeline, STATES, showToast, money } from '@repas/ui'
-import { FileText, Hand, KeyRound, LifeBuoy, Lock, MessageCircle, Phone, RotateCcw, Star, Wallet } from '@lucide/vue'
+import { FileText, Hand, KeyRound, LifeBuoy, MessageCircle, Phone, RotateCcw, Star, Wallet } from '@lucide/vue'
 import type { Position } from '~/components/place/LocateButton.vue'
 
 definePageMeta({ wide: true })
@@ -62,7 +62,7 @@ const callMe = useAction(async () => { await trackingCallRequest(token); await r
           <UiCard v-if="order.status === 'to_pay'" class="grid gap-3 lg:p-5">
             <UiNotice v-if="minutes > 0" tone="wait">Vos plats sont gardés {{ minutes > 90 ? `jusqu’à ${sayMoment(order.reserved_until!)}` : `encore ${minutes} min` }}.</UiNotice>
             <template v-if="order.must_accept"><p>{{ order.shop.name }} a noté cette commande pour vous. Vérifiez-la avant de payer.</p><a href="/conditions-client" target="_blank" class="flex min-h-12 w-fit items-center gap-2 font-semibold text-link"><FileText :size="20" aria-hidden="true" />Lire les conditions, 1 minute</a><UiChoice v-model="accepted" label="J’accepte les conditions" /></template>
-            <UiButton block :disabled="order.must_accept && !accepted" :pending="pay.pending.value" @click="pay.run()"><Lock :size="20" aria-hidden="true" />Payer maintenant</UiButton>
+            <UiButton block :disabled="order.must_accept && !accepted" :pending="pay.pending.value" @click="pay.run()"><Wallet :size="20" aria-hidden="true" />Payer maintenant</UiButton>
             <p class="text-center text-help text-soft">Vous avez déjà payé ? La page se met à jour toute seule.</p>
           </UiCard>
           <UiCard v-else-if="order.status === 'expired'" class="grid gap-3 lg:p-5">
