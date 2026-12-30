@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 23:11
   @ Description: Conditions du client, en français facile (docs/infos-utilisateurs.md).
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 16:11
 -->
 <script setup lang="ts">
 const PARTS: [string, string[]][] = [
@@ -36,4 +39,5 @@ const PARTS: [string, string[]][] = [
     <h2 class="text-sub font-bold">{{ title }}</h2>
     <ul class="grid list-disc gap-1.5 pl-5"><li v-for="line in lines" :key="line">{{ line }}</li></ul>
   </section>
+  <p class="text-help text-soft">Position des repères : © les contributeurs d’<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="text-link underline">OpenStreetMap</a>.</p>
 </template>

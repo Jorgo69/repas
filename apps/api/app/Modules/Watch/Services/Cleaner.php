@@ -8,6 +8,12 @@
  * @ Create Time: Mercredi 30 Décembre 2026 00:37
  *
  * @ Description: Ménage de chaque nuit : ce qui ne sert plus et n'a pas de raison d'être gardé.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 16:11
  */
 
 declare(strict_types=1);
@@ -38,6 +44,8 @@ final class Cleaner
             'sessions' => DB::table('sessions')->where('expires_at', '<', now())->delete(),
             'messages_sent' => DB::table('messages_sent')->where('created_at', '<', now()->subDays(self::MESSAGE_DAYS))->delete(),
             'waiting_list' => DB::table('waiting_list')->where('created_at', '<', now()->subDays(self::MESSAGE_DAYS))->delete(),
+            // Un lieu que plus personne ne cherche n'a pas besoin de réponse
+            'landmark_requests' => DB::table('landmark_requests')->whereNull('shop_id')->where('status', 'open')->where('updated_at', '<', now()->subDays(self::MESSAGE_DAYS))->delete(),
             'files' => $this->photos(),
         ];
     }

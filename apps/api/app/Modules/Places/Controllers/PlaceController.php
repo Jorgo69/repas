@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:01
  *
  * @ Description: Lieux vus par tout le monde : réglages publics, villes et repères.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 16:11
  */
 
 declare(strict_types=1);
@@ -15,7 +21,8 @@ declare(strict_types=1);
 namespace App\Modules\Places\Controllers;
 
 use App\Modules\Places\Models\City;
-use App\Modules\Places\Models\Landmark;
+use App\Modules\Places\Services\LandmarkRequests;
+use App\Modules\Places\Services\LandmarkSearch;
 use App\Shared\Settings\Settings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -37,24 +44,30 @@ final class PlaceController
     }
 
     /**
-     * Repères connus, en tapant quelques lettres.
+     * Repères connus. Sans texte, les plus connus ; « is_close » : rien d'exact, voici ce qui ressemble.
      *
-     * @response array{data: list<array{id: string, name: string, city: string}>}
+     * @response array{data: list<array{id: string, name: string, city: string}>, is_close: bool}
      */
-    public function landmarks(Request $request): JsonResponse
+    public function landmarks(Request $request, LandmarkSearch $search): JsonResponse
     {
-        $data = $request->validate(['q' => 'required|string|min:2|max:60', 'city_id' => 'nullable|uuid']);
-        $words = array_filter(explode(' ', Landmark::searchable($data['q'])));
-        $found = Landmark::query()->join('cities', 'cities.id', '=', 'city_id')->where('is_active', true)->where('is_open', true)
-            ->when($data['city_id'] ?? null, static fn ($q, $city) => $q->where('city_id', $city))
-            // Chaque mot doit s'y trouver, dans n'importe quel ordre
-            ->where(static function ($q) use ($words): void {
-                foreach ($words as $word) {
-                    $q->where('search_name', 'like', '%'.addcslashes($word, '%_\\').'%');
-                }
-            })
-            ->orderBy('landmarks.name')->limit(8)->get(['landmarks.id', 'landmarks.name', 'cities.name as city']);
+        $data = $request->validate(['q' => 'nullable|string|min:2|max:60', 'city_id' => 'nullable|uuid']);
+        $city = $data['city_id'] ?? null;
+        if (! isset($data['q'])) {
+            return new JsonResponse(['data' => $search->main($city)->toArray(), 'is_close' => false]);
+        }
+        $found = $search->exact($data['q'], $city);
+        $isClose = $found->isEmpty();
 
-        return new JsonResponse(['data' => $found->toArray()]);
+        return new JsonResponse(['data' => ($isClose ? $search->close($data['q'], $city) : $found)->toArray(), 'is_close' => $isClose]);
+    }
+
+    /**
+     * Note un lieu cherché sans résultat, pour que l'équipe l'ajoute.
+     *
+     * @response array{noted: bool}
+     */
+    public function miss(Request $request, LandmarkRequests $requests): JsonResponse
+    {
+        return new JsonResponse(['noted' => $requests->miss($request->validate(['q' => 'required|string|max:60'])['q'])]);
     }
 }

@@ -109,7 +109,7 @@ sequenceDiagram
 - **Il fait :** change la valeur et choisit quand elle s'applique. L'écran rappelle : « Les commandes déjà payées ne changent pas. »
 
 - **Prix de livraison :** l'équipe règle les prix modèles, par ville. L'écran dit combien de boutiques les suivent et seront touchées.
-- **Repères connus :** l'équipe ajoute marchés, carrefours et pharmacies, avec leur position. Les repères cherchés sans résultat lui sont montrés.
+- **Repères connus :** l'équipe ajoute marchés, carrefours et pharmacies, avec leur position. Elle vérifie chaque position, choisit les plus connus, et répond aux lieux cherchés sans résultat ou proposés par les vendeuses ([décision 24](../decisions/24-reperes-connus.md)).
 
 - **Mots interdits :** l'équipe tient les listes et teste un texte avant d'ajouter une règle.
 

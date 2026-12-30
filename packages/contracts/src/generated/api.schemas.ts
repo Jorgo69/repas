@@ -1471,6 +1471,54 @@ export type MyShopDeliveryPricesDestroy200 = {
   saved: boolean;
 };
 
+export type MyShopLandmarkRequestsIndex200DataItemStatus = typeof MyShopLandmarkRequestsIndex200DataItemStatus[keyof typeof MyShopLandmarkRequestsIndex200DataItemStatus];
+
+
+export const MyShopLandmarkRequestsIndex200DataItemStatus = {
+  open: 'open',
+  added: 'added',
+  refused: 'refused',
+} as const;
+
+export type MyShopLandmarkRequestsIndex200DataItem = {
+  id: string;
+  name: string;
+  status: MyShopLandmarkRequestsIndex200DataItemStatus;
+};
+
+export type MyShopLandmarkRequestsIndex200 = {
+  data: MyShopLandmarkRequestsIndex200DataItem[];
+};
+
+export type MyShopLandmarkRequestsStoreBody = {
+  /**
+     * @minLength 3
+     * @maxLength 100
+     */
+  name: string;
+  /**
+     * @minLength 5
+     * @maxLength 300
+     */
+  note: string;
+  /**
+     * @minimum 6
+     * @maximum 13
+     * @nullable
+     */
+  latitude?: number | null;
+  /**
+     * @minimum 0.5
+     * @maximum 4
+     * @nullable
+     */
+  longitude?: number | null;
+};
+
+export type MyShopLandmarkRequestsStore200 = {
+  id: string;
+};
+
 export type OrdersStoreBodyMode = typeof OrdersStoreBodyMode[keyof typeof OrdersStoreBodyMode];
 
 
@@ -1725,8 +1773,9 @@ export type LandmarksIndexParams = {
   /**
    * @minLength 2
    * @maxLength 60
+   * @nullable
    */
-  q: string;
+  q?: string | null;
   /** @nullable */
   city_id?: string | null;
 };
@@ -1739,9 +1788,24 @@ export type LandmarksIndex200DataItem = {
 
 export type LandmarksIndex200 = {
   data: LandmarksIndex200DataItem[];
+  is_close: boolean;
 };
 
 export type LandmarksIndex429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type LandmarkMissesStoreBody = {
+  /** @maxLength 60 */
+  q: string;
+};
+
+export type LandmarkMissesStore200 = {
+  noted: boolean;
+};
+
+export type LandmarkMissesStore429 = {
   /** Error overview. */
   message: string;
 };
@@ -3841,6 +3905,8 @@ export type TeamLandmarksIndex200DataItem = {
   latitude: number;
   longitude: number;
   is_active: boolean;
+  is_main: boolean;
+  is_checked: boolean;
 };
 
 export type TeamLandmarksIndex200 = {
@@ -3869,6 +3935,8 @@ export type TeamLandmarksStore200 = {
 
 export type TeamLandmarksUpdateBody = {
   is_active?: boolean;
+  is_main?: boolean;
+  is_checked?: boolean;
   /** @maxLength 100 */
   name?: string;
   /**
@@ -3884,6 +3952,47 @@ export type TeamLandmarksUpdateBody = {
 };
 
 export type TeamLandmarksUpdate200 = {
+  saved: boolean;
+};
+
+export type TeamLandmarkRequestsIndex200DataItem = {
+  id: string;
+  name: string;
+  /** @nullable */
+  shop: string | null;
+  /** @nullable */
+  city_id: string | null;
+  /** @nullable */
+  note: string | null;
+  /** @nullable */
+  latitude: number | null;
+  /** @nullable */
+  longitude: number | null;
+  times: number;
+};
+
+export type TeamLandmarkRequestsIndex200 = {
+  data: TeamLandmarkRequestsIndex200DataItem[];
+};
+
+export type TeamLandmarkRequestsDecideBody = {
+  accept: boolean;
+  city_id?: string;
+  /** @maxLength 100 */
+  name?: string;
+  /**
+     * @minimum 6
+     * @maximum 13
+     */
+  latitude?: number;
+  /**
+     * @minimum 0.5
+     * @maximum 4
+     */
+  longitude?: number;
+};
+
+export type TeamLandmarkRequestsDecide200 = {
   saved: boolean;
 };
 

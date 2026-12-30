@@ -5,13 +5,13 @@
  * @ Description: Parcours de la vendeuse : ouvrir sa boutique, composer un Atassi, être validée par l'équipe.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 14:30
+ * @ Modified time: Mercredi 30 Décembre 2026 16:11
  */
 
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { draw } from './drawing.ts'
-import { lastMessage, newPhone } from './person.ts'
+import { lastMessage, newPhone, signIn } from './person.ts'
 import { openTeam } from './team.ts'
 
 test.setTimeout(120_000)
@@ -188,11 +188,38 @@ test('l’équipe tient le catalogue et les villes', async ({ page, isMobile }) 
   await page.getByRole('button', { name: 'Enregistrer les prix' }).click()
   await expect(page.getByText('Prix enregistrés')).toBeVisible()
   await expect(page.getByLabel('Prix, ligne 1')).toHaveValue('550')
-  await expect(page.getByRole('listitem').filter({ hasText: 'Aéroport de Cadjèhoun' }).or(page.getByRole('listitem').filter({ hasText: 'Carrefour Godomey' }))).toBeVisible()
+  await expect(page.getByRole('listitem').filter({ hasText: 'Aéroport de Cadjèhoun' }).or(page.getByRole('listitem').filter({ hasText: 'Échangeur de Godomey' }))).toBeVisible()
   await page.screenshot({ path: 'test-results/equipe-villes.png' })
   await page.getByRole('link', { name: 'Boutiques' }).click()
   await expect(page.getByRole('search')).toBeVisible()
   await page.getByLabel('Nom ou numéro').fill('introuvable')
   await page.getByRole('button', { name: 'Chercher' }).click()
   await expect(page.getByText('Aucune boutique trouvée')).toBeVisible()
+})
+
+test('propose un repère, que l’équipe ajoute', async ({ page, browser, isMobile }) => {
+  // Des vendeuses peu utilisées ailleurs : trois codes par quart d'heure et par numéro
+  const number = isMobile ? 4 : 5
+  const name = `Pharmacie Essai ${Date.now()}`
+  await signIn(page.request, `016100000${number}`)
+  await page.goto('/ma-boutique/livraison')
+  await page.getByRole('button', { name: 'Proposer un repère' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Nom du lieu').fill(name)
+  await dialog.getByLabel('Où est-ce ?').fill('Zogbo, en face de l’école')
+  await sound(page, 'proposer-repere')
+  await dialog.getByRole('button', { name: 'Envoyer' }).click()
+  const mine = page.getByRole('list', { name: 'Mes repères proposés' }).getByRole('listitem').filter({ hasText: name })
+  await expect(mine).toContainText('En attente')
+
+  const team = await (await browser.newContext({ ...test.info().project.use })).newPage()
+  await openTeam(team, 'admin', '/villes')
+  await team.getByRole('button', { name: `Ajouter ${name}` }).click()
+  await team.getByLabel('Position du lieu').fill('6.3921, 2.3951')
+  await sound(team, 'ajouter-repere')
+  await team.getByRole('button', { name: 'Ajouter aux repères' }).click()
+  await expect(team.getByRole('button', { name: `Ajouter ${name}` })).toBeHidden()
+
+  await page.reload()
+  await expect(mine).toContainText('Ajouté')
 })

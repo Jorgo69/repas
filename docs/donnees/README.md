@@ -77,3 +77,4 @@ Livreurs de la plateforme avec un compte, position du livreur en direct, applica
 - 2026-12-29 : clés d'envoi unique et demande d'appel, venues de l'[API design](../api-design.md).
 - 2026-12-29 : prix modèles que la boutique garde ou remplace (décision 16) ; appareils et numéros d'appel (décision 19).
 - 2026-12-29 : contrôle des photos et des textes (décision 21).
+- 2026-12-30 : repères très connus, repères vérifiés et lieux qui manquent ([décision 24](../decisions/24-reperes-connus.md)).

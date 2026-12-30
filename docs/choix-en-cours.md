@@ -95,3 +95,4 @@
 | 2026-12-30 | 13 | Bouton de commande | toujours « Payer », jamais « Choisissez un jour » ; trop tôt, tout ce qui manque passe en rouge et une alerte reste près du bouton | demande de Jorgo : on appuie sur un bouton connu sans le lire (loi de Jakob) |
 | 2026-12-30 | 13 | Moment de l'erreur | dès qu'on quitte un champ vide ou qu'on le saute, pas à la fin ; « Obligatoire » se voit au départ | demande de Jorgo : ne pas laisser faire tout le parcours pour dire non ensuite |
 | 2026-12-30 | 13 | Icône du bouton « Payer » | un portefeuille, plus de cadenas | demande de Jorgo : le cadenas se lit « bouton bloqué », même quand tout est rempli |
+| 2026-12-30 | 13 | Lieu introuvable | noté après 2 secondes sans taper, sans dire qui l'a cherché | l'équipe apprend ce qui manque, sans suivre personne |
