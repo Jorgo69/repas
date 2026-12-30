@@ -82,7 +82,7 @@ sequenceDiagram
 
 ### 1. Découvrir
 - **Depuis un lien :** il arrive directement sur la vente.
-- **Depuis le site :** l'accueil « Cette semaine » range les plats par jour de livraison, toutes vendeuses confondues ([décision 17](../decisions/17-lecons-des-concurrents.md)). Il peut aussi chercher un plat, un jour, ou « près de moi ». Les plats commandables passent en premier.
+- **Depuis le site :** il touche un jour de livraison et voit les plats de ce jour, toutes vendeuses confondues ([décision 22](../decisions/22-accueil-et-fond-clair.md)). Il peut aussi chercher un plat, filtrer par ville ou « près de moi ». Les plats commandables passent en premier.
 - **Ça tourne mal :** vente fermée, il voit la prochaine si elle existe et « Suivre cette vendeuse » ; aucun résultat, on lui montre les ventes les plus proches.
 
 ### 2. Comprendre la vente

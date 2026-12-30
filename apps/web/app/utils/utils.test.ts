@@ -3,10 +3,13 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 22:38
  * @ Description: Dates du Bénin et semaine type.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 07:57
  */
 
 import { describe, expect, it } from 'vitest'
-import { dayOf, fromLocal, sayDay, sayMoment, saySlot, toLocal } from './dates'
+import { dayChoice, dayOf, fromLocal, sayDay, sayMoment, saySlot, toLocal } from './dates'
 import { readWeek, writeWeek } from './week-plan'
 
 describe('dates', () => {
@@ -16,6 +19,7 @@ describe('dates', () => {
     expect(sayMoment('2027-02-08T17:30:00Z', now)).toBe('lundi 8 février, 18 h 30')
     expect(saySlot({ starts_at: '2027-01-09T11:00:00Z', ends_at: '2027-01-09T14:00:00Z' })).toBe('samedi 9 janvier, 12 h à 15 h')
     expect(sayDay('2027-01-09')).toBe('samedi 9 janvier')
+    expect(dayChoice('2027-01-09')).toEqual({ value: '2027-01-09', name: 'sam.', date: '9 janv.' })
     // 23 h 30 en temps universel : déjà demain à Cotonou
     expect(dayOf('2027-01-09T23:30:00Z')).toBe('2027-01-10')
     expect(toLocal(fromLocal('2027-01-09', '00:15'))).toEqual({ date: '2027-01-09', time: '00:15' })

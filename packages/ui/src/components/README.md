@@ -10,7 +10,9 @@ Un fichier par composant, préfixe `Ui`. Tous se voient sur la page `/design-sys
 | `UiChoice.vue` | Une ligne à cocher : toute la ligne se touche, le prix est à droite. Case, choix unique ou interrupteur. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiCodeInput.vue` | Champ pour un code reçu par email ou SMS. Le téléphone le propose tout seul ; un code collé avec des espaces est accepté. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiCounter.vue` | Compteur : moins, nombre, plus. Le nombre se tape aussi, et reste toujours entre les limites. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `UiDayPicker.vue` | Jours de livraison à toucher, sur une ligne qui glisse. Le jour choisi est en maïs, couleur de la livraison partout ailleurs. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `UiDialog.vue` | Fenêtre par-dessus la page : au centre pour confirmer, en bas pour choisir. Garde le clavier à l'intérieur et se ferme avec Échap. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `UiDishCard.vue` | Un plat à découvrir : grande photo d'abord, puis nom, prix, vendeuse et date limite pour commander. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `UiDishRow.vue` | Un plat dans une liste : photo, nom, vendeuse, ce qu'il reste et le prix. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiEmpty.vue` | Écran vide ou en erreur : une phrase, une explication et une action. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `UiField.vue` | Entoure un champ : son nom au-dessus, l'aide ou l'erreur en dessous, reliés pour les lecteurs d'écran. | Ibra Le Jorgo | 29 Décembre 2026 |

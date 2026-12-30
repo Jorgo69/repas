@@ -5,7 +5,7 @@
  * @ Description: Parcours du client : composer, commander sans compte, payer (essai), suivre, retrouver ses commandes.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 01:39
+ * @ Modified time: Mercredi 30 Décembre 2026 07:57
  */
 
 import AxeBuilder from '@axe-core/playwright'
@@ -88,7 +88,7 @@ test('compose, commande sans compte, paie et suit', async ({ page, request, brow
 
 test('vient chercher, avec un maximum par personne', async ({ page }) => {
   await page.goto('/vente/essai-2')
-  await page.getByRole('button', { name: 'Choisir Sauce arachide' }).click()
+  await page.getByRole('button', { name: 'Choisir Pâte noire aux légumes' }).click()
   await page.getByRole('radio', { name: /Œuf/ }).check()
   await page.getByRole('button', { name: /^Plus :/ }).click()
   await expect(page.getByText('2 au plus par personne.')).toBeVisible()

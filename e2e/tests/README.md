@@ -9,6 +9,7 @@ Un fichier par parcours.
 | `delivery.spec.ts` | Cuisiner puis livrer : la vendeuse prépare, le livreur trouve un client avec GPS et un autre sans, malgré une coupure. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `design-system.spec.ts` | Planche des composants : rien ne déborde, tout se touche, accessibilité et thèmes. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `drawing.ts` | Dessine des photos d'essai dans le navigateur. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `home.spec.ts` | L'accueil : clair partout, un jour à la fois, liste courte, et chaque bouton fait ce qu'il dit. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `journey.spec.ts` | Le parcours entier sur un petit écran : du compte de la vendeuse à son argent versé, uniquement par les écrans. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `loyalty.spec.ts` | Fidélité jouée en entier : suivre, arrêter, attendre un plat, commande reçue en privé, recommander. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `money.spec.ts` | L'argent sortant : la vendeuse demande, la finance prend, envoie, prouve, puis contrôle la caisse. | Ibra Le Jorgo | 29 Décembre 2026 |
