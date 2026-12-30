@@ -12,6 +12,7 @@ Une page par fichier ; le chemin du fichier donne l'adresse.
 | `design-system.vue` | Planche des vrais composants, dans tous leurs états. Fermée aux moteurs de recherche. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `index.vue` | « Cette semaine » : les plats à commander, un jour de livraison à la fois, avec une recherche. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `mes-commandes.vue` | Mes commandes, retrouvées avec mon numéro ou mon email. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `panier.vue` | Le panier : les plats choisis, rangés par vendeuse. Chacune se paie à part, car chacune a ses jours. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `vendre.vue` | Présente la vente de plats et mène à l'ouverture d'une boutique. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->
 

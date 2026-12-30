@@ -11,7 +11,7 @@
 - **Un jour à la fois :** la personne touche un jour de livraison et ne voit que ses plats. Le jour le plus proche est choisi d'avance.
 - **De grandes cartes :** photo, nom, prix, vendeuse, « Commandez avant vendredi 18 h ».
 - **8 plats, puis « Voir plus de plats »**.
-- **Une ligne de recherche**, et un bouton « Filtrer » pour la ville et « Près de moi ».
+- **Une ligne de recherche**, et un bouton « Filtrer » pour la ville et « Près de moi ». Remplacé par l'en-tête de la [décision 23](23-une-vraie-boutique.md).
 
 **Option écartée :** garder la liste complète avec des titres plus clairs ; elle resterait trop longue dès dix vendeuses.
 

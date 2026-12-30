@@ -26,3 +26,4 @@ Un fichier par décision : `NN-sujet.md`, avec le problème, la décision, la ra
 | 20 | [Les librairies](20-librairies.md) | 2026-12-29 | Actée |
 | 21 | [Contrôle des photos et des textes](21-controle-des-contenus.md) | 2026-12-29 | Actée |
 | 22 | [L'accueil, un jour à la fois, sur fond clair](22-accueil-et-fond-clair.md) | 2026-12-30 | Actée |
+| 23 | [Une vraie boutique, sur téléphone et sur ordinateur](23-une-vraie-boutique.md) | 2026-12-30 | Actée |

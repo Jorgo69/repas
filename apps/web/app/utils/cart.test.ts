@@ -3,10 +3,13 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 23:08
  * @ Description: Panier : prix, choix manquant, regroupement, frais.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 08:43
  */
 
 import { expect, it } from 'vitest'
-import { addItem, chosenOptions, missingGroup, paymentFee, unitPrice, type CartDish } from './cart'
+import { addItem, chosenOptions, countDishes, missingGroup, parseBasket, paymentFee, unitPrice, type CartDish } from './cart'
 
 const dish: CartDish = {
   id: 'd', name: 'Atassi', price: 2000, left: 5, max_per_customer: null,
@@ -25,6 +28,18 @@ it('calcule le prix avec les choix', () => {
 it('montre le premier choix oublié', () => {
   expect(missingGroup(dish, ['c'])?.name).toBe('Protéine')
   expect(missingGroup(dish, ['a'])).toBeNull()
+})
+
+it('relit un panier gardé et ignore ce qui n’en est pas un', () => {
+  const item = { sale_dish_id: 'd', quantity: 2, option_ids: ['a'] }
+  expect(parseBasket(JSON.stringify([item, { quantity: 3 }, null, { ...item, quantity: 0 }]))).toEqual([item])
+  for (const text of [null, '', '{}', 'abîmé']) expect(parseBasket(text)).toEqual([])
+})
+
+it('compte les plats de toutes les vendeuses', () => {
+  const item = (quantity: number) => ({ sale_dish_id: 'd', quantity, option_ids: [] })
+  expect(countDishes({ afi: [item(2), item(1)], rose: [item(3)], vide: [] })).toBe(6)
+  expect(countDishes({})).toBe(0)
 })
 
 it('regroupe le même plat composé pareil', () => {

@@ -5,6 +5,7 @@ Un fichier par parcours.
 <!-- inventaire : écrit par scripts/readmes.mjs -->
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
+| `cart.spec.ts` | Le panier : deux vendeuses, un compteur toujours visible, tout se change, rien ne se perd. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `customer.spec.ts` | Parcours du client : composer, commander sans compte, payer (essai), suivre, retrouver ses commandes. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `delivery.spec.ts` | Cuisiner puis livrer : la vendeuse prépare, le livreur trouve un client avec GPS et un autre sans, malgré une coupure. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `design-system.spec.ts` | Planche des composants : rien ne déborde, tout se touche, accessibilité et thèmes. | Ibra Le Jorgo | 29 Décembre 2026 |
