@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:13
   @ Description: Villes ouvertes, prix de livraison modèles et repères connus.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 14:30
 -->
 <script setup lang="ts">
 import { teamCitiesStore, teamCitiesTiers, teamCitiesUpdate, teamLandmarksStore, teamLandmarksUpdate, useAction, useTeamCitiesIndex, useTeamLandmarksIndex } from '@repas/contracts'
@@ -59,7 +62,7 @@ const toggle = useAction(async (id: string, isActive: boolean) => { await teamLa
         <p class="text-help text-soft">Chaque vendeuse peut mettre les siens. Les commandes payées gardent leur prix.</p>
         <form class="grid gap-3" @submit.prevent="saveTiers.run()">
           <div v-for="(tier, i) in tiers" :key="i" class="grid grid-cols-[1fr_1fr_auto] items-end gap-2">
-            <UiInput v-model="tier.km" :label="`Jusqu’à, ligne ${i + 1}`" inputmode="decimal" :error="saveTiers.field(`tiers.${i}.max_distance_m`)"><template #after>km</template></UiInput>
+            <UiInput v-model="tier.km" :label="`Jusqu’à, ligne ${i + 1}`" inputmode="decimal" only="decimal" :error="saveTiers.field(`tiers.${i}.max_distance_m`)"><template #after>km</template></UiInput>
             <UiMoneyInput v-model="tier.price" :label="`Prix, ligne ${i + 1}`" :error="saveTiers.field(`tiers.${i}.price`)" />
             <UiButton variant="quiet" :label="`Enlever la ligne ${i + 1}`" @click="tiers.splice(i, 1)">Enlever</UiButton>
           </div>

@@ -5,7 +5,7 @@
   @ Description: Prix de livraison : les nôtres ou les siens, et jusqu'où elle livre.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 14:08
+  @ Modified time: Mercredi 30 Décembre 2026 14:30
 -->
 <script setup lang="ts">
 import { myShopDeliveryPricesDestroy, myShopDeliveryPricesUpdate, myShopUpdate, useAction, useMyShopDeliveryPricesShow } from '@repas/contracts'
@@ -52,13 +52,13 @@ const save = useAction(async () => {
       <fieldset v-else class="grid gap-4">
         <legend class="sr-only">Mes prix</legend>
         <div v-for="(tier, i) in tiers" :key="i" class="grid grid-cols-[1fr_1fr_auto] items-end gap-2">
-          <UiInput v-model="tier.km" :label="`Jusqu’à, ligne ${i + 1}`" inputmode="decimal" :error="save.field(`tiers.${i}.max_distance_m`)"><template #after>km</template></UiInput>
+          <UiInput v-model="tier.km" :label="`Jusqu’à, ligne ${i + 1}`" inputmode="decimal" only="decimal" :error="save.field(`tiers.${i}.max_distance_m`)"><template #after>km</template></UiInput>
           <UiMoneyInput v-model="tier.price" :label="`Prix, ligne ${i + 1}`" :error="save.field(`tiers.${i}.price`)" />
           <UiButton variant="quiet" icon :label="`Enlever la ligne ${i + 1}`" :disabled="tiers.length === 1" @click="tiers.splice(i, 1)"><Trash2 :size="20" aria-hidden="true" /></UiButton>
         </div>
         <UiButton variant="secondary" :disabled="tiers.length >= 12" @click="tiers.push({ km: '', price: null })"><Plus :size="20" aria-hidden="true" />Ajouter une distance</UiButton>
       </fieldset>
-      <UiInput v-model="limit" label="Je livre jusqu’à" inputmode="decimal" optional help="Vide : aussi loin que les prix ci-dessus." :error="save.field('max_delivery_distance_m')"><template #after>km</template></UiInput>
+      <UiInput v-model="limit" label="Je livre jusqu’à" inputmode="decimal" only="decimal" optional help="Vide : aussi loin que les prix ci-dessus." :error="save.field('max_delivery_distance_m')"><template #after>km</template></UiInput>
       <UiNotice v-if="save.message.value" tone="error">{{ save.message.value }}</UiNotice>
       <UiButton type="submit" block :pending="save.pending.value">Enregistrer</UiButton>
     </form>

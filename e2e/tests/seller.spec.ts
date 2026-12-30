@@ -5,7 +5,7 @@
  * @ Description: Parcours de la vendeuse : ouvrir sa boutique, composer un Atassi, être validée par l'équipe.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 10:25
+ * @ Modified time: Mercredi 30 Décembre 2026 14:30
  */
 
 import AxeBuilder from '@axe-core/playwright'
@@ -34,6 +34,10 @@ test('ouvre sa boutique, compose un Atassi, et l’équipe valide', async ({ pag
   await page.getByRole('link', { name: 'Ouvrir ma boutique' }).click()
 
   // Connexion, puis retour à la page voulue
+  // Une lettre n'entre pas
+  await page.getByLabel('Votre numéro').pressSequentially('01ab')
+  await expect(page.getByLabel('Votre numéro')).toHaveValue('01')
+  await expect(page.getByText('Des chiffres seulement.')).toBeVisible()
   await page.getByLabel('Votre numéro').fill(phone)
   await page.getByRole('button', { name: 'Recevoir mon code' }).click()
   await expect(page.getByRole('heading', { name: 'Votre code' })).toBeVisible()

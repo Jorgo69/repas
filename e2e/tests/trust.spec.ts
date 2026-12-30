@@ -5,7 +5,7 @@
  * @ Description: Imprévus joués en entier : annuler, se plaindre, trancher, noter, changer de date, demander de l'aide.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 01:39
+ * @ Modified time: Mercredi 30 Décembre 2026 14:30
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
@@ -152,7 +152,8 @@ test('demande de l’aide et reçoit une réponse', async ({ page, browser, isMo
   await page.goto('/')
   await page.getByRole('button', { name: 'Besoin d’aide' }).click()
   await page.getByLabel('Votre question').fill('Comment vendre ici ?')
-  await page.getByLabel('Votre email ou numéro').fill(contact)
+  await page.getByRole('button', { name: 'Par email' }).click()
+  await page.getByLabel('Votre email').fill(contact)
   await sound(page, 'aide')
   await page.getByRole('button', { name: 'Envoyer' }).click()
   await expect(page.getByText(/^Message reçu/)).toBeVisible()

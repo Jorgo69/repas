@@ -3,21 +3,24 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:11
   @ Description: Connexion par code, avec un numéro ou un email. Le même geste crée le compte.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 14:30
 -->
 <script setup lang="ts">
 import { getMeShowQueryKey, loginCodesStore, sessionsStore, useAction } from '@repas/contracts'
-import { UiButton, UiCodeInput, UiInput, UiNotice, UiPhoneInput, readablePhone } from '@repas/ui'
+import { UiButton, UiCodeInput, UiNotice, readablePhone } from '@repas/ui'
+import { Mail, MessageSquare } from '@lucide/vue'
 
 const RESEND_AFTER = 30
 const route = useRoute()
 const { $queryClient } = useNuxtApp()
-const byEmail = ref(false)
-const phone = ref('')
-const email = ref('')
+const kind = ref<'phone' | 'email'>('phone')
+const byEmail = computed(() => kind.value === 'email')
+const contact = ref('')
 const code = ref('')
 const step = ref<'contact' | 'code'>('contact')
 const wait = ref(0)
-const contact = computed(() => (byEmail.value ? email.value.trim() : phone.value))
 let timer: ReturnType<typeof setInterval> | undefined
 onUnmounted(() => clearInterval(timer))
 
@@ -47,13 +50,11 @@ const open = useAction(async () => {
 
 <template>
   <PageTitle v-if="step === 'contact'" title="Connexion" text="On vous envoie un code. Pas de mot de passe à retenir." />
-  <PageTitle v-else title="Votre code" :text="`Envoyé à ${byEmail ? email : readablePhone(phone)}`" />
+  <PageTitle v-else title="Votre code" :text="byEmail ? `Envoyé par email à ${contact}` : `Envoyé par SMS au ${readablePhone(contact)}`" />
   <form v-if="step === 'contact'" class="grid gap-4" @submit.prevent="ask.run()">
-    <UiInput v-if="byEmail" v-model="email" label="Email" type="email" autocomplete="email" :error="ask.field('contact')" />
-    <UiPhoneInput v-else v-model="phone" label="Votre numéro" :error="ask.field('contact')" />
+    <ContactField v-model="contact" v-model:kind="kind" :error="ask.field('contact')" />
     <UiNotice v-if="ask.message.value && !ask.field('contact')" tone="error">{{ ask.message.value }}</UiNotice>
-    <UiButton type="submit" block :pending="ask.pending.value" :disabled="!contact">Recevoir mon code</UiButton>
-    <UiButton variant="quiet" @click="byEmail = !byEmail">{{ byEmail ? 'Utiliser mon numéro' : 'Utiliser mon email' }}</UiButton>
+    <UiButton type="submit" block :pending="ask.pending.value" :disabled="!contact"><component :is="byEmail ? Mail : MessageSquare" :size="20" aria-hidden="true" />Recevoir mon code par {{ byEmail ? 'email' : 'SMS' }}</UiButton>
   </form>
   <form v-else class="grid gap-4" @submit.prevent="open.run()">
     <UiCodeInput v-model="code" :error="open.message.value" @complete="open.run()" />

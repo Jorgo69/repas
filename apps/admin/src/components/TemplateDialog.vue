@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:13
   @ Description: Fiche d'un plat modèle. Les choix s'écrivent une ligne par choix, avec le supplément après « + ».
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 14:30
 -->
 <script setup lang="ts">
 import { teamDishTemplatesStore, teamDishTemplatesUpdate, useAction, type TeamDishTemplatesIndex200DataItem } from '@repas/contracts'
@@ -37,7 +40,7 @@ const save = useAction(async () => {
         <legend class="sr-only">Groupe {{ g + 1 }}</legend>
         <UiInput v-model="group.name" label="Nom du groupe" :maxlength="60" :error="save.field(`option_groups.${g}.name`)" />
         <UiInput v-model="group.options" label="Choix, un par ligne" help="Avec un supplément : Poulet + 500" multiline :error="save.field(`option_groups.${g}.options`) ?? save.field(`option_groups.${g}.min_choices`)" />
-        <UiInput v-model="group.max" label="Choix au maximum" inputmode="numeric" :error="save.field(`option_groups.${g}.max_choices`)" />
+        <UiInput v-model="group.max" label="Choix au maximum" inputmode="numeric" only="digits" :error="save.field(`option_groups.${g}.max_choices`)" />
         <UiChoice v-model="group.required" type="switch" label="Le client doit choisir" />
         <UiButton variant="quiet" @click="form.groups.splice(g, 1)">Enlever ce groupe</UiButton>
       </fieldset>

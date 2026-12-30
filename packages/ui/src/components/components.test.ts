@@ -5,7 +5,7 @@
  * @ Description: Comportement des composants : un seul envoi, limites, erreurs annoncées, semaine.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 07:57
+ * @ Modified time: Mercredi 30 Décembre 2026 14:30
  */
 
 import { flushPromises, mount } from '@vue/test-utils'
@@ -151,4 +151,36 @@ it('propose d’annuler, puis disparaît', async () => {
   expect(action).toHaveBeenCalledOnce()
   expect(toaster.text()).toBe('')
   hideToast()
+})
+
+it('ne laisse entrer aucune lettre dans un numéro, et dit pourquoi', async () => {
+  const phone = mount(UiPhoneInput, { props: { label: 'Téléphone' } })
+  const field = phone.get('input')
+  await field.setValue('01 97ab'); await flushPromises()
+  expect(field.element.value).toBe('01 97')
+  expect(phone.text()).toContain('Des chiffres seulement.')
+  await field.setValue('97000000'); await field.trigger('blur')
+  expect(phone.text()).toContain('Ajoutez 01 devant : 01 97 00 00 00')
+  await field.setValue('+229 01 97 00 00 00 99'); await flushPromises()
+  expect(field.element.value).toBe('01 97 00 00 00')
+  expect(phone.emitted('update:modelValue')?.at(-1)).toEqual(['+2290197000000'])
+})
+
+it('garde le curseur à sa place quand on corrige un chiffre au milieu', async () => {
+  const phone = mount(UiPhoneInput, { props: { label: 'Téléphone', modelValue: '+2290197000000' }, attachTo: document.body })
+  const field = phone.get('input').element
+  field.value = '01 957 00 00 00'; field.setSelectionRange(5, 5)
+  await phone.get('input').trigger('input'); await flushPromises()
+  expect([field.value, field.selectionStart]).toEqual(['01 95 70 00 00', 5])
+  phone.unmount()
+})
+
+it('refuse les lettres dans une distance et dans une quantité', async () => {
+  const km = mount(UiInput, { props: { label: 'Distance', only: 'decimal' } })
+  await km.get('input').setValue('2.5km,3')
+  expect(km.emitted('update:modelValue')?.at(-1)).toEqual(['2,53'])
+  const count = mount(UiCounter, { props: { label: 'Quantité', modelValue: 1 } })
+  const field = count.get('input')
+  field.element.value = '1a2'; await field.trigger('input')
+  expect(field.element.value).toBe('12')
 })
