@@ -12,6 +12,7 @@ Morceaux des pages publiques de vente.
 | `ReviewCard.vue` | Un avis public : étoiles, prénom, texte et réponse de la vendeuse. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `ShopLine.vue` | Nom de la boutique sous un plat ou une vente, avec sa ville. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `ShopRating.vue` | Note d'une boutique, quand elle a au moins un avis. | Ibra Le Jorgo | 30 Décembre 2026 |
+| `Stars.vue` | Une note de 1 à 5 en étoiles, dite en mots aux lecteurs d'écran. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `WaitDish.vue` | « Prévenez-moi » sur un plat épuisé. | Ibra Le Jorgo | 30 Décembre 2026 |
 <!-- fin inventaire -->
 

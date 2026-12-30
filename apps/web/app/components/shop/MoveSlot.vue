@@ -3,10 +3,14 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mercredi 30 Décembre 2026 00:01
   @ Description: Proposer une autre date pour un jour de vente. Chaque client accepte ou est remboursé.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 14:08
 -->
 <script setup lang="ts">
 import { myShopSalesDateChanges, useAction } from '@repas/contracts'
 import { UiButton, UiChoice, UiDialog, UiInput, UiNotice, showToast } from '@repas/ui'
+import { CalendarClock } from '@lucide/vue'
 
 type Slot = { id: string; starts_at: string; ends_at: string }
 const props = defineProps<{ saleId: string; slots: readonly Slot[]; refresh: () => Promise<unknown> }>()
@@ -32,7 +36,7 @@ const move = useAction(async () => {
 
 <template>
   <UiDialog v-model:open="open" title="Proposer une autre date" text="Vos clients acceptent, ou nous les remboursons." sheet>
-    <template #trigger><UiButton variant="secondary" block>Changer une date de remise</UiButton></template>
+    <template #trigger><UiButton variant="secondary" block><CalendarClock :size="20" aria-hidden="true" />Changer une date de remise</UiButton></template>
     <form class="grid gap-4" @submit.prevent="move.run()">
       <fieldset v-if="slots.length > 1"><legend class="font-bold">Quel jour ?</legend><UiChoice v-for="slot in slots" :key="slot.id" v-model="form.slot" type="radio" name="jour-a-changer" :value="slot.id" :label="saySlot(slot)" /></fieldset>
       <p v-else-if="slots[0]">À la place de {{ saySlot(slots[0]) }}</p>

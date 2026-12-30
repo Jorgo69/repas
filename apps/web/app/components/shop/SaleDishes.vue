@@ -3,10 +3,13 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:38
   @ Description: Plats d'une vente : cocher, puis dire combien, à quel prix et combien par client.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 14:08
 -->
 <script setup lang="ts">
 import { useMyShopDishesIndex } from '@repas/contracts'
-import { UiButton, UiCard, UiChoice, UiCounter, UiMoneyInput, UiNotice } from '@repas/ui'
+import { UiButton, UiCard, UiChoice, UiCounter, UiMoneyInput, UiNotice, UiPhoto } from '@repas/ui'
 
 export interface SaleLine { dish_id: string; price: number; max_quantity: number; max_per_customer: number | null }
 defineProps<{ field: (name: string) => string | null; taken?: Record<string, number> }>()
@@ -30,7 +33,10 @@ function toggle(id: string, price: number): void {
   <UiNotice v-if="!isPending && !dishes.length" tone="wait">Ajoutez d’abord un plat.</UiNotice>
   <UiButton v-if="!isPending && !dishes.length" href="/ma-boutique/plats/nouveau" variant="secondary">Ajouter un plat</UiButton>
   <UiCard v-for="dish in dishes" :key="dish.id" class="grid gap-3">
-    <UiChoice :label="dish.name" :model-value="at(dish.id) >= 0" :disabled="Boolean(taken?.[dish.id])" :help="taken?.[dish.id] ? `Déjà ${counted(taken[dish.id]!)}` : undefined" class="border-0! py-0!" @update:model-value="toggle(dish.id, dish.price)" />
+    <div class="flex items-center gap-3">
+      <span class="size-14 shrink-0 overflow-hidden rounded-control"><UiPhoto :photo="dish.photo" alt="" sizes="56px" /></span>
+      <UiChoice :label="dish.name" :model-value="at(dish.id) >= 0" :disabled="Boolean(taken?.[dish.id])" :help="taken?.[dish.id] ? `Déjà ${counted(taken[dish.id]!)}` : undefined" class="grow border-0! py-0!" @update:model-value="toggle(dish.id, dish.price)" />
+    </div>
     <template v-if="lines[at(dish.id)]">
       <span aria-hidden="true" class="-mb-1.5 font-semibold">Combien au total ?</span>
       <UiCounter v-model="lines[at(dish.id)]!.max_quantity" label="Combien au total ?" :min="Math.max(1, taken?.[dish.id] ?? 0)" :max="2000" />

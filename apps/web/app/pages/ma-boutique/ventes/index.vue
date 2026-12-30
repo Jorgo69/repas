@@ -3,10 +3,13 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:38
   @ Description: Ventes de la vendeuse : en cours, à venir, passées, et ses semaines types.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 14:08
 -->
 <script setup lang="ts">
 import { UiButton, UiCard, UiEmpty, UiPill } from '@repas/ui'
-import { CalendarDays } from '@lucide/vue'
+import { CalendarDays, CalendarPlus, History, Repeat } from '@lucide/vue'
 
 definePageMeta({ middleware: 'connecte', layout: 'seller' })
 const { sales, plans } = useSales()
@@ -16,27 +19,20 @@ const past = computed(() => all.value.filter((sale) => ['done', 'cancelled'].inc
 </script>
 
 <template>
-  <PageTitle title="Mes ventes" />
+  <PageTitle title="Mes ventes"><template #action><UiButton href="/ma-boutique/ventes/nouvelle"><CalendarPlus :size="20" aria-hidden="true" />Nouvelle vente</UiButton></template></PageTitle>
   <QueryState :pending="sales.isPending.value" :error="sales.error.value" @retry="sales.refetch()">
     <UiEmpty v-if="!all.length && !plans.data.value?.data.length" title="Pas encore de vente" text="Réglez votre semaine une seule fois. Elle se répète toute seule." :icon="CalendarDays" />
-    <ul v-if="current.length" class="grid gap-3">
-      <li v-for="sale in current" :key="sale.id">
-        <UiCard :href="`/ma-boutique/ventes/${sale.id}`" class="grid gap-1">
-          <span class="flex items-start justify-between gap-3"><b>{{ sale.dishes.map((dish) => dish.name).join(', ') }}</b><UiPill :tone="SALE_STATES[sale.status].tone">{{ SALE_STATES[sale.status].label }}</UiPill></span>
-          <span v-if="sale.status === 'ready'">Ouvre {{ sayMoment(sale.opens_at) }}</span>
-          <span v-else>Commandes jusqu’à {{ sayMoment(sale.closes_at) }}</span>
-          <span class="text-help text-soft">{{ counted(sale.dishes.reduce((sum, dish) => sum + dish.taken_quantity, 0)) }} sur {{ sale.dishes.reduce((sum, dish) => sum + dish.max_quantity, 0) }}</span>
-        </UiCard>
-      </li>
-    </ul>
-    <UiButton href="/ma-boutique/ventes/nouvelle" block>Nouvelle vente</UiButton>
-    <section v-if="plans.data.value?.data.length" class="grid gap-3">
-      <h2 class="text-sub font-bold">Mes semaines</h2>
-      <UiCard v-for="plan in plans.data.value.data" :key="plan.id" :href="`/ma-boutique/ventes/semaine/${plan.id}`" class="flex items-center justify-between gap-3"><b>{{ plan.name }}</b><UiPill :tone="plan.status === 'active' ? 'ok' : 'wait'">{{ plan.status === 'active' ? 'Chaque semaine' : 'En pause' }}</UiPill></UiCard>
-    </section>
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-6" :class="Boolean(plans.data.value?.data.length) && 'xl:grid-cols-[minmax(0,1fr)_20rem]'">
+      <ul v-if="current.length" aria-label="Ventes en cours" class="grid gap-3 lg:grid-cols-2 lg:gap-4"><li v-for="sale in current" :key="sale.id"><ShopSaleCard :sale /></li></ul>
+      <p v-else-if="all.length || plans.data.value?.data.length" class="text-soft">Aucune vente en cours.</p>
+      <section v-if="plans.data.value?.data.length" class="grid gap-3">
+        <IconTitle :icon="Repeat">Mes semaines</IconTitle>
+        <UiCard v-for="plan in plans.data.value.data" :key="plan.id" :href="`/ma-boutique/ventes/semaine/${plan.id}`" class="hover:border-link"><span class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><b>{{ plan.name }}</b><UiPill :tone="plan.status === 'active' ? 'ok' : 'wait'">{{ plan.status === 'active' ? 'Chaque semaine' : 'En pause' }}</UiPill></span></UiCard>
+      </section>
+    </div>
     <details v-if="past.length">
-      <summary class="min-h-12 cursor-pointer content-center font-semibold text-link">Ventes passées</summary>
-      <ul class="grid gap-3"><li v-for="sale in past" :key="sale.id"><UiCard :href="`/ma-boutique/ventes/${sale.id}`" class="flex justify-between gap-3"><span>{{ sayDay(sale.closes_at) }}</span><UiPill :tone="SALE_STATES[sale.status].tone">{{ SALE_STATES[sale.status].label }}</UiPill></UiCard></li></ul>
+      <summary class="min-h-12 cursor-pointer content-center font-semibold text-link"><History :size="20" class="mr-2 inline" aria-hidden="true" />Ventes passées ({{ past.length }})</summary>
+      <ul class="grid gap-3 lg:grid-cols-2 xl:grid-cols-3"><li v-for="sale in past" :key="sale.id"><UiCard :href="`/ma-boutique/ventes/${sale.id}`" class="hover:border-link"><span class="flex items-center justify-between gap-3"><span>{{ capital(sayDay(sale.closes_at)) }}</span><UiPill :tone="SALE_STATES[sale.status].tone">{{ SALE_STATES[sale.status].label }}</UiPill></span></UiCard></li></ul>
     </details>
   </QueryState>
 </template>

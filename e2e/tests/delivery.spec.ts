@@ -5,7 +5,7 @@
  * @ Description: Cuisiner puis livrer : la vendeuse prépare, le livreur trouve un client avec GPS et un autre sans, malgré une coupure.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 01:39
+ * @ Modified time: Mercredi 30 Décembre 2026 14:08
  */
 
 import AxeBuilder from '@axe-core/playwright'
@@ -62,7 +62,7 @@ test('cuisine, confie et livre, malgré une coupure', async ({ page, request, br
   await page.getByRole('link', { name: 'Retour' }).click()
 
   // Retrait sur place : mauvais code, puis le bon
-  await page.getByRole('button', { name: /^Remettre \(3\)/ }).click()
+  await page.getByText(/^Remettre \(3\)/).filter({ visible: true }).click()
   await sound(page, 'remettre')
   await page.getByText('Sèna').locator('xpath=ancestor::*[.//button][1]').getByRole('button', { name: 'Remettre' }).click()
   await page.getByLabel('Code du client').fill(pickup.code === '1111' ? '2222' : '1111')

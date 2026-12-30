@@ -5,12 +5,12 @@
   @ Description: Une commande côté vendeuse : le client, ses plats, et la remise.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 00:14
+  @ Modified time: Mercredi 30 Décembre 2026 14:08
 -->
 <script setup lang="ts">
 import { myShopOrdersAct, useAction } from '@repas/contracts'
 import { UiButton, UiCard, UiCodeInput, UiDialog, UiNotice, UiPill, readablePhone } from '@repas/ui'
-import { Phone } from '@lucide/vue'
+import { Check, HandHeart, MapPin, Phone, ReceiptText } from '@lucide/vue'
 
 const props = defineProps<{ order: ShopOrder; courier?: string }>()
 const emit = defineEmits<{ changed: [] }>()
@@ -30,18 +30,18 @@ async function check(typed: string): Promise<void> {
 </script>
 
 <template>
-  <UiCard class="grid gap-2">
+  <UiCard class="grid gap-2 lg:p-5">
     <div class="flex items-start justify-between gap-3"><b>{{ order.name }}</b><UiPill :state="order.status" /></div>
     <ul><li v-for="(item, i) in order.items" :key="i"><b>{{ item.quantity }} {{ item.name }}</b><span v-if="item.options.length" class="text-soft">, {{ item.options.join(', ') }}</span></li></ul>
-    <p v-if="order.place" class="text-soft">{{ order.place.description }}{{ order.place.landmark ? `, près de ${order.place.landmark}` : '' }}</p>
-    <p class="text-help text-soft">{{ order.reference }}{{ courier ? `, avec ${courier}` : '' }}</p>
+    <IconLine v-if="order.place" :icon="MapPin">{{ order.place.description }}{{ order.place.landmark ? `, près de ${order.place.landmark}` : '' }}</IconLine>
+    <IconLine :icon="ReceiptText" class="text-soft">{{ order.reference }}{{ courier ? `, avec ${courier}` : '' }}</IconLine>
     <UiNotice v-if="order.problem" tone="error">{{ PROBLEMS[order.problem] }} Appelez le client, ou confiez la commande à une autre personne.</UiNotice>
     <UiNotice v-if="order.call_requested" tone="wait">Ce client demande que vous l’appeliez. <button type="button" class="min-h-12 font-semibold underline" @click="act.run('called')">C’est fait</button></UiNotice>
     <UiNotice v-if="order.date_pending" tone="wait">Ce client n’a pas encore accepté la nouvelle date. Ne cuisinez pas pour lui.</UiNotice>
     <div v-if="isRunning(order)" class="flex flex-wrap gap-2">
       <UiButton v-if="order.phone" variant="secondary" :href="`tel:${order.phone}`" :label="`Appeler ${order.name}, ${readablePhone(order.phone)}`"><Phone :size="20" aria-hidden="true" />Appeler</UiButton>
-      <UiButton v-if="order.mode === 'pickup' && order.status !== 'ready_for_pickup'" variant="secondary" :pending="act.pending.value" @click="act.run('ready')">Prête</UiButton>
-      <UiButton v-if="!order.date_pending" @click="handing = true">Remettre</UiButton>
+      <UiButton v-if="order.mode === 'pickup' && order.status !== 'ready_for_pickup'" variant="secondary" :pending="act.pending.value" @click="act.run('ready')"><Check :size="20" aria-hidden="true" />Prête</UiButton>
+      <UiButton v-if="!order.date_pending" @click="handing = true"><HandHeart :size="20" aria-hidden="true" />Remettre</UiButton>
       <ShopCancelOrder :order-id="order.id" :name="order.name" @changed="emit('changed')" />
     </div>
     <UiNotice v-if="act.message.value && !handing" tone="error">{{ act.message.value }}</UiNotice>
