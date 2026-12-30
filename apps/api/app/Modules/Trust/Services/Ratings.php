@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 23:53
  *
  * @ Description: Avis : note d'une boutique, avis visibles, dépôt et réponse.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 10:25
  */
 
 declare(strict_types=1);
@@ -55,9 +61,19 @@ final class Ratings
     /** @return array{average: float, count: int}|null note d'une boutique ; vide sans avis */
     public function summary(string $shopId): ?array
     {
-        $row = DB::table('ratings')->where('shop_id', $shopId)->where('is_hidden', false)->selectRaw('count(*) as count, avg(score) as average')->first();
+        return $this->summaries([$shopId])[$shopId] ?? null;
+    }
 
-        return (int) $row?->count === 0 ? null : ['average' => round((float) $row?->average, 1), 'count' => (int) $row?->count];
+    /**
+     * Notes de plusieurs boutiques, en une seule lecture. Une boutique sans avis n'y est pas.
+     *
+     * @param  list<string>  $shopIds
+     * @return array<string, array{average: float, count: int}>
+     */
+    public function summaries(array $shopIds): array
+    {
+        return DB::table('ratings')->whereIn('shop_id', $shopIds)->where('is_hidden', false)->groupBy('shop_id')->selectRaw('shop_id, count(*) as count, avg(score) as average')->get()
+            ->mapWithKeys(static fn (\stdClass $row): array => [(string) $row->shop_id => ['average' => round((float) $row->average, 1), 'count' => (int) $row->count]])->all();
     }
 
     /** @return list<array{id: string, score: int, name: string, comment: string|null, reply: string|null, at: string}> derniers avis visibles */

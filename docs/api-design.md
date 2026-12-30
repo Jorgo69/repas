@@ -35,6 +35,7 @@ Demander la commande d'un autre répond « introuvable », pas « interdit » : 
 |---|---|
 | `GET /config` | nom de l'application, villes, frais |
 | `POST /search` | « Cette semaine » : plat, jour, ville, position facultative |
+| `GET /showcase` | Accueil : catégories et vendeuses qui prennent des commandes, par ville |
 | `GET /shops/{slug}` · `GET /sales/{slug}` | boutique · vente, avec ce qu'il reste |
 | `GET /landmarks?q=` | repères connus |
 | `GET /config` · `GET /categories` | villes ouvertes et règles affichées · catégories |

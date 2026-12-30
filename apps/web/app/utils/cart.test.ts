@@ -5,11 +5,11 @@
  * @ Description: Panier : prix, choix manquant, regroupement, frais.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 08:43
+ * @ Modified time: Mercredi 30 Décembre 2026 10:25
  */
 
 import { expect, it } from 'vitest'
-import { addItem, chosenOptions, countDishes, missingGroup, parseBasket, paymentFee, unitPrice, type CartDish } from './cart'
+import { addItem, chosenOptions, countDishes, dishLink, missingGroup, parseBasket, paymentFee, unitPrice, type CartDish } from './cart'
 
 const dish: CartDish = {
   id: 'd', name: 'Atassi', price: 2000, left: 5, max_per_customer: null,
@@ -34,6 +34,10 @@ it('relit un panier gardé et ignore ce qui n’en est pas un', () => {
   const item = { sale_dish_id: 'd', quantity: 2, option_ids: ['a'] }
   expect(parseBasket(JSON.stringify([item, { quantity: 3 }, null, { ...item, quantity: 0 }]))).toEqual([item])
   for (const text of [null, '', '{}', 'abîmé']) expect(parseBasket(text)).toEqual([])
+})
+
+it('mène droit au plat', () => {
+  expect(dishLink('essai-1', 'abc')).toBe('/vente/essai-1?plat=abc')
 })
 
 it('compte les plats de toutes les vendeuses', () => {

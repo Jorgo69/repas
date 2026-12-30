@@ -81,3 +81,6 @@
 | 2026-12-30 | 13 | Ville choisie | retenue dans un cookie du site, un an | l'accueil arrive déjà trié, sans demander à nouveau |
 | 2026-12-30 | 13 | Bouton quand un choix manque | « Choisissez : Gari », avec le nom écrit par la vendeuse | « votre » ne va pas avec tous les noms, comme « Avec » ou « À retirer » |
 | 2026-12-30 | 13 | Titre de la page d'une vente | le nom de la boutique | la liste des plats en titre prenait quatre lignes sur téléphone ; elle reste dans l'aperçu WhatsApp |
+| 2026-12-30 | 13 | « Bientôt fermé » | moins de 24 heures avant la fin des commandes | assez court pour décider, assez long pour être vu |
+| 2026-12-30 | 13 | « Vendeuses bien notées » | 4 sur 5 ou plus, s'il y en a au moins trois ; sinon « Les vendeuses » | au lancement, personne n'a encore d'avis |
+| 2026-12-30 | 13 | Ordre des vendeuses | la note est pondérée par le nombre d'avis | un seul 5 sur 5 ne passe pas devant quarante bons avis |

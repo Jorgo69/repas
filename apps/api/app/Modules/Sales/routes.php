@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:32
  *
  * @ Description: Adresses des ventes.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 10:25
  */
 
 declare(strict_types=1);
@@ -19,6 +25,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('throttle:public')->controller(PublicSaleController::class)->group(function (): void {
     Route::post('search', 'search')->name('search');
+    Route::get('showcase', 'showcase')->name('showcase');
     Route::get('sales/{slug}', 'show')->name('sales.show');
     Route::get('sales/{slug}/image/{format}', 'image')->whereIn('format', ['status', 'link'])->name('sales.image');
     Route::get('shops/{slug}', 'shop')->name('shops.show');

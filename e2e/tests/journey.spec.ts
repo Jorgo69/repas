@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mercredi 30 Décembre 2026 00:58
  * @ Description: Le parcours entier sur un petit écran : du compte de la vendeuse à son argent versé, uniquement par les écrans.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 10:25
  */
 import { expect, test } from '@playwright/test'
 import { draw } from './drawing.ts'
@@ -71,7 +74,8 @@ test('du compte de la vendeuse à son argent versé', async ({ page, request, br
   const guest = await (await browser.newContext({ ...test.info().project.use })).newPage()
   await guest.goto(`/?q=${encodeURIComponent(shop)}`)
   await guest.getByRole('link', { name: /Atassi/ }).first().click()
-  await guest.getByRole('button', { name: 'Choisir Atassi' }).click()
+  // Le plat touché s'ouvre tout seul
+  await expect(guest.getByRole('dialog', { name: 'Atassi' })).toBeVisible()
   await guest.getByRole('radio').or(guest.getByRole('checkbox')).first().check()
   await guest.getByRole('button', { name: /^Ajouter/ }).click()
   await guest.getByRole('link', { name: /^Commander/ }).click()
