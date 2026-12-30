@@ -5,12 +5,12 @@
   @ Description: Commander sans compte : jour, lieu, coordonnées, total, puis paiement.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 15:08
+  @ Modified time: Mercredi 30 Décembre 2026 15:24
 -->
 <script setup lang="ts">
 import { ordersStore, trackingPaymentsStore, useAction, useConfig } from '@repas/contracts'
 import { UiButton, UiChoice, UiEmpty, UiInput, UiNotice, UiPhoneInput, UiSegmented, hideToast, money } from '@repas/ui'
-import { CalendarDays, CircleUser, FileText, Lock, ReceiptText, ShoppingBasket, Store, Truck } from '@lucide/vue'
+import { CalendarDays, CircleUser, FileText, ReceiptText, ShoppingBasket, Store, Truck, Wallet } from '@lucide/vue'
 import type { OrderPlace } from '~/components/order/DeliveryPlace.vue'
 
 definePageMeta({ wide: true })
@@ -127,7 +127,7 @@ async function send(): Promise<void> {
         <div class="sticky bottom-0 z-10 -mx-4 grid gap-2 border-t border-line bg-page px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:mx-0 lg:px-5">
           <UiNotice v-if="needs.summary.value" tone="error">{{ needs.summary.value }}</UiNotice>
           <UiNotice v-else-if="order.message.value" tone="error">{{ order.message.value }}</UiNotice>
-          <UiButton type="submit" block :pending="order.pending.value"><Lock :size="20" aria-hidden="true" />{{ toPay === null ? 'Payer' : `Payer ${money(toPay)}` }}</UiButton>
+          <UiButton type="submit" block :pending="order.pending.value"><Wallet :size="20" aria-hidden="true" />{{ toPay === null ? 'Payer' : `Payer ${money(toPay)}` }}</UiButton>
         </div>
       </aside>
     </form>
