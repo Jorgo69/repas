@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mercredi 30 Décembre 2026 00:14
+ * @ Modified time: Mercredi 30 Décembre 2026 10:25
  */
 
 declare(strict_types=1);
@@ -24,6 +24,7 @@ use App\Modules\Places\Models\Landmark;
 use App\Modules\Places\Services\Distance;
 use App\Modules\Sales\Models\Sale;
 use App\Modules\Sales\Queries\SearchDishes;
+use App\Modules\Sales\Queries\ShowcaseOf;
 use App\Modules\Sales\Services\SaleView;
 use App\Modules\Sales\Services\ShareImage;
 use App\Modules\Shops\Enums\ShopStatus;
@@ -52,6 +53,18 @@ final class PublicSaleController
         $near = isset($data['latitude']) ? [(float) $data['latitude'], (float) $data['longitude']] : null;
 
         return new JsonResponse($queries->dispatch(new SearchDishes(trim($data['q'] ?? ''), $data['day'] ?? null, $data['city_id'] ?? null, $data['category_id'] ?? null, $near)));
+    }
+
+    /**
+     * Vitrine de l'accueil : catégories et vendeuses qui prennent des commandes en ce moment.
+     *
+     * @response array{categories: list<array{id: string, name: string, photo: array{small: string, medium: string|null, large: string|null}|null}>, shops: list<array{name: string, slug: string, city: string, photo: array{small: string, medium: string|null, large: string|null}|null, rating: array{average: float, count: int}|null, dishes: int, closes_at: string}>}
+     */
+    public function showcase(Request $request, QueryBus $queries): JsonResponse
+    {
+        $data = $request->validate(['city_id' => 'nullable|uuid']);
+
+        return new JsonResponse($queries->dispatch(new ShowcaseOf($data['city_id'] ?? null)));
     }
 
     /**

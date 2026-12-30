@@ -5,7 +5,7 @@
  * @ Description: Panier : prix d'un plat composé, choix qui manque, frais de paiement. Le total vrai est recalculé par l'API.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 08:43
+ * @ Modified time: Mercredi 30 Décembre 2026 10:25
  */
 
 export interface CartOption { id: string; name: string; extra_price: number; sold_out?: boolean }
@@ -29,6 +29,11 @@ export function parseBasket(text: string | null): CartItem[] {
 /** Nombre de plats, toutes vendeuses confondues. */
 export function countDishes(baskets: Baskets): number {
   return Object.values(baskets).flat().reduce((sum, item) => sum + item.quantity, 0)
+}
+
+/** Lien qui ouvre la vente sur ce plat : on ne le cherche pas une deuxième fois. */
+export function dishLink(slug: string, saleDishId: string): string {
+  return `/vente/${slug}?plat=${saleDishId}`
 }
 
 /** Options choisies d'un plat, dans l'ordre de la vendeuse. */

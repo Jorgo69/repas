@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:34
  *
  * @ Description: Ventes : semaine type, horloge, pages publiques, recherche, image à partager.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 10:25
  */
 
 declare(strict_types=1);
@@ -16,6 +22,7 @@ use App\Modules\Catalog\Models\Category;
 use App\Modules\Catalog\Models\Dish;
 use App\Modules\Content\Enums\FilePurpose;
 use App\Modules\Content\Services\Photos;
+use App\Modules\Identity\Models\User;
 use App\Modules\Places\Models\City;
 use App\Modules\Places\Models\Landmark;
 use App\Modules\Sales\Models\Sale;
@@ -23,9 +30,12 @@ use App\Modules\Sales\Models\SaleDish;
 use App\Modules\Sales\Models\WeeklyPlan;
 use App\Modules\Sales\Services\SaleClock;
 use App\Modules\Shops\Models\Shop;
+use App\Modules\Trust\Models\Rating;
+use Database\Seeders\DemoReviews;
 use Database\Seeders\StartSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Jcupitt\Vips\Image;
 
 beforeEach(function (): void {
@@ -218,6 +228,43 @@ it('range les plats de la semaine par jour et trouve malgré les accents', funct
     $this->shop->update(['is_hidden' => true]);
     $this->postJson('/v1/search')->assertJsonPath('days', []);
     $this->getJson('/v1/shops/chez-afi')->assertNotFound();
+});
+
+it('montre en vitrine les catégories et les vendeuses qui prennent des commandes', function (): void {
+    $this->postJson('/v1/my-shop/weekly-plans', $this->plan);
+    $this->getJson('/v1/showcase')->assertOk()->assertExactJson(['categories' => [], 'shops' => []]);
+    ($this->tick)();
+    $page = $this->getJson('/v1/showcase')->assertOk()->assertJsonCount(1, 'categories')->assertJsonPath('categories.0.name', $this->dish->category->name)
+        ->assertJsonPath('shops.0.slug', 'chez-afi')->assertJsonPath('shops.0.rating', null)->assertJsonPath('shops.0.dishes', 1)->assertJsonPath('shops.0.closes_at', '2027-01-08T17:00:00Z')->assertJsonMissing(['place_description' => 'Portail bleu']);
+    // Sans photo de boutique, celle du plat
+    expect($page->json('shops.0.photo'))->toBe($page->json('categories.0.photo'))->not->toBeNull();
+    // La catégorie mène bien à ses plats
+    $this->postJson('/v1/search', ['category_id' => $page->json('categories.0.id')])->assertJsonPath('exact', true);
+    $this->getJson('/v1/showcase?city_id='.City::query()->where('name', 'Abomey-Calavi')->value('id'))->assertJsonPath('shops', []);
+    $this->getJson('/v1/showcase?city_id=x')->assertUnprocessable();
+    $this->travelTo('2027-01-08 17:00:00');
+    $this->getJson('/v1/showcase')->assertJsonPath('categories', []);
+});
+
+it('place les vendeuses les mieux notées d’abord, sans se laisser tromper par un seul avis', function (): void {
+    $this->postJson('/v1/my-shop/weekly-plans', $this->plan);
+    ($this->tick)();
+    $sale = Sale::query()->where('status', 'open')->sole();
+    $copy = function (string $name) use ($sale): Shop {
+        $shop = Shop::query()->create([...$this->shop->only(['city_id', 'place_description', 'landmark_id']), 'user_id' => User::query()->create(['name' => $name, 'phone' => '+22901'.random_int(10_000_000, 99_999_999), 'status' => 'active'])->id, 'name' => $name, 'slug' => Str::slug($name), 'status' => 'approved']);
+        $dish = Dish::query()->create([...$this->dish->only(['category_id', 'name', 'price', 'photo_file_id']), 'status' => 'active', 'shop_id' => $shop->id]);
+        $new = Sale::query()->create([...$sale->only(['opens_at', 'opened_at', 'closes_at', 'allows_pickup', 'allows_delivery']), 'status' => 'open', 'shop_id' => $shop->id, 'slug' => $shop->slug.'-1']);
+        $new->slots()->create(['starts_at' => '2027-01-09 11:00:00', 'ends_at' => '2027-01-09 14:00:00']);
+        $new->dishes()->create(['dish_id' => $dish->id, 'price' => 1500, 'max_quantity' => 5, 'position' => 0]);
+
+        return $shop;
+    };
+    $copy('Sans avis');
+    $single = $copy('Un seul avis');
+    DemoReviews::of($this->shop);
+    // Un de ses avis passe à l'autre : 5 sur 5 pour un seul avis, contre 4,7 pour trois
+    Rating::query()->where('score', 5)->firstOrFail()->update(['shop_id' => $single->id]);
+    $this->getJson('/v1/showcase')->assertJsonPath('shops.*.name', ['Chez Afi', 'Un seul avis', 'Sans avis']);
 });
 
 it('donne le prix de livraison sans situer la boutique', function (): void {

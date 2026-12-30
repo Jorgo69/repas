@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mercredi 30 Décembre 2026 07:57
+ * @ Modified time: Mercredi 30 Décembre 2026 10:25
  */
 
 declare(strict_types=1);
@@ -46,6 +46,18 @@ final class DemoSeeder extends Seeder
         'Cuisine Sika' => ['Igname pilée, sauce arachide' => [2000, 'igname-pilee-arachide'], 'Wokoli, sauce arachide' => [1500, 'wokoli-arachide'], 'Igname pilée, sauce tchayo' => [2200, 'igname-pilee-tchayo'], 'Atassi' => [1000, 'atassi'], 'Aloko' => [600, 'aloko'], 'Jus de bissap' => [300, 'jus-de-bissap']],
     ];
 
+    /** Catégorie de chaque photo de plat, pour que l'accueil montre une vraie vitrine. */
+    private const array KINDS = [
+        'Atassi et riz' => ['atassi', 'riz-au-gras', 'atassi-poisson', 'riz-legumes'],
+        'Pâtes et akassa' => ['akassa-poisson', 'pate-poisson', 'pate-noire', 'pate-legumes', 'igname-pilee', 'igname-pilee-arachide', 'igname-pilee-tchayo', 'piron-poisson', 'wokoli-arachide', 'ablo-poisson'],
+        'Haricots et beignets' => ['haricots', 'abobo', 'aloko', 'frites', 'igname-frite'],
+        'Grillades' => ['aloko-poisson'],
+        'Sauces' => ['poulet-sauce-tomate'],
+        'Petit déjeuner' => ['bouillie-beignets'],
+        'Boissons' => ['jus-de-bissap', 'jus-d-ananas'],
+        'Salades' => ['salade-composee'],
+    ];
+
     /** Jours de livraison de chaque vendeuse, comptés depuis aujourd'hui : toutes ne livrent pas les mêmes jours. */
     private const array DAYS = [[3, 4], [3, 5], [4, 5], [3, 6], [4, 6]];
 
@@ -56,7 +68,12 @@ final class DemoSeeder extends Seeder
     {
         $city = City::query()->where('name', 'Cotonou')->sole();
         $landmark = Landmark::query()->where('name', 'Place de l’Étoile Rouge')->sole();
-        $category = Category::query()->orderBy('position')->firstOrFail();
+        Category::query()->firstOrCreate(['name' => 'Salades'], ['position' => 8, 'status' => 'active']);
+        $names = Category::query()->pluck('id', 'name');
+        $categories = [];
+        foreach (self::KINDS as $kind => $photos) {
+            $categories += array_fill_keys($photos, $names[$kind]);
+        }
         $number = 0;
         foreach (self::SHOPS as $name => $dishes) {
             $number++;
@@ -64,13 +81,15 @@ final class DemoSeeder extends Seeder
             $shop = Shop::query()->create(['user_id' => $user->id, 'name' => $name, 'slug' => Str::slug($name), 'city_id' => $city->id, 'place_description' => 'Portail bleu, en face de la pharmacie', 'landmark_id' => $landmark->id, 'status' => 'approved']);
             PayoutAccount::query()->create(['shop_id' => $shop->id, 'network' => 'mtn', 'phone_encrypted' => '+22901610000'.str_pad((string) $number, 2, '0', STR_PAD_LEFT), 'phone_last4' => str_pad((string) $number, 4, '0', STR_PAD_LEFT), 'holder_name' => 'Vendeuse d’essai', 'usable_from' => now()->subHour(), 'is_default' => true]);
             // Une vente ouverte, livrée deux jours, de 12 h à 15 h au Bénin
-            $sale = Sale::query()->create(['shop_id' => $shop->id, 'slug' => "essai-{$number}", 'opens_at' => now()->subHour(), 'opened_at' => now()->subHour(), 'closes_at' => now()->addDays(2)->setTime(17, 0), 'allows_pickup' => true, 'allows_delivery' => true, 'status' => 'open']);
+            $sale = Sale::query()->create(['shop_id' => $shop->id, 'slug' => "essai-{$number}", 'opens_at' => now()->subHour(), 'opened_at' => now()->subHour(), // La dernière ferme demain matin : l'accueil doit savoir dire « Bientôt fermé »
+                'closes_at' => $number === 5 ? now()->addHours(20)->startOfHour() : now()->addDays(2)->setTime(17, 0), 'allows_pickup' => true, 'allows_delivery' => true, 'status' => 'open']);
             foreach (self::DAYS[$number - 1] as $days) {
                 $sale->slots()->create(['starts_at' => now()->addDays($days)->setTime(11, 0), 'ends_at' => now()->addDays($days)->setTime(14, 0)]);
             }
             foreach (array_keys($dishes) as $position => $dish) {
-                $this->dish($shop, $sale, $category, $dish, $dishes[$dish], $position);
+                $this->dish($shop, $sale, $categories[$dishes[$dish][1]], $dish, $dishes[$dish], $position);
             }
+            DemoReviews::of($shop);
         }
     }
 
@@ -79,10 +98,10 @@ final class DemoSeeder extends Seeder
      *
      * @param  array{int, string}  $offer  prix et photo
      */
-    private function dish(Shop $shop, Sale $sale, Category $category, string $name, array $offer, int $position): void
+    private function dish(Shop $shop, Sale $sale, string $categoryId, string $name, array $offer, int $position): void
     {
         [$price, $photo] = $offer;
-        $dish = Dish::query()->create(['shop_id' => $shop->id, 'category_id' => $category->id, 'name' => $name, 'price' => $price, 'status' => 'active', 'photo_file_id' => $this->photo($photo, $shop->user_id)]);
+        $dish = Dish::query()->create(['shop_id' => $shop->id, 'category_id' => $categoryId, 'name' => $name, 'price' => $price, 'status' => 'active', 'photo_file_id' => $this->photo($photo, $shop->user_id)]);
         $rank = 0;
         foreach (DemoChoices::of($shop->name, $name) as $title => [$min, $max, $options]) {
             $group = $dish->groups()->create(['name' => $title, 'min_choices' => $min, 'max_choices' => $max, 'position' => $rank++, 'is_archived' => false]);

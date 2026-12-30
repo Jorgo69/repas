@@ -2197,6 +2197,70 @@ export type Search429 = {
   message: string;
 };
 
+export type ShowcaseParams = {
+  /** @nullable */
+  city_id?: string | null;
+};
+
+/**
+ * @nullable
+ */
+export type Showcase200CategoriesItemPhoto = {
+  small: string;
+  /** @nullable */
+  medium: string | null;
+  /** @nullable */
+  large: string | null;
+} | null;
+
+export type Showcase200CategoriesItem = {
+  id: string;
+  name: string;
+  /** @nullable */
+  photo: Showcase200CategoriesItemPhoto;
+};
+
+/**
+ * @nullable
+ */
+export type Showcase200ShopsItemPhoto = {
+  small: string;
+  /** @nullable */
+  medium: string | null;
+  /** @nullable */
+  large: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type Showcase200ShopsItemRating = {
+  average: number;
+  count: number;
+} | null;
+
+export type Showcase200ShopsItem = {
+  name: string;
+  slug: string;
+  city: string;
+  /** @nullable */
+  photo: Showcase200ShopsItemPhoto;
+  /** @nullable */
+  rating: Showcase200ShopsItemRating;
+  dishes: number;
+  closes_at: string;
+};
+
+export type Showcase200 = {
+  categories: Showcase200CategoriesItem[];
+  shops: Showcase200ShopsItem[];
+};
+
+export type Showcase429 = {
+  /** Error overview. */
+  message: string;
+};
+
 export type SalesShow200State = typeof SalesShow200State[keyof typeof SalesShow200State];
 
 

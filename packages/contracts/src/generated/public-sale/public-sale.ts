@@ -42,6 +42,9 @@ import type {
   SearchBody,
   ShopsShow200,
   ShopsShow429,
+  Showcase200,
+  Showcase429,
+  ShowcaseParams,
   ValidationExceptionResponse
 } from '../api.schemas.ts';
 
@@ -143,7 +146,90 @@ export const useSearch = <TError = ValidationExceptionResponse | Search429,
       > => {
       return useMutation(getSearchMutationOptions(options), queryClient);
     }
-    export const getSalesShowUrl = (slug: string,) => {
+    export const getShowcaseUrl = (params?: ShowcaseParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/showcase?${stringifiedParams}` : `/showcase`
+}
+
+/**
+ * @summary Vitrine de l'accueil : catégories et vendeuses qui prennent des commandes en ce moment
+ */
+export const showcase = async (params?: ShowcaseParams, options?: Parameters<typeof call>[1]): Promise<Showcase200> => {
+
+  return call<Showcase200>(getShowcaseUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getShowcaseQueryKey = (params?: MaybeRefOrGetter<ShowcaseParams>,) => {
+    const queryKey = [
+    'showcase', ...(params ? [params] : [])
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof showcase>>, ValidationExceptionResponse | Showcase429>;
+    }
+
+
+export const getShowcaseQueryOptions = <TData = Awaited<ReturnType<typeof showcase>>, TError = ValidationExceptionResponse | Showcase429>(params?: MaybeRefOrGetter<ShowcaseParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showcase>>, TError, TData>>, request?: SecondParameter<typeof call>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  getShowcaseQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof showcase>>> = ({ signal }) => showcase(toValue(params), { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof showcase>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showcase>>, TError> }
+}
+
+export type ShowcaseQueryResult = NonNullable<Awaited<ReturnType<typeof showcase>>>
+export type ShowcaseQueryError = ValidationExceptionResponse | Showcase429
+
+
+/** @summary Vitrine de l'accueil : catégories et vendeuses qui prennent des commandes en ce moment */
+export function useShowcase<TData = Awaited<ReturnType<typeof showcase>>, TError = ValidationExceptionResponse | Showcase429>(
+ params?: MaybeRefOrGetter<ShowcaseParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showcase>>, TError, TData>>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient
+ ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showcase>>, TError> } {
+
+  const queryOptions = getShowcaseQueryOptions(params,options)
+
+  const query = useQuery(queryOptions as UseQueryOptions<Awaited<ReturnType<typeof showcase>>, TError, TData>, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showcase>>, TError> };
+
+  query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, Awaited<ReturnType<typeof showcase>>, TError>;
+
+  return query;
+}
+
+
+
+
+
+
+export const getSalesShowUrl = (slug: string,) => {
 
 
 

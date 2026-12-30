@@ -5,7 +5,7 @@
  * @ Description: Parcours de la vendeuse : ouvrir sa boutique, composer un Atassi, être validée par l'équipe.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 07:57
+ * @ Modified time: Mercredi 30 Décembre 2026 10:25
  */
 
 import AxeBuilder from '@axe-core/playwright'
@@ -149,6 +149,7 @@ test('ouvre sa boutique, compose un Atassi, et l’équipe valide', async ({ pag
   await guest.getByRole('link', { name: /Atassi/ }).first().click()
   // Les cartes de l'accueil disent aussi « Commandez avant » : attendre d'abord la page de la vente
   await expect(guest).toHaveURL(/\/vente\//)
+  await guest.getByRole('dialog', { name: /Atassi/ }).getByRole('button', { name: 'Fermer' }).click()
   await expect(guest.getByText(/Commandez avant/)).toBeVisible()
   await sound(guest, 'page-vente')
   // L'aperçu du lien est dans la page dès le serveur

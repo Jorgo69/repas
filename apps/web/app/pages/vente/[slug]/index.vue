@@ -5,7 +5,7 @@
   @ Description: Page publique d'une vente : les plats, jusqu'à quand commander, quand recevoir.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 09:49
+  @ Modified time: Mercredi 30 Décembre 2026 10:25
 -->
 <script setup lang="ts">
 import { UiButton, UiNotice, money, showToast } from '@repas/ui'
@@ -32,6 +32,18 @@ function add(item: CartItem): void {
   composing.value = null
   showToast({ text: 'Ajouté au panier', actionLabel: 'Voir', action: () => { void navigateTo('/panier') } })
 }
+
+// Venu d'une carte de plat : ses choix s'ouvrent aussitôt, une seule fois
+const route = useRoute()
+onMounted(() => {
+  const stop = watch(sale, (now) => {
+    if (!now) return
+    void nextTick(() => stop())
+    const dish = now.state === 'open' ? now.dishes.find((one) => one.id === route.query.plat && one.left > 0) : null
+    if (dish) composing.value = dish
+    if (route.query.plat) void navigateTo({ query: { ...route.query, plat: undefined } }, { replace: true })
+  }, { immediate: true })
+})
 
 // Aperçu du lien dans WhatsApp
 useSeoMeta({
