@@ -3,18 +3,30 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mercredi 30 Décembre 2026 08:58
  * @ Description: Le panier : deux vendeuses, un compteur toujours visible, tout se change, rien ne se perd.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 09:49
  */
 import { expect, test, type Page } from '@playwright/test'
 
 /** Le lien « Panier » visible : en haut sur ordinateur, en bas sur téléphone. */
 const cart = (page: Page) => page.getByRole('link', { name: /^Panier/ }).filter({ visible: true })
 
-test('réunit les plats de deux vendeuses et les garde', async ({ page, context }) => {
+test('réunit les plats de deux vendeuses et les garde', async ({ page, context, isMobile }) => {
   await page.goto('/vente/essai-1', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Choisir Jus de bissap' }).click()
   await page.getByRole('button', { name: 'Plus : Combien ?' }).click()
   await page.getByRole('button', { name: /^Ajouter,/ }).click()
   await expect(cart(page)).toHaveText(/2/)
+  await expect(page.getByText('2 dans le panier')).toBeVisible()
+  // Ordinateur : le panier est à côté des plats et se change sur place
+  const side = page.getByRole('complementary', { name: 'Votre panier ici' })
+  if (isMobile) await expect(side).toBeHidden()
+  else {
+    await side.getByRole('button', { name: 'Plus : Quantité de Jus de bissap' }).click()
+    await expect(side.getByRole('link', { name: /^Commander, 900/ })).toBeVisible()
+    await side.getByRole('button', { name: 'Moins : Quantité de Jus de bissap' }).click()
+  }
   await page.goto('/vente/essai-2', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Choisir Jus d’ananas' }).click()
   await page.getByRole('button', { name: /^Ajouter,/ }).click()

@@ -79,3 +79,5 @@
 | 2026-12-30 | 12 | Choix des plats d'essai | différents pour chaque plat et chaque vendeuse, aucun pour certains | les mêmes partout faisaient croire que le site les imposait |
 | 2026-12-30 | 13 | Vente finie, plats encore au panier | ils en sortent seuls, avec un message | on ne laisse pas espérer un plat impossible |
 | 2026-12-30 | 13 | Ville choisie | retenue dans un cookie du site, un an | l'accueil arrive déjà trié, sans demander à nouveau |
+| 2026-12-30 | 13 | Bouton quand un choix manque | « Choisissez : Gari », avec le nom écrit par la vendeuse | « votre » ne va pas avec tous les noms, comme « Avec » ou « À retirer » |
+| 2026-12-30 | 13 | Titre de la page d'une vente | le nom de la boutique | la liste des plats en titre prenait quatre lignes sur téléphone ; elle reste dans l'aperçu WhatsApp |
