@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 22:52
+ * @ Modified time: Mercredi 30 Décembre 2026 01:39
  */
 
 declare(strict_types=1);
@@ -110,6 +110,14 @@ final class Photos
     public function refuse(StoredFile $file, string $reason): void
     {
         $file->update(['review_state' => ReviewState::Refused, 'refusal_reason' => $reason]);
+        $this->closed()->deleteDirectory('photos/'.$file->id);
+        $this->open()->deleteDirectory('photos/'.$file->id);
+    }
+
+    /** Efface une photo qui ne sert à rien, images et fiche. */
+    public function forget(StoredFile $file): void
+    {
+        $file->delete();
         $this->closed()->deleteDirectory('photos/'.$file->id);
         $this->open()->deleteDirectory('photos/'.$file->id);
     }

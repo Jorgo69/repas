@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 23:38
  * @ Description: L'argent sortant : la vendeuse demande, la finance prend, envoie, prouve, puis contrôle la caisse.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 01:39
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
@@ -14,6 +17,8 @@ test.setTimeout(120_000)
 
 /** Aucun défaut d'accessibilité, rien ne dépasse, et une image pour relire. */
 async function sound(page: Page, name: string): Promise<void> {
+  // Le titre arrive avec le contenu : avant, la page charge encore
+  await page.locator('h1').first().waitFor({ state: 'attached' })
   await page.waitForTimeout(400)
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map((one) => `${one.id} : ${one.nodes[0]?.html}`), name).toEqual([])

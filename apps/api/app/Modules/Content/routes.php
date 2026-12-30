@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:45
+ * @ Modified time: Mercredi 30 Décembre 2026 01:39
  */
 
 declare(strict_types=1);
@@ -24,7 +24,7 @@ use App\Modules\Content\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('reports', [ReportController::class, 'store'])->middleware('throttle:report')->name('reports.store');
-Route::get('private-files/{id}/{size}', [FileController::class, 'image'])->whereUuid('id')->whereIn('size', ['small', 'medium', 'large', 'private'])->middleware('signed:relative')->name('files.private');
+Route::get('private-files/{id}/{size}', [FileController::class, 'image'])->whereUuid('id')->whereIn('size', ['small', 'medium', 'large', 'private'])->middleware(['throttle:public', 'signed:relative'])->name('files.private');
 Route::middleware('auth:user')->group(function (): void {
     Route::post('files', [FileController::class, 'store'])->middleware('throttle:upload')->name('files.store');
     Route::get('files/{id}', [FileController::class, 'show'])->whereUuid('id')->name('files.show');

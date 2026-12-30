@@ -24,6 +24,7 @@ export * from './shop-change/shop-change.ts';
 export * from './shop-order/shop-order.ts';
 export * from './shop-trust/shop-trust.ts';
 export * from './simulated-payment/simulated-payment.ts';
+export * from './system/system.ts';
 export * from './team-catalog/team-catalog.ts';
 export * from './team-claim/team-claim.ts';
 export * from './team-order/team-order.ts';

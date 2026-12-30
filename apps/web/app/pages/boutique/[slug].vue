@@ -5,7 +5,7 @@
   @ Description: Page fixe d'une boutique, avec ses ventes ouvertes.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 00:30
+  @ Modified time: Mercredi 30 Décembre 2026 01:39
 -->
 <script setup lang="ts">
 import { useShopsShow } from '@repas/contracts'
@@ -13,7 +13,7 @@ import { UiCard, UiDishRow, UiNotice, UiPhoto } from '@repas/ui'
 
 const slug = String(useRoute().params.slug)
 const { data: shop, isPending, error, refetch, suspense } = useShopsShow(slug)
-onServerPrefetch(suspense)
+readOnServer({ suspense, error })
 useSeoMeta({ title: () => shop.value?.name ?? 'Boutique', description: () => (shop.value ? `Les plats de ${shop.value.name}, à ${shop.value.city}.` : ''), ogImage: () => shop.value?.photo?.medium ?? undefined })
 </script>
 

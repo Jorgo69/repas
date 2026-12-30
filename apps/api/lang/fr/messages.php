@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mercredi 30 Décembre 2026 00:30
+ * @ Modified time: Mercredi 30 Décembre 2026 01:39
  */
 
 declare(strict_types=1);
@@ -33,6 +33,7 @@ return [
     'sale_opened' => ['title' => ':shop ouvre sa vente', 'text' => 'Au menu : :dishes. Commandez avant :before.', 'action' => 'Voir les plats'],
     'dish_back' => ['title' => '« :dish » est de retour', 'text' => 'Une portion se libère chez :shop. Le premier qui paie l’obtient.', 'action' => 'Commander'],
     'order_to_pay' => ['title' => 'Votre commande chez :shop', 'text' => ':shop a noté votre commande : :summary. Total :amount F, à payer avant :before.', 'action' => 'Vérifier et payer'],
+    'system_alert' => ['title' => 'Panne : :label', 'text' => ':label a un problème. :detail', 'action' => 'Voir l’état'],
     'order_paid' => ['title' => 'Commande :reference payée', 'text' => 'Votre commande chez :shop est payée. Suivez-la ici : votre code de remise y est. Gardez ce lien pour vous.', 'action' => 'Suivre ma commande'],
     'order_new' => ['title' => 'Nouvelle commande payée', 'text' => 'On vous a commandé : :summary.', 'action' => 'Voir ma vente'],
     'order_on_the_way' => ['title' => 'Votre plat arrive', 'text' => 'Votre commande chez :shop est en route. Préparez votre code de remise.', 'action' => 'Voir mon code'],

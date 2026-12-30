@@ -128,6 +128,7 @@ Chaque minute, l'horloge ouvre, ferme, rappelle et libère ce qui est arrivé à
 ## 10. Sauvegardes et surveillance
 - Base sauvegardée en continu, hors du serveur et chiffrée. Objectif : perdre au plus 15 minutes, repartir en moins de 2 heures.
 - **Une restauration est essayée chaque mois** : une sauvegarde jamais essayée ne compte pas.
+- Module `Watch` : sauvegardes, ménage de nuit, état technique. Marche à suivre : [mise en ligne](mise-en-ligne.md).
 - Alertes à l'équipe : paiement non vérifié, écart de caisse, vente non ouverte, tâches en retard, sauvegarde ratée, disque presque plein.
 
 ## 11. Trois environnements

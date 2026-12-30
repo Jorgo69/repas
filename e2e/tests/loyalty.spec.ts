@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mercredi 30 Décembre 2026 00:22
  * @ Description: Fidélité jouée en entier : suivre, arrêter, attendre un plat, commande reçue en privé, recommander.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 01:39
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
@@ -13,6 +16,8 @@ const MAIL = process.env.MAIL_URL ?? 'http://localhost:57025'
 
 /** Aucun défaut d'accessibilité, rien ne dépasse, et une image pour relire. */
 async function sound(page: Page, name: string): Promise<void> {
+  // Le titre arrive avec le contenu : avant, la page charge encore
+  await page.locator('h1').first().waitFor({ state: 'attached' })
   await page.waitForTimeout(400)
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map((one) => `${one.id} : ${one.nodes[0]?.html}`), name).toEqual([])

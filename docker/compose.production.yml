@@ -1,0 +1,141 @@
+# @ Author: Ibra Le Jorgo
+# @ Create Time: Mercredi 30 Décembre 2026
+# @ Description: Mise en ligne avec Dokploy. Aucun port ouvert ici : Dokploy relie les adresses à « web », « admin » et « api ».
+#   Tous les réglages viennent de l'environnement ; la liste est dans docs/mise-en-ligne.md.
+name: repas-prod
+
+x-api: &api
+  image: repas-api:prod
+  build: { context: ../apps/api, dockerfile: ../../docker/api/Dockerfile, target: prod }
+  restart: unless-stopped
+  environment: &env
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_TIMEZONE: UTC
+    APP_LOCALE: fr
+    APP_FALLBACK_LOCALE: fr
+    APP_URL: ${APP_URL:?}
+    WEB_URL: ${WEB_URL:?}
+    ADMIN_URL: ${ADMIN_URL:?}
+    APP_NAME: ${APP_NAME:-Wadu}
+    APP_KEY: ${APP_KEY:?}
+    LOG_CHANNEL: stderr
+    LOG_LEVEL: warning
+    DB_CONNECTION: pgsql
+    DB_HOST: postgres
+    DB_PORT: 5432
+    DB_DATABASE: ${DB_DATABASE:-repas}
+    DB_USERNAME: repas
+    DB_PASSWORD: ${DB_PASSWORD:?}
+    REDIS_CLIENT: phpredis
+    REDIS_HOST: redis
+    CACHE_STORE: redis
+    QUEUE_CONNECTION: redis
+    SESSION_DRIVER: array
+    # Dokploy et le site sont devant : leurs adresses sont privées
+    TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    BACKUPS_ENABLED: ${BACKUPS_ENABLED:-true}
+    BACKUP_KEY: ${BACKUP_KEY:?}
+    MAIL_MAILER: ${MAIL_MAILER:-smtp}
+    MAIL_HOST: ${MAIL_HOST:?}
+    MAIL_PORT: ${MAIL_PORT:-587}
+    MAIL_USERNAME: ${MAIL_USERNAME:-}
+    MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?}
+    MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Wadu}
+    FEDAPAY_MODE: ${FEDAPAY_MODE:-live}
+    FEDAPAY_SECRET_KEY: ${FEDAPAY_SECRET_KEY:?}
+    FEDAPAY_PUBLIC_KEY: ${FEDAPAY_PUBLIC_KEY:-}
+    FEDAPAY_WEBHOOK_SECRET: ${FEDAPAY_WEBHOOK_SECRET:-}
+    FEDAPAY_FEES_ON_TOP: ${FEDAPAY_FEES_ON_TOP:-true}
+    # Sans R2, photos et sauvegardes restent sur ce serveur : une panne du disque emporterait tout
+    FILES_DRIVER: ${FILES_DRIVER:-s3}
+    BACKUP_DRIVER: ${BACKUP_DRIVER:-s3}
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-auto}
+    AWS_ENDPOINT: ${AWS_ENDPOINT:-}
+    AWS_BUCKET_PUBLIC: ${AWS_BUCKET_PUBLIC:-}
+    AWS_BUCKET_PRIVATE: ${AWS_BUCKET_PRIVATE:-}
+    AWS_BUCKET_BACKUPS: ${AWS_BUCKET_BACKUPS:-}
+    AWS_URL: ${AWS_URL:-}
+    PHP_OPCACHE_ENABLE: 1
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  volumes: ["fichiers:/var/www/html/storage/app"]
+
+services:
+  api:
+    <<: *api
+    environment:
+      <<: *env
+      # Au démarrage : met la base à jour et prépare les réglages
+      AUTORUN_ENABLED: "true"
+      AUTORUN_LARAVEL_MIGRATION: "true"
+      # Démarre vite et garde des processus prêts pour la pointe du vendredi
+      PHP_FPM_PM_CONTROL: dynamic
+      PHP_FPM_PM_MAX_CHILDREN: 30
+      PHP_FPM_PM_START_SERVERS: 6
+      PHP_FPM_PM_MIN_SPARE_SERVERS: 4
+      PHP_FPM_PM_MAX_SPARE_SERVERS: 10
+
+  horizon:
+    <<: *api
+    command: ["php", "artisan", "horizon"]
+    networks: [default, interne]
+    stop_grace_period: 60s
+    healthcheck: { test: ["CMD", "php", "artisan", "horizon:status"], interval: 30s, timeout: 10s, start_period: 20s }
+    depends_on: { api: { condition: service_healthy } }
+
+  scheduler:
+    <<: *api
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck: { disable: true }
+    depends_on: { api: { condition: service_healthy } }
+
+  # Lit les photos ; aucun accès à Internet
+  analyse:
+    image: repas-analyse:prod
+    build: { context: ../services/analyse }
+    restart: unless-stopped
+    mem_limit: 1536m
+    networks: [interne]
+
+  web:
+    image: repas-web:prod
+    build: { context: .., dockerfile: docker/web/Dockerfile }
+    restart: unless-stopped
+    environment:
+      NUXT_API_URL: http://api:8080
+      NUXT_PUBLIC_API_URL: ${APP_URL:?}
+      NUXT_PUBLIC_APP_NAME: ${APP_NAME:-Wadu}
+    depends_on: { api: { condition: service_healthy } }
+
+  admin:
+    image: repas-admin:prod
+    build: { context: .., dockerfile: docker/admin/Dockerfile, args: { VITE_API_URL: "${APP_URL:?}" } }
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17.11-bookworm
+    restart: unless-stopped
+    environment: { POSTGRES_DB: repas, POSTGRES_USER: repas, POSTGRES_PASSWORD: "${DB_PASSWORD:?}" }
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U repas -d repas"], interval: 5s, timeout: 3s, retries: 20 }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Les tâches en attente survivent à un redémarrage
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis:/data"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20 }
+
+networks:
+  interne: { internal: true }
+
+volumes:
+  postgres:
+  redis:
+  fichiers:

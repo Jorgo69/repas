@@ -842,6 +842,11 @@ export type MyShopWithdrawalsCancel200 = {
   saved: boolean;
 };
 
+export type FilesPrivate429 = {
+  /** Error overview. */
+  message: string;
+};
+
 export type FilesStoreBodyPurpose = typeof FilesStoreBodyPurpose[keyof typeof FilesStoreBodyPurpose];
 
 
@@ -2978,6 +2983,39 @@ export type SimulatedPaymentsStoreBody = {
 
 export type SimulatedPaymentsStore200 = {
   return_url: string;
+};
+
+export type SimulatedPaymentsStore429 = {
+  /** Error overview. */
+  message: string;
+};
+
+export type TeamSystemIndex200DataItem = {
+  key: string;
+  label: string;
+  is_ok: boolean;
+  detail: string;
+};
+
+export type TeamSystemIndex200 = {
+  data: TeamSystemIndex200DataItem[];
+};
+
+export type HealthSystem200Status = typeof HealthSystem200Status[keyof typeof HealthSystem200Status];
+
+
+export const HealthSystem200Status = {
+  ok: 'ok',
+  panne: 'panne',
+} as const;
+
+export type HealthSystem200 = {
+  status: HealthSystem200Status;
+};
+
+export type HealthSystem429 = {
+  /** Error overview. */
+  message: string;
 };
 
 export type TeamCategoriesIndex200DataItemStatus = typeof TeamCategoriesIndex200DataItemStatus[keyof typeof TeamCategoriesIndex200DataItemStatus];

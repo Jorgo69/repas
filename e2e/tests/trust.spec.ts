@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mercredi 30 Décembre 2026 00:03
  * @ Description: Imprévus joués en entier : annuler, se plaindre, trancher, noter, changer de date, demander de l'aide.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 01:39
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
@@ -14,6 +17,8 @@ test.setTimeout(180_000)
 
 /** Aucun défaut d'accessibilité, rien ne dépasse, et une image pour relire. */
 async function sound(page: Page, name: string): Promise<void> {
+  // Le titre arrive avec le contenu : avant, la page charge encore
+  await page.locator('h1').first().waitFor({ state: 'attached' })
   await page.waitForTimeout(400)
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map((one) => `${one.id} : ${one.nodes[0]?.html}`), name).toEqual([])
@@ -135,6 +140,7 @@ test('annule, se plaint, note, puis change de date', async ({ page, request, bro
   await shop.getByRole('button', { name: 'Demander à mes clients' }).click()
   await expect(shop.getByRole('dialog')).toBeHidden()
   await page.goto(`/suivi/${third.token}`)
+  await expect(page.getByText('La vendeuse propose une autre date')).toBeVisible()
   await sound(page, 'reponse-date')
   await page.getByRole('button', { name: 'Cette date me va' }).click()
   await expect(page.getByText('La vendeuse propose une autre date')).toBeHidden()

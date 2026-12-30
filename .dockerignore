@@ -1,0 +1,16 @@
+# Jamais dans une image : secrets, documents personnels, fichiers générés
+**/node_modules
+**/.nuxt
+**/.output
+**/dist
+**/.env
+**/.env.*
+.[a-z]*
+*.md
+prive
+docs
+maquettes
+e2e/test-results
+e2e/.sessions
+apps/api
+services

@@ -5,7 +5,7 @@
   @ Description: Page publique d'une vente : les plats, jusqu'à quand commander, quand recevoir.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 00:30
+  @ Modified time: Mercredi 30 Décembre 2026 01:39
 -->
 <script setup lang="ts">
 import { UiButton, UiCard, UiNotice, UiPhoto, UiPill, money } from '@repas/ui'
@@ -13,7 +13,7 @@ import { UiButton, UiCard, UiNotice, UiPhoto, UiPill, money } from '@repas/ui'
 const slug = String(useRoute().params.slug)
 const { sale, query: { isPending, error, refetch, suspense }, items, count, total } = useCart(slug)
 const composing = ref<CartDish | null>(null)
-onServerPrefetch(suspense)
+readOnServer({ suspense, error })
 const { public: { apiUrl } } = useRuntimeConfig()
 const names = computed(() => sale.value?.dishes.map((dish) => dish.name).join(', ') ?? 'Vente')
 const STATES = { paused: 'Les commandes sont arrêtées pour le moment.', closed: 'Les commandes sont fermées.', cancelled: 'Cette vente est annulée.' }
