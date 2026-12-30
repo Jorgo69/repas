@@ -5,7 +5,7 @@
   @ Description: Commander sans compte : jour, lieu, coordonnées, total, puis paiement.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 15:24
+  @ Modified time: Mercredi 30 Décembre 2026 16:11
 -->
 <script setup lang="ts">
 import { ordersStore, trackingPaymentsStore, useAction, useConfig } from '@repas/contracts'
@@ -18,6 +18,7 @@ const slug = String(useRoute().params.slug)
 useSeoMeta({ title: 'Ma commande', robots: 'noindex' })
 const { sale, query, lines, total, setQuantity, clear } = useCart(slug)
 const { data: config } = useConfig()
+const cityId = computed(() => config.value?.cities.find((one) => one.name === sale.value?.shop.city)?.id)
 // Nom et numéro servent d'une commande à l'autre ; le lieu aussi
 const { form } = useDraft('client', { name: '', phone: '', email: '', place: { description: '', landmark: null, position: null, for_other: false, receiver_name: '', receiver_phone: '' } as OrderPlace })
 // « Ajouté au panier » n'a plus de sens ici, et cacherait ce qui manque
@@ -100,7 +101,7 @@ async function send(): Promise<void> {
         </OrderFormStep>
         <OrderFormStep :icon="mode === 'delivery' ? Truck : Store" :title="mode === 'delivery' ? 'Livraison' : 'Retrait'" :done="hasPlace" :alarm="['place.description', 'place.landmark_id', 'receiver.name', 'receiver.phone'].some(say)">
           <UiSegmented v-if="sale.allows_delivery && sale.allows_pickup" v-model="mode" label="Comment ?" :options="[{ value: 'delivery', label: 'On me livre', icon: Truck }, { value: 'pickup', label: 'Je viens chercher', icon: Store }]" />
-          <OrderDeliveryPlace v-if="mode === 'delivery'" v-model="form.place" v-model:price="deliveryPrice" :sale-slug="slug" :field="say" :can-pickup="sale.allows_pickup" />
+          <OrderDeliveryPlace v-if="mode === 'delivery'" v-model="form.place" v-model:price="deliveryPrice" :sale-slug="slug" :field="say" :can-pickup="sale.allows_pickup" :city-id="cityId" @pickup="mode = 'pickup'" />
           <p v-else>À {{ sale.shop.city }}. L’adresse s’affiche après le paiement.</p>
         </OrderFormStep>
         <OrderFormStep :icon="CircleUser" title="Vous" :done="hasPerson" :alarm="['customer.name', 'customer.phone'].some(say)">

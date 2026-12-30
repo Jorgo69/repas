@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 22:05
  *
  * @ Description: De l'inscription à la validation : lieu, pièce, numéro de retrait, décision de l'équipe.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 16:11
  */
 
 declare(strict_types=1);
@@ -57,7 +63,7 @@ it('ouvre une boutique, seulement une, avec une adresse lisible', function (): v
 
 it('trouve un repère en quelques lettres, et refuse celui d’une autre ville', function (): void {
     $this->getJson('/v1/landmarks?q=etoile')->assertOk()->assertJsonPath('data.0.name', 'Place de l’Étoile Rouge');
-    $this->getJson('/v1/landmarks?q=marche saint')->assertJsonCount(1, 'data');
+    $this->getJson('/v1/landmarks?q=saint marche mich')->assertJsonCount(1, 'data')->assertJsonPath('is_close', false);
     $this->getJson('/v1/landmarks?q=%25%25')->assertJsonCount(0, 'data');
     $this->asUser();
     $far = Landmark::query()->where('city_id', '<>', $this->city)->value('id');

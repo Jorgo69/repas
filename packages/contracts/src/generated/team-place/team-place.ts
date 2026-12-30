@@ -39,6 +39,9 @@ import type {
   TeamCitiesTiersBody,
   TeamCitiesUpdate200,
   TeamCitiesUpdateBody,
+  TeamLandmarkRequestsDecide200,
+  TeamLandmarkRequestsDecideBody,
+  TeamLandmarkRequestsIndex200,
   TeamLandmarksIndex200,
   TeamLandmarksIndexParams,
   TeamLandmarksStore200,
@@ -591,4 +594,152 @@ export const useTeamLandmarksUpdate = <TError = AuthenticationExceptionResponse 
         TContext
       > => {
       return useMutation(getTeamLandmarksUpdateMutationOptions(options), queryClient);
+    }
+    export const getTeamLandmarkRequestsIndexUrl = () => {
+
+
+
+
+  return `/team/landmark-requests`
+}
+
+/**
+ * @summary Lieux qui manquent : proposés par des vendeuses d'abord, puis les plus cherchés
+ */
+export const teamLandmarkRequestsIndex = async ( options?: Parameters<typeof call>[1]): Promise<TeamLandmarkRequestsIndex200> => {
+
+  return call<TeamLandmarkRequestsIndex200>(getTeamLandmarkRequestsIndexUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getTeamLandmarkRequestsIndexQueryKey = () => {
+    const queryKey = [
+    'team','landmark-requests'
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, AuthenticationExceptionResponse>;
+    }
+
+
+export const getTeamLandmarkRequestsIndexQueryOptions = <TData = Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError = AuthenticationExceptionResponse>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError, TData>>, request?: SecondParameter<typeof call>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  getTeamLandmarkRequestsIndexQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>> = ({ signal }) => teamLandmarkRequestsIndex({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError> }
+}
+
+export type TeamLandmarkRequestsIndexQueryResult = NonNullable<Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>>
+export type TeamLandmarkRequestsIndexQueryError = AuthenticationExceptionResponse
+
+
+/** @summary Lieux qui manquent : proposés par des vendeuses d'abord, puis les plus cherchés */
+export function useTeamLandmarkRequestsIndex<TData = Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError = AuthenticationExceptionResponse>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError, TData>>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient
+ ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError> } {
+
+  const queryOptions = getTeamLandmarkRequestsIndexQueryOptions(options)
+
+  const query = useQuery(queryOptions as UseQueryOptions<Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError, TData>, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError> };
+
+  query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, Awaited<ReturnType<typeof teamLandmarkRequestsIndex>>, TError>;
+
+  return query;
+}
+
+
+
+
+
+
+export const getTeamLandmarkRequestsDecideUrl = (id: string,) => {
+
+
+
+
+  return `/team/landmark-requests/${id}/decision`
+}
+
+/**
+ * @summary Ajoute le lieu aux repères, ou l'écarte
+ */
+export const teamLandmarkRequestsDecide = async (id: string,
+    teamLandmarkRequestsDecideBody: TeamLandmarkRequestsDecideBody, options?: Parameters<typeof call>[1]): Promise<TeamLandmarkRequestsDecide200> => {
+
+  return call<TeamLandmarkRequestsDecide200>(getTeamLandmarkRequestsDecideUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(teamLandmarkRequestsDecideBody)
+  }
+);}
+
+
+
+
+
+export const getTeamLandmarkRequestsDecideMutationKey = () => ['teamLandmarkRequestsDecide'] as const;
+
+export const getTeamLandmarkRequestsDecideMutationOptions = <TError = AuthenticationExceptionResponse | ValidationExceptionResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamLandmarkRequestsDecide>>, TError,TeamLandmarkRequestsDecideMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+): UseMutationOptions<Awaited<ReturnType<typeof teamLandmarkRequestsDecide>>, TError,TeamLandmarkRequestsDecideMutationVariables, TContext> => {
+
+const mutationKey = getTeamLandmarkRequestsDecideMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof teamLandmarkRequestsDecide>>, TeamLandmarkRequestsDecideMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  teamLandmarkRequestsDecide(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TeamLandmarkRequestsDecideMutationResult = NonNullable<Awaited<ReturnType<typeof teamLandmarkRequestsDecide>>>
+    export type TeamLandmarkRequestsDecideMutationBody = TeamLandmarkRequestsDecideBody
+    export type TeamLandmarkRequestsDecideMutationError = AuthenticationExceptionResponse | ValidationExceptionResponse
+    export type TeamLandmarkRequestsDecideMutationVariables = {id: string;data: TeamLandmarkRequestsDecideBody}
+
+    /** @summary Ajoute le lieu aux repères, ou l'écarte */
+export const useTeamLandmarkRequestsDecide = <TError = AuthenticationExceptionResponse | ValidationExceptionResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamLandmarkRequestsDecide>>, TError,TeamLandmarkRequestsDecideMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof teamLandmarkRequestsDecide>>,
+        TError,
+        TeamLandmarkRequestsDecideMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTeamLandmarkRequestsDecideMutationOptions(options), queryClient);
     }

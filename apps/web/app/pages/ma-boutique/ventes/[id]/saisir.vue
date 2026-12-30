@@ -5,7 +5,7 @@
   @ Description: Saisir la commande d'un client qui a écrit en privé. Le lien pour payer part chez lui.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 15:08
+  @ Modified time: Mercredi 30 Décembre 2026 16:11
 -->
 <script setup lang="ts">
 import { myShopSalesOrdersStore, useAction, useConfig, useSalesShow } from '@repas/contracts'
@@ -36,6 +36,7 @@ const lines = computed(() => form.value.items.flatMap((item, index) => {
 }))
 const total = computed(() => lines.value.reduce((sum, line) => sum + line.price, 0))
 const { data: config } = useConfig()
+const cityId = computed(() => config.value?.cities.find((one) => one.name === sale.value?.shop.city)?.id)
 const delivery = computed(() => (form.value.mode === 'delivery' ? deliveryPrice.value : 0))
 const fee = computed(() => paymentFee(total.value + (delivery.value ?? 0), config.value?.payment_fee_rate_bp ?? 0))
 const hasPlace = computed(() => form.value.mode === 'pickup' || (Boolean(form.value.place.description.trim()) && deliveryPrice.value !== null))
@@ -109,7 +110,7 @@ function add(item: CartItem): void {
         <OrderFormStep :icon="CalendarDays" title="Quand ?" data-champ="slot_id" :done="Boolean(form.slot)" :error="say('slot_id')"><div role="radiogroup" aria-label="Jour"><UiChoice v-for="slot in sale.slots" :key="slot.id" v-model="form.slot" type="radio" name="jour" :value="slot.id" :label="capital(saySlot(slot))" class="last:border-b-0" /></div></OrderFormStep>
         <OrderFormStep :icon="form.mode === 'delivery' ? Truck : Store" :title="form.mode === 'delivery' ? 'Livraison' : 'Retrait'" :done="hasPlace" :alarm="['place.description', 'place.landmark_id'].some(say)">
           <UiSegmented v-if="sale.allows_delivery && sale.allows_pickup" v-model="form.mode" label="Comment ?" :options="[{ value: 'delivery', label: 'Je le livre', icon: Truck }, { value: 'pickup', label: 'Il vient', icon: Store }]" />
-          <OrderDeliveryPlace v-if="form.mode === 'delivery'" v-model="form.place" v-model:price="deliveryPrice" by-shop :sale-slug="slug" :field="say" :can-pickup="sale.allows_pickup" />
+          <OrderDeliveryPlace v-if="form.mode === 'delivery'" v-model="form.place" v-model:price="deliveryPrice" by-shop :sale-slug="slug" :field="say" :can-pickup="sale.allows_pickup" :city-id="cityId" />
         </OrderFormStep>
         <OrderFormStep :icon="CircleUser" title="Votre client" :done="hasPerson" :alarm="['customer.name', 'customer.phone'].some(say)">
           <div class="grid gap-4 sm:grid-cols-2"><UiInput v-model="form.name" label="Son nom" required data-champ="customer.name" :maxlength="80" :error="say('customer.name')" /><UiPhoneInput v-model="form.phone" label="Son numéro" required data-champ="customer.phone" :error="say('customer.phone')" /></div>

@@ -5,7 +5,7 @@
  * @ Description: Parcours du client : composer, commander sans compte, payer (essai), suivre, retrouver ses commandes.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 15:08
+ * @ Modified time: Mercredi 30 Décembre 2026 16:11
  */
 
 import AxeBuilder from '@axe-core/playwright'
@@ -52,6 +52,19 @@ test('compose, commande sans compte, paie et suit', async ({ page, request, brow
   // Sans lieu, le total dit qu'il n'est pas complet
   await expect(page.getByText('Total sans livraison')).toBeVisible()
   await page.getByLabel('Où livrer ?').fill('Portail vert, après la pharmacie')
+  // Les plus connus sans rien écrire, puis une faute de frappe, puis un lieu que nous n'avons pas
+  await page.getByLabel(/repère connu/).click()
+  await expect(page.getByRole('list', { name: 'Les plus connus' }).getByRole('button')).toHaveCount(6)
+  await sound(page, 'reperes-connus')
+  await page.getByLabel(/repère connu/).fill('marché fifado')
+  await expect(page.getByRole('list', { name: 'Vouliez-vous dire ?' }).getByRole('button', { name: 'Fifadji' })).toBeVisible()
+  const noted = page.waitForResponse((answer) => answer.url().includes('/landmark-misses'))
+  await page.getByLabel(/repère connu/).fill('Pharmacie Les Archanges')
+  await expect(page.getByText(/n’est pas encore dans notre liste/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Utiliser ma position' })).toBeVisible()
+  await sound(page, 'repere-inconnu')
+  // L'équipe est prévenue du lieu qui manque
+  expect(await (await noted).json()).toEqual({ noted: true })
   await page.getByLabel(/repère connu/).fill('calavi')
   await page.getByRole('button', { name: 'Marché de Calavi' }).click()
   await expect(page.getByText(/Livraison : /)).toBeVisible()

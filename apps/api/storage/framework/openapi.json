@@ -4742,6 +4742,137 @@
                 }
             }
         },
+        "/my-shop/landmark-requests": {
+            "get": {
+                "operationId": "my-shop.landmark-requests.index",
+                "summary": "Mes rep\u00e8res propos\u00e9s, le plus r\u00e9cent d'abord",
+                "tags": [
+                    "MyShopLandmark"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "open",
+                                                            "added",
+                                                            "refused"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "status"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "my-shop.landmark-requests.store",
+                "summary": "Propose un rep\u00e8re. Il ne sert qu'une fois valid\u00e9 par l'\u00e9quipe",
+                "tags": [
+                    "MyShopLandmark"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 100
+                                    },
+                                    "note": {
+                                        "type": "string",
+                                        "minLength": 5,
+                                        "maxLength": 300
+                                    },
+                                    "latitude": {
+                                        "type": [
+                                            "number",
+                                            "null"
+                                        ],
+                                        "minimum": 6,
+                                        "maximum": 13
+                                    },
+                                    "longitude": {
+                                        "type": [
+                                            "number",
+                                            "null"
+                                        ],
+                                        "minimum": 0.5,
+                                        "maximum": 4
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "note"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/orders": {
             "post": {
                 "operationId": "orders.store",
@@ -5451,7 +5582,7 @@
         "/landmarks": {
             "get": {
                 "operationId": "landmarks.index",
-                "summary": "Rep\u00e8res connus, en tapant quelques lettres",
+                "summary": "Rep\u00e8res connus. Sans texte, les plus connus ; \u00ab is_close \u00bb : rien d'exact, voici ce qui ressemble",
                 "tags": [
                     "Place"
                 ],
@@ -5459,9 +5590,11 @@
                     {
                         "name": "q",
                         "in": "query",
-                        "required": true,
                         "schema": {
-                            "type": "string",
+                            "type": [
+                                "string",
+                                "null"
+                            ],
                             "minLength": 2,
                             "maxLength": 60
                         }
@@ -5507,10 +5640,84 @@
                                                     "city"
                                                 ]
                                             }
+                                        },
+                                        "is_close": {
+                                            "type": "boolean"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "is_close"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/landmark-misses": {
+            "post": {
+                "operationId": "landmark-misses.store",
+                "summary": "Note un lieu cherch\u00e9 sans r\u00e9sultat, pour que l'\u00e9quipe l'ajoute",
+                "tags": [
+                    "Place"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "q": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    }
+                                },
+                                "required": [
+                                    "q"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "noted": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "noted"
                                     ]
                                 }
                             }
@@ -12215,6 +12422,12 @@
                                                     },
                                                     "is_active": {
                                                         "type": "boolean"
+                                                    },
+                                                    "is_main": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "is_checked": {
+                                                        "type": "boolean"
                                                     }
                                                 },
                                                 "required": [
@@ -12223,7 +12436,9 @@
                                                     "name",
                                                     "latitude",
                                                     "longitude",
-                                                    "is_active"
+                                                    "is_active",
+                                                    "is_main",
+                                                    "is_checked"
                                                 ]
                                             }
                                         }
@@ -12339,6 +12554,12 @@
                                     "is_active": {
                                         "type": "boolean"
                                     },
+                                    "is_main": {
+                                        "type": "boolean"
+                                    },
+                                    "is_checked": {
+                                        "type": "boolean"
+                                    },
                                     "name": {
                                         "type": "string",
                                         "maxLength": 100
@@ -12382,6 +12603,173 @@
                     },
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/landmark-requests": {
+            "get": {
+                "operationId": "team.landmark-requests.index",
+                "summary": "Lieux qui manquent : propos\u00e9s par des vendeuses d'abord, puis les plus cherch\u00e9s",
+                "tags": [
+                    "TeamPlace"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "shop": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "city_id": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "note": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "latitude": {
+                                                        "type": [
+                                                            "number",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "longitude": {
+                                                        "type": [
+                                                            "number",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "times": {
+                                                        "type": "integer"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "shop",
+                                                    "city_id",
+                                                    "note",
+                                                    "latitude",
+                                                    "longitude",
+                                                    "times"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/landmark-requests/{id}/decision": {
+            "post": {
+                "operationId": "team.landmark-requests.decide",
+                "summary": "Ajoute le lieu aux rep\u00e8res, ou l'\u00e9carte",
+                "tags": [
+                    "TeamPlace"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "accept": {
+                                        "type": "boolean"
+                                    },
+                                    "city_id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 100
+                                    },
+                                    "latitude": {
+                                        "type": "number",
+                                        "minimum": 6,
+                                        "maximum": 13
+                                    },
+                                    "longitude": {
+                                        "type": "number",
+                                        "minimum": 0.5,
+                                        "maximum": 4
+                                    }
+                                },
+                                "required": [
+                                    "accept"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "saved": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "saved"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"

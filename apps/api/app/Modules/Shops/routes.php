@@ -13,12 +13,13 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mercredi 30 Décembre 2026 00:14
+ * @ Modified time: Mercredi 30 Décembre 2026 16:11
  */
 
 declare(strict_types=1);
 
 use App\Modules\Shops\Controllers\MyShopController;
+use App\Modules\Shops\Controllers\MyShopLandmarkController;
 use App\Modules\Shops\Controllers\TeamShopController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +32,8 @@ Route::prefix('my-shop')->name('my-shop.')->middleware('auth:user')->controller(
     Route::get('delivery-prices', 'deliveryPrices')->name('delivery-prices.show');
     Route::put('delivery-prices', 'setDeliveryPrices')->name('delivery-prices.update');
     Route::delete('delivery-prices', 'resetDeliveryPrices')->name('delivery-prices.destroy');
+    Route::get('landmark-requests', [MyShopLandmarkController::class, 'index'])->name('landmark-requests.index');
+    Route::post('landmark-requests', [MyShopLandmarkController::class, 'store'])->name('landmark-requests.store');
 });
 Route::prefix('team')->name('team.')->middleware('auth:staff')->controller(TeamShopController::class)->group(function (): void {
     Route::middleware('role:verification')->group(function (): void {

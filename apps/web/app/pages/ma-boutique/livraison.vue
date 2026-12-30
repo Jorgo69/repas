@@ -5,16 +5,18 @@
   @ Description: Prix de livraison : les nôtres ou les siens, et jusqu'où elle livre.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 14:30
+  @ Modified time: Mercredi 30 Décembre 2026 16:11
 -->
 <script setup lang="ts">
-import { myShopDeliveryPricesDestroy, myShopDeliveryPricesUpdate, myShopUpdate, useAction, useMyShopDeliveryPricesShow } from '@repas/contracts'
-import { UiButton, UiCard, UiInput, UiMoneyInput, UiNotice, UiSegmented, money, showToast } from '@repas/ui'
-import { Plus, Store, Trash2, Wallet } from '@lucide/vue'
+import { myShopDeliveryPricesDestroy, myShopDeliveryPricesUpdate, myShopUpdate, useAction, useMyShopDeliveryPricesShow, useMyShopLandmarkRequestsIndex } from '@repas/contracts'
+import { UiButton, UiCard, UiInput, UiMoneyInput, UiNotice, UiPill, UiSegmented, money, showToast } from '@repas/ui'
+import { MapPin, Plus, Store, Trash2, Wallet } from '@lucide/vue'
 
 definePageMeta({ middleware: 'connecte', layout: 'seller' })
 const { data, isPending, error, refetch } = useMyShopDeliveryPricesShow()
 const { reload } = useShop()
+const { data: proposed, refetch: readProposed } = useMyShopLandmarkRequestsIndex()
+const ANSWERS = { open: { tone: 'wait', label: 'En attente' }, added: { tone: 'ok', label: 'Ajouté' }, refused: { tone: 'neutral', label: 'Non retenu' } } as const
 const source = ref<'platform' | 'own'>('platform')
 const limit = ref('')
 const tiers = ref<{ km: string; price: number | null }[]>([])
@@ -62,5 +64,11 @@ const save = useAction(async () => {
       <UiNotice v-if="save.message.value" tone="error">{{ save.message.value }}</UiNotice>
       <UiButton type="submit" block :pending="save.pending.value">Enregistrer</UiButton>
     </form>
+    <UiCard class="grid max-w-2xl gap-4">
+      <IconTitle :icon="MapPin">Repères connus</IconTitle>
+      <p>Sans GPS, votre client choisit un repère près de chez lui. Il sert à calculer la distance. Un lieu connu manque ? Proposez-le.</p>
+      <ul v-if="proposed?.data.length" aria-label="Mes repères proposés"><li v-for="one in proposed.data" :key="one.id" class="flex min-h-12 items-center justify-between gap-3 border-b border-line last:border-0"><span>{{ one.name }}</span><UiPill :tone="ANSWERS[one.status].tone">{{ ANSWERS[one.status].label }}</UiPill></li></ul>
+      <PlaceProposeLandmark @sent="readProposed()" />
+    </UiCard>
   </QueryState>
 </template>

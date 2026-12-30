@@ -10,6 +10,7 @@ export * from './health/health.ts';
 export * from './help/help.ts';
 export * from './moderation/moderation.ts';
 export * from './my-shop/my-shop.ts';
+export * from './my-shop-landmark/my-shop-landmark.ts';
 export * from './order/order.ts';
 export * from './payment/payment.ts';
 export * from './payment-issue/payment-issue.ts';

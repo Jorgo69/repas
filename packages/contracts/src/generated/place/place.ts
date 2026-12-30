@@ -6,13 +6,17 @@
  * OpenAPI spec version: 1
  */
 import {
+  useMutation,
   useQuery
 } from '@tanstack/vue-query';
 import type {
   DataTag,
+  MutationFunction,
   QueryClient,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationReturnType,
   UseQueryOptions,
   UseQueryReturnType
 } from '@tanstack/vue-query';
@@ -28,6 +32,9 @@ import type {
 import type {
   Config200,
   Config429,
+  LandmarkMissesStore200,
+  LandmarkMissesStore429,
+  LandmarkMissesStoreBody,
   LandmarksIndex200,
   LandmarksIndex429,
   LandmarksIndexParams,
@@ -39,6 +46,26 @@ import { call } from '../../call.ts';
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
 
 
 export const getConfigUrl = () => {
@@ -117,7 +144,7 @@ export function useConfig<TData = Awaited<ReturnType<typeof config>>, TError = C
 
 
 
-export const getLandmarksIndexUrl = (params: LandmarksIndexParams,) => {
+export const getLandmarksIndexUrl = (params?: LandmarksIndexParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -133,9 +160,9 @@ export const getLandmarksIndexUrl = (params: LandmarksIndexParams,) => {
 }
 
 /**
- * @summary Repères connus, en tapant quelques lettres
+ * @summary Repères connus. Sans texte, les plus connus ; « is_close » : rien d'exact, voici ce qui ressemble
  */
-export const landmarksIndex = async (params: LandmarksIndexParams, options?: Parameters<typeof call>[1]): Promise<LandmarksIndex200> => {
+export const landmarksIndex = async (params?: LandmarksIndexParams, options?: Parameters<typeof call>[1]): Promise<LandmarksIndex200> => {
 
   return call<LandmarksIndex200>(getLandmarksIndexUrl(params),
   {
@@ -158,7 +185,7 @@ export const getLandmarksIndexQueryKey = (params?: MaybeRefOrGetter<LandmarksInd
     }
 
 
-export const getLandmarksIndexQueryOptions = <TData = Awaited<ReturnType<typeof landmarksIndex>>, TError = ValidationExceptionResponse | LandmarksIndex429>(params: MaybeRefOrGetter<LandmarksIndexParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof landmarksIndex>>, TError, TData>>, request?: SecondParameter<typeof call>}
+export const getLandmarksIndexQueryOptions = <TData = Awaited<ReturnType<typeof landmarksIndex>>, TError = ValidationExceptionResponse | LandmarksIndex429>(params?: MaybeRefOrGetter<LandmarksIndexParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof landmarksIndex>>, TError, TData>>, request?: SecondParameter<typeof call>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -180,9 +207,9 @@ export type LandmarksIndexQueryResult = NonNullable<Awaited<ReturnType<typeof la
 export type LandmarksIndexQueryError = ValidationExceptionResponse | LandmarksIndex429
 
 
-/** @summary Repères connus, en tapant quelques lettres */
+/** @summary Repères connus. Sans texte, les plus connus ; « is_close » : rien d'exact, voici ce qui ressemble */
 export function useLandmarksIndex<TData = Awaited<ReturnType<typeof landmarksIndex>>, TError = ValidationExceptionResponse | LandmarksIndex429>(
- params: MaybeRefOrGetter<LandmarksIndexParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof landmarksIndex>>, TError, TData>>, request?: SecondParameter<typeof call>}
+ params?: MaybeRefOrGetter<LandmarksIndexParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof landmarksIndex>>, TError, TData>>, request?: SecondParameter<typeof call>}
  , queryClient?: QueryClient
  ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof landmarksIndex>>, TError> } {
 
@@ -200,3 +227,74 @@ export function useLandmarksIndex<TData = Awaited<ReturnType<typeof landmarksInd
 
 
 
+export const getLandmarkMissesStoreUrl = () => {
+
+
+
+
+  return `/landmark-misses`
+}
+
+/**
+ * @summary Note un lieu cherché sans résultat, pour que l'équipe l'ajoute
+ */
+export const landmarkMissesStore = async (landmarkMissesStoreBody: LandmarkMissesStoreBody, options?: Parameters<typeof call>[1]): Promise<LandmarkMissesStore200> => {
+
+  return call<LandmarkMissesStore200>(getLandmarkMissesStoreUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(landmarkMissesStoreBody)
+  }
+);}
+
+
+
+
+
+export const getLandmarkMissesStoreMutationKey = () => ['landmarkMissesStore'] as const;
+
+export const getLandmarkMissesStoreMutationOptions = <TError = ValidationExceptionResponse | LandmarkMissesStore429,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof landmarkMissesStore>>, TError,LandmarkMissesStoreMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+): UseMutationOptions<Awaited<ReturnType<typeof landmarkMissesStore>>, TError,LandmarkMissesStoreMutationVariables, TContext> => {
+
+const mutationKey = getLandmarkMissesStoreMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof landmarkMissesStore>>, LandmarkMissesStoreMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  landmarkMissesStore(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LandmarkMissesStoreMutationResult = NonNullable<Awaited<ReturnType<typeof landmarkMissesStore>>>
+    export type LandmarkMissesStoreMutationBody = LandmarkMissesStoreBody
+    export type LandmarkMissesStoreMutationError = ValidationExceptionResponse | LandmarkMissesStore429
+    export type LandmarkMissesStoreMutationVariables = {data: LandmarkMissesStoreBody}
+
+    /** @summary Note un lieu cherché sans résultat, pour que l'équipe l'ajoute */
+export const useLandmarkMissesStore = <TError = ValidationExceptionResponse | LandmarkMissesStore429,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof landmarkMissesStore>>, TError,LandmarkMissesStoreMutationVariables, TContext>, request?: SecondParameter<typeof call>}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof landmarkMissesStore>>,
+        TError,
+        LandmarkMissesStoreMutationVariables,
+        TContext
+      > => {
+      return useMutation(getLandmarkMissesStoreMutationOptions(options), queryClient);
+    }

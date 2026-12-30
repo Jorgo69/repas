@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mercredi 30 Décembre 2026 00:30
+ * @ Modified time: Mercredi 30 Décembre 2026 16:11
  */
 
 declare(strict_types=1);
@@ -50,6 +50,7 @@ final class Limits
         RateLimiter::for('withdrawal', static fn (Request $r) => Limit::perHour(10)->by('user:'.Auth::id()));
         RateLimiter::for('payout-account', static fn (Request $r) => Limit::perDay(2)->by('user:'.Auth::id()));
         RateLimiter::for('help', static fn (Request $r) => Limit::perDay(5)->by('help:'.($r->route('token') ?? self::device($r))));
+        RateLimiter::for('landmark-miss', static fn (Request $r) => [Limit::perHour(20)->by('device:'.self::device($r)), Limit::perHour(100)->by('ip:'.$r->ip())]);
         RateLimiter::for('report', static fn (Request $r) => Limit::perDay(10)->by('device:'.self::device($r)));
         RateLimiter::for('follow', static fn (Request $r) => [Limit::perHour(10)->by('device:'.self::device($r)), Limit::perHour(60)->by('ip:'.$r->ip()), Limit::perHour(5)->by('email:'.mb_strtolower(trim($r->string('email')->toString())))]);
         // Chaque saisie peut envoyer un SMS à un inconnu

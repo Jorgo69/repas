@@ -112,6 +112,20 @@ Table landmarks {
   latitude decimal(9,6) [not null]
   longitude decimal(9,6) [not null]
   is_active boolean [not null]
+  is_main boolean [not null, note: 'montré avant même d écrire']
+  is_checked boolean [not null, note: 'position confirmée par l équipe']
+}
+Table landmark_requests {
+  id uuid [pk]
+  shop_id uuid [ref: > shops.id, note: 'vide = lieu cherché par un client, sans dire qui']
+  city_id uuid [ref: > cities.id]
+  name varchar [not null]
+  note varchar
+  latitude decimal(9,6)
+  longitude decimal(9,6)
+  times int [not null, note: 'nombre de recherches']
+  status varchar [not null, note: 'open, added, refused']
+  landmark_id uuid [ref: > landmarks.id]
 }
 Table delivery_tiers {
   id uuid [pk]

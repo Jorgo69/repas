@@ -13,7 +13,7 @@
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mercredi 30 Décembre 2026 10:25
+ * @ Modified time: Mercredi 30 Décembre 2026 16:11
  */
 
 declare(strict_types=1);
@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Route;
 
 /** Adresses ouvertes à tous, voulues ainsi. Une nouvelle route publique s'ajoute ici, en connaissance de cause. */
 const OPEN = [
-    'health', 'health/system', 'config', 'login-codes', 'sessions', 'search', 'showcase', 'orders', 'reports', 'help', 'help-requests', 'delivery-quotes', 'landmarks', 'team/sessions',
+    'health', 'health/system', 'config', 'login-codes', 'sessions', 'search', 'showcase', 'orders', 'reports', 'help', 'help-requests', 'delivery-quotes', 'landmarks', 'landmark-misses', 'team/sessions',
     'sales/{slug}', 'sales/{slug}/image/{format}', 'shops/{slug}', 'shops/{slug}/followers', 'follows/confirm', 'follows/stop', 'sale-dishes/{id}/waiting-list',
     'categories', 'private-files/{id}/{size}', 'simulated-payments/{reference}',
 ];
