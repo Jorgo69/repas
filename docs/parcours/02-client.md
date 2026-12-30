@@ -86,10 +86,10 @@ sequenceDiagram
 - **Ça tourne mal :** vente fermée, il voit la prochaine si elle existe et « Suivre cette vendeuse » ; aucun résultat, on lui montre les ventes les plus proches.
 
 ### 2. Comprendre la vente
-- **Il voit d'abord :** le plat en photo, le prix, « Commandez avant vendredi 18 h », « Livré samedi, 12 h à 15 h », et ce qu'il reste.
+- **Il voit d'abord :** le plat en photo, le prix, « Commandez avant vendredi 18 h », « Livré samedi, 12 h à 15 h », et ce qu'il reste. Sur téléphone, une ligne par plat ; sur ordinateur, une grille et le panier fixe à droite.
 
 ### 3. Composer
-- **Il fait :** ajoute, retire, choisit sa portion. Le prix change sous ses yeux.
+- **Il fait :** ajoute, retire, choisit sa portion. Le prix change sous ses yeux. Un choix obligatoire porte l'étiquette « Obligatoire », puis « Choisi » ; tant qu'il manque, le bouton le nomme.
 - **Ça tourne mal :** choix obligatoire oublié, on l'amène dessus ; option épuisée, elle est grisée avec le mot « épuisé » ; plat épuisé, « Prévenez-moi » ; maximum par client atteint, on le lui dit.
 
 ### Le panier

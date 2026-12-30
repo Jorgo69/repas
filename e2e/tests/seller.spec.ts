@@ -154,6 +154,8 @@ test('ouvre sa boutique, compose un Atassi, et l’équipe valide', async ({ pag
   // L'aperçu du lien est dans la page dès le serveur
   expect(await (await request.get(guest.url())).text()).toMatch(/og:image" content="[^"]+\/image\/link"/)
   await guest.getByRole('link', { name: shop }).click()
+  // La page de la vente porte aussi ce titre : attendre d'abord la boutique
+  await expect(guest).toHaveURL(/\/boutique\//)
   await expect(guest.getByRole('heading', { name: shop })).toBeVisible()
   await sound(guest, 'page-boutique')
 

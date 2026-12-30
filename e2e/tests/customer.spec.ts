@@ -5,7 +5,7 @@
  * @ Description: Parcours du client : composer, commander sans compte, payer (essai), suivre, retrouver ses commandes.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 07:57
+ * @ Modified time: Mercredi 30 Décembre 2026 09:49
  */
 
 import AxeBuilder from '@axe-core/playwright'
@@ -31,10 +31,14 @@ test('compose, commande sans compte, paie et suit', async ({ page, request, brow
   await page.goto('/vente/essai-1')
   await page.getByRole('button', { name: 'Choisir Atassi' }).click()
   // Le choix oublié est montré, rien ne part au panier
-  await page.getByRole('button', { name: /^Ajouter/ }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByText('Obligatoire', { exact: true })).toBeVisible()
+  await dialog.getByRole('button', { name: 'Choisissez : Protéine' }).click()
   await expect(page.getByRole('alert')).toHaveText('Choisissez-en 1')
+  await expect(dialog.getByRole('radio').first()).toBeFocused()
   await page.getByRole('radio', { name: /Poulet/ }).check()
   await page.getByRole('checkbox', { name: /Avocat/ }).check()
+  await expect(dialog.getByText('Choisi', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: /^Ajouter, 1.700/ })).toBeVisible()
   await sound(page, 'composer')
   await page.getByRole('button', { name: /^Ajouter/ }).click()
