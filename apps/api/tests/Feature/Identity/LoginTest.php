@@ -60,6 +60,11 @@ it('refuse un contact qui n’existe pas', function (string $contact): void {
     $this->postJson('/v1/login-codes', ['contact' => $contact])->assertStatus(422)->assertJsonStructure(['error' => ['fields' => ['contact']]]);
 })->with(['0197', 'afi@', 'bonjour', '0197abc000', 'abc0197000000', '0197000000 ext 5', '٠١٩٧٠٠٠٠٠٠']);
 
+it('n’accepte que les numéros du Bénin, et n’envoie rien ailleurs', function (string $contact): void {
+    $this->postJson('/v1/login-codes', ['contact' => $contact])->assertStatus(422)->assertJsonPath('error.fields.contact', fn (mixed $said): bool => str_contains(json_encode($said, JSON_UNESCAPED_UNICODE), 'numéro du Bénin'));
+    expect(DB::table('messages_sent')->count())->toBe(0);
+})->with(['+33612345678', '+22890112233']);
+
 it('bloque le code après cinq essais, même avec le bon', function (): void {
     $this->postJson('/v1/login-codes', ['contact' => 'afi@exemple.bj']);
     knownCode();

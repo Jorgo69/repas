@@ -44,6 +44,11 @@ final readonly class Contact
         $isWritten = preg_match('/^\+?[0-9\s().-]+$/', $text) === 1;
         $phone = new PhoneNumber($text, 'BJ');
 
-        return $isWritten && $phone->isValid() ? new self($phone->formatE164(), false) : throw ApiException::field($field, 'Ce numéro n’est pas valable. Exemple : 01 97 00 00 00.');
+        if (! $isWritten || ! $phone->isValid()) {
+            throw ApiException::field($field, 'Ce numéro n’est pas valable. Exemple : 01 97 00 00 00.');
+        }
+
+        // Mobile Money paie au Bénin, et un SMS vers l'étranger coûte plus cher
+        return $phone->isOfCountry('BJ') ? new self($phone->formatE164(), false) : throw ApiException::field($field, 'Donnez un numéro du Bénin. Exemple : 01 97 00 00 00.');
     }
 }

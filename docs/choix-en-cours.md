@@ -91,3 +91,4 @@
 | 2026-12-30 | 13 | Champ numéro | une lettre n'entre pas, dix chiffres au plus, et on dit quoi corriger (« Ajoutez 01 devant ») | un numéro faux envoie le code ou l'argent ailleurs |
 | 2026-12-30 | 13 | Numéro ou email | deux boutons, puis un seul champ fait pour ce choix, à la connexion et dans l'aide | un champ qui accepte les deux n'aide ni le clavier ni la personne |
 | 2026-12-30 | 13 | Numéro reçu par l'API | refusé s'il contient une lettre | la librairie change les lettres en chiffres : `0197abc000` devenait un vrai numéro |
+| 2026-12-30 | 13 | Numéros acceptés | du Bénin seulement, validé par Jorgo ; un client à l'étranger se connecte par email | Mobile Money paie au Bénin, et un SMS vers l'étranger coûte plus cher |
