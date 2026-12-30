@@ -5,10 +5,11 @@
  * @ Description: Porte d'entrée des composants communs.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 07:57
+ * @ Modified time: Mercredi 30 Décembre 2026 14:30
  */
 
 export { cx } from './cx.ts'
+export * from './digits.ts'
 export * from './money.ts'
 export * from './phone.ts'
 export * from './shrink.ts'

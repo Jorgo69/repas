@@ -8,6 +8,12 @@
  * @ Create Time: Mardi 29 Décembre 2026 21:20
  *
  * @ Description: Lit un contact tapé par une personne : un email, ou un numéro du Bénin par défaut.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 14:30
  */
 
 declare(strict_types=1);
@@ -34,8 +40,10 @@ final readonly class Contact
 
             return filter_var($email, FILTER_VALIDATE_EMAIL) ? new self($email, true) : throw ApiException::field($field, 'Cet email n’est pas valable.');
         }
+        // La librairie change les lettres en chiffres, comme un vieux clavier : le message partirait chez quelqu'un d'autre
+        $isWritten = preg_match('/^\+?[0-9\s().-]+$/', $text) === 1;
         $phone = new PhoneNumber($text, 'BJ');
 
-        return $phone->isValid() ? new self($phone->formatE164(), false) : throw ApiException::field($field, 'Ce numéro n’est pas valable. Exemple : 01 97 00 00 00.');
+        return $isWritten && $phone->isValid() ? new self($phone->formatE164(), false) : throw ApiException::field($field, 'Ce numéro n’est pas valable. Exemple : 01 97 00 00 00.');
     }
 }

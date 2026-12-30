@@ -5,6 +5,7 @@ Morceaux d'écran propres au site.
 <!-- inventaire : écrit par scripts/readmes.mjs -->
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
+| `ContactField.vue` | Où joindre la personne : elle choisit numéro ou email, puis un seul champ, fait pour ce choix. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `EntryCard.vue` | Une entrée du compte : icône, titre, explication, et la flèche qui dit que ça s'ouvre. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `HelpDialog.vue` | « Besoin d'aide » : une question, le délai annoncé, et où répondre. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `IconLine.vue` | Une information et son icône, sur une ligne. | Ibra Le Jorgo | 30 Décembre 2026 |

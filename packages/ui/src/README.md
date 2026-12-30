@@ -9,6 +9,7 @@ Code des composants.
 | `blur.ts` | Repère une photo floue sur le téléphone, avant l'envoi. C'est un conseil, jamais un blocage. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `cx.test.ts` | Assemblage des classes. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `cx.ts` | Assemble des classes Tailwind : la dernière l'emporte quand deux se contredisent. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `digits.ts` | Garde les chiffres d'un texte tapé, et rien d'autre. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `index.ts` | Porte d'entrée des composants communs. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `money.ts` | Écrit et lit les montants en francs CFA : toujours des entiers, sans centimes. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `phone.ts` | Numéros de téléphone : vérification et écriture. Le Bénin est le pays par défaut. | Ibra Le Jorgo | 29 Décembre 2026 |
