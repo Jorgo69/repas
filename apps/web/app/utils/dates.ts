@@ -3,12 +3,17 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 22:38
  * @ Description: Dates en français, toujours à l'heure du Bénin, même si le téléphone est ailleurs.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 07:57
  */
 
 const ZONE = 'Africa/Porto-Novo'
 const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('fr-FR', { timeZone: ZONE, ...options })
 const day = format({ weekday: 'long' })
 const fullDay = format({ weekday: 'long', day: 'numeric', month: 'long' })
+const shortDay = format({ weekday: 'short' })
+const shortDate = format({ day: 'numeric', month: 'short' })
 const clock = format({ hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
 const isoDay = new Intl.DateTimeFormat('en-CA', { timeZone: ZONE })
 
@@ -21,6 +26,12 @@ export function sayHour(iso: string): string {
 /** « samedi 9 janvier ». Accepte aussi une date seule. */
 export function sayDay(iso: string): string {
   return fullDay.format(new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso))
+}
+
+/** Un jour à toucher : « sam. » au-dessus de « 2 janv. ». */
+export function dayChoice(date: string): { value: string; name: string; date: string } {
+  const at = new Date(`${date}T12:00:00Z`)
+  return { value: date, name: shortDay.format(at), date: shortDate.format(at) }
 }
 
 /** Dans la semaine : « vendredi 18 h ». Plus loin, avec la date. */

@@ -7,13 +7,13 @@
  *
  * @ Create Time: Mardi 29 Décembre 2026 23:11
  *
- * @ Description: Données d'essai inventées : 5 vendeuses validées, 30 plats composés et une vente ouverte chacune. Jamais en ligne.
+ * @ Description: Données d'essai inventées : 5 vendeuses validées, 30 plats en photo et une vente ouverte chacune. Jamais en ligne.
  *
  * @ Modified by: Ibra Le Jorgo
  *
  * @ Email: ibralejorgo@gmail.com
  *
- * @ Modified time: Mardi 29 Décembre 2026 23:45
+ * @ Modified time: Mercredi 30 Décembre 2026 07:57
  */
 
 declare(strict_types=1);
@@ -22,6 +22,8 @@ namespace Database\Seeders;
 
 use App\Modules\Catalog\Models\Category;
 use App\Modules\Catalog\Models\Dish;
+use App\Modules\Content\Enums\FilePurpose;
+use App\Modules\Content\Services\Photos;
 use App\Modules\Identity\Models\User;
 use App\Modules\Places\Models\City;
 use App\Modules\Places\Models\Landmark;
@@ -29,19 +31,25 @@ use App\Modules\Sales\Models\Sale;
 use App\Modules\Shops\Models\PayoutAccount;
 use App\Modules\Shops\Models\Shop;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
 /** Remplit une base locale pour essayer les écrans comme un vrai client. */
 final class DemoSeeder extends Seeder
 {
-    /** Vendeuse, puis ses six plats et leurs prix. */
+    /** Vendeuse, puis ses six plats : prix et photo. */
     private const array SHOPS = [
-        'Chez Afi' => ['Atassi' => 1000, 'Riz au gras' => 1200, 'Akassa poisson' => 1500, 'Pâte rouge' => 1500, 'Salade avocat' => 800, 'Jus de bissap' => 300],
-        'Maman Bénédicte' => ['Igname pilée' => 2000, 'Sauce arachide' => 1500, 'Télibo' => 1300, 'Monyo poulet' => 2500, 'Aloko' => 600, 'Jus de gingembre' => 400],
-        'La Table de Rachelle' => ['Couscous poulet' => 2500, 'Spaghetti' => 1200, 'Riz cantonais' => 2000, 'Poulet braisé' => 3000, 'Frites' => 700, 'Yaourt' => 500],
-        'Délices de Calavi' => ['Abobo' => 700, 'Gari foto' => 1000, 'Poisson braisé' => 3500, 'Attiéké' => 1800, 'Beignets' => 300, 'Jus d’ananas' => 500],
-        'Cuisine Sika' => ['Gbégiri' => 1200, 'Amiwo poulet' => 2200, 'Sauce gombo' => 1500, 'Wassa wassa' => 1000, 'Haricots' => 800, 'Citronnade' => 300],
+        'Chez Afi' => ['Atassi' => [1000, 'atassi'], 'Riz au gras, aileron' => [1500, 'riz-au-gras'], 'Akassa poisson' => [1500, 'akassa-poisson'], 'Pâte et sauce poisson' => [1500, 'pate-poisson'], 'Aloko' => [600, 'aloko'], 'Jus de bissap' => [300, 'jus-de-bissap']],
+        'Maman Bénédicte' => ['Igname pilée' => [2000, 'igname-pilee'], 'Pâte noire aux légumes' => [1300, 'pate-noire'], 'Piron et poisson' => [1800, 'piron-poisson'], 'Haricots à l’huile rouge' => [700, 'haricots'], 'Igname frite et ata' => [600, 'igname-frite'], 'Jus d’ananas' => [500, 'jus-d-ananas']],
+        'La Table de Rachelle' => ['Aloko et poisson braisé' => [3000, 'aloko-poisson'], 'Riz aux légumes' => [2000, 'riz-legumes'], 'Poulet sauce tomate' => [2500, 'poulet-sauce-tomate'], 'Salade composée' => [1500, 'salade-composee'], 'Frites' => [700, 'frites'], 'Jus de bissap' => [400, 'jus-de-bissap']],
+        'Délices de Calavi' => ['Abobo et gari' => [700, 'abobo'], 'Ablo et poisson' => [1500, 'ablo-poisson'], 'Pâte et sauce légumes' => [1300, 'pate-legumes'], 'Atassi poisson' => [1500, 'atassi-poisson'], 'Bouillie et beignets' => [500, 'bouillie-beignets'], 'Jus d’ananas' => [500, 'jus-d-ananas']],
+        'Cuisine Sika' => ['Igname pilée, sauce arachide' => [2000, 'igname-pilee-arachide'], 'Wokoli, sauce arachide' => [1500, 'wokoli-arachide'], 'Igname pilée, sauce tchayo' => [2200, 'igname-pilee-tchayo'], 'Atassi' => [1000, 'atassi'], 'Aloko' => [600, 'aloko'], 'Jus de bissap' => [300, 'jus-de-bissap']],
     ];
+
+    /** Jours de livraison de chaque vendeuse, comptés depuis aujourd'hui : toutes ne livrent pas les mêmes jours. */
+    private const array DAYS = [[3, 4], [3, 5], [4, 5], [3, 6], [4, 6]];
+
+    public function __construct(private readonly Photos $photos) {}
 
     /** Crée tout, sans rien envoyer à personne. */
     public function run(): void
@@ -55,9 +63,9 @@ final class DemoSeeder extends Seeder
             $user = User::query()->create(['name' => $name, 'phone' => "+229016100000{$number}", 'status' => 'active']);
             $shop = Shop::query()->create(['user_id' => $user->id, 'name' => $name, 'slug' => Str::slug($name), 'city_id' => $city->id, 'place_description' => 'Portail bleu, en face de la pharmacie', 'landmark_id' => $landmark->id, 'status' => 'approved']);
             PayoutAccount::query()->create(['shop_id' => $shop->id, 'network' => 'mtn', 'phone_encrypted' => '+22901610000'.str_pad((string) $number, 2, '0', STR_PAD_LEFT), 'phone_last4' => str_pad((string) $number, 4, '0', STR_PAD_LEFT), 'holder_name' => 'Vendeuse d’essai', 'usable_from' => now()->subHour(), 'is_default' => true]);
-            // Une vente ouverte, livrée dans trois et quatre jours, de 12 h à 15 h au Bénin
+            // Une vente ouverte, livrée deux jours, de 12 h à 15 h au Bénin
             $sale = Sale::query()->create(['shop_id' => $shop->id, 'slug' => "essai-{$number}", 'opens_at' => now()->subHour(), 'opened_at' => now()->subHour(), 'closes_at' => now()->addDays(2)->setTime(17, 0), 'allows_pickup' => true, 'allows_delivery' => true, 'status' => 'open']);
-            foreach ([3, 4] as $days) {
+            foreach (self::DAYS[$number - 1] as $days) {
                 $sale->slots()->create(['starts_at' => now()->addDays($days)->setTime(11, 0), 'ends_at' => now()->addDays($days)->setTime(14, 0)]);
             }
             foreach (array_keys($dishes) as $position => $dish) {
@@ -66,10 +74,15 @@ final class DemoSeeder extends Seeder
         }
     }
 
-    /** Un plat à composer : une protéine obligatoire, des suppléments au choix. */
-    private function dish(Shop $shop, Sale $sale, Category $category, string $name, int $price, int $position): void
+    /**
+     * Un plat à composer : une protéine obligatoire, des suppléments au choix.
+     *
+     * @param  array{int, string}  $offer  prix et photo
+     */
+    private function dish(Shop $shop, Sale $sale, Category $category, string $name, array $offer, int $position): void
     {
-        $dish = Dish::query()->create(['shop_id' => $shop->id, 'category_id' => $category->id, 'name' => $name, 'price' => $price, 'status' => 'active']);
+        [$price, $photo] = $offer;
+        $dish = Dish::query()->create(['shop_id' => $shop->id, 'category_id' => $category->id, 'name' => $name, 'price' => $price, 'status' => 'active', 'photo_file_id' => $this->photo($photo, $shop->user_id)]);
         if ($position < 4) {
             foreach (['Protéine' => [1, 1, ['Œuf' => 0, 'Poisson' => 300, 'Poulet' => 500]], 'En plus' => [0, 2, ['Avocat' => 200, 'Piment' => 0, 'Alloco' => 200]]] as $title => [$min, $max, $options]) {
                 $group = $dish->groups()->create(['name' => $title, 'min_choices' => $min, 'max_choices' => $max, 'position' => $min ? 0 : 1, 'is_archived' => false]);
@@ -79,5 +92,16 @@ final class DemoSeeder extends Seeder
             }
         }
         $sale->dishes()->create(['dish_id' => $dish->id, 'price' => $price, 'max_quantity' => 20 + 10 * $position, 'max_per_customer' => $position === 1 ? 2 : null, 'position' => $position]);
+    }
+
+    /** Publie une photo du dossier par le même chemin qu'une vraie, sans attendre le contrôle : elle a été choisie à la main. */
+    private function photo(string $name, string $userId): string
+    {
+        $upload = new UploadedFile(__DIR__."/photos/{$name}.webp", "{$name}.webp", 'image/webp', null, true);
+        $file = $this->photos->store($upload, FilePurpose::Dish, $userId);
+        $this->photos->prepareSizes($file, (string) $this->photos->source($file));
+        $this->photos->publish($file);
+
+        return $file->id;
     }
 }

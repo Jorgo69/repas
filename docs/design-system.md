@@ -42,6 +42,8 @@ Une couleur n'est jamais seule : un jour de livraison porte aussi le mot « livr
 | Choix | toute la ligne se touche, prix à droite |
 | Champ | son nom au-dessus, l'exemple en dessous, l'erreur à côté |
 | Carte de plat | photo, nom, prix, ce qu'il reste |
+| Carte à découvrir | grande photo, nom, prix, vendeuse, date limite pour commander |
+| Jours à toucher | le jour choisi est en maïs, couleur de la livraison |
 | État | un mot dans une pastille : Payée, En route, Livrée |
 | Vide, erreur, hors réseau | une phrase et une action |
 
@@ -51,4 +53,4 @@ Ces valeurs seront des variables CSS, dans un seul fichier partagé par le site 
 ## La planche
 [composants.html](../maquettes/composants.html) montre tous les composants et leurs états, en clair et en sombre. Au lot 2 du [plan](plan-general.md), la page `/design-system` la remplace avec les **vrais** composants.
 
-**Thème sombre :** mêmes noms de couleurs, autres valeurs. Le bissap y devient `#B8306F` pour rester lisible.
+**Thème :** clair pour tout le monde ([décision 22](decisions/22-accueil-et-fond-clair.md)). Le sombre existe pour qui le choisit : mêmes noms de couleurs, autres valeurs. Le bissap y devient `#B8306F` pour rester lisible.

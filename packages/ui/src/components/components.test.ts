@@ -5,12 +5,12 @@
  * @ Description: Comportement des composants : un seul envoi, limites, erreurs annoncées, semaine.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 21:32
+ * @ Modified time: Mercredi 30 Décembre 2026 07:57
  */
 
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
-import { UiButton, UiChoice, UiCodeInput, UiCounter, UiDialog, UiDishRow, UiInput, UiMoneyInput, UiPhoneInput, UiPill, UiSelect, UiTable, UiToaster, UiWeekBand, hideToast, showToast } from '../index.ts'
+import { UiButton, UiChoice, UiCodeInput, UiCounter, UiDayPicker, UiDialog, UiDishCard, UiDishRow, UiInput, UiMoneyInput, UiPhoneInput, UiPill, UiSelect, UiTable, UiToaster, UiWeekBand, currentTheme, hideToast, setTheme, showToast, themeScript } from '../index.ts'
 
 it('n’envoie qu’une fois, même avec trois appuis', async () => {
   let finish = () => {}
@@ -107,6 +107,33 @@ it('montre ce qu’il reste seulement quand c’est utile', () => {
   expect(row(8)).toContain('Il en reste 8')
   expect(row(40)).not.toContain('reste')
   expect(row(0)).toContain('Épuisé')
+})
+
+it('présente un plat avec sa date limite, sauf s’il est épuisé', () => {
+  const card = (left: number) => mount(UiDishCard, { props: { name: 'Atassi', price: 1500, left, note: 'Commandez avant jeudi 18 h', href: '/vente/x' } })
+  expect(card(40).attributes('href')).toBe('/vente/x')
+  expect(card(40).text()).toContain('Commandez avant jeudi 18 h')
+  expect(card(40).text()).not.toContain('reste')
+  expect(card(3).text()).toContain('Il en reste 3')
+  expect(card(0).text()).toContain('Épuisé')
+  expect(card(0).text()).not.toContain('Commandez avant')
+})
+
+it('choisit un jour de livraison', async () => {
+  const days = ['2027-01-09', '2027-01-10'].map((value) => ({ value, name: 'sam.', date: '9 janv.' }))
+  const picker = mount(UiDayPicker, { props: { label: 'Jour', days, modelValue: '2027-01-09' } })
+  expect(picker.findAll('button').map((button) => button.attributes('aria-pressed'))).toEqual(['true', 'false'])
+  await picker.findAll('button')[1]!.trigger('click')
+  expect(picker.emitted('update:modelValue')).toEqual([['2027-01-10']])
+})
+
+it('reste en clair même sur un téléphone en sombre, sauf choix de la personne', () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }))
+  localStorage.clear(); new Function(themeScript)()
+  expect(currentTheme()).toBe('light')
+  setTheme('dark'); document.documentElement.dataset.theme = ''; new Function(themeScript)()
+  expect(currentTheme()).toBe('dark')
+  localStorage.clear(); vi.unstubAllGlobals()
 })
 
 it('écrit l’état en toutes lettres', () => expect(mount(UiPill, { props: { state: 'on_the_way' } }).text()).toBe('En route'))

@@ -55,7 +55,7 @@ Chaque lot livre l'API, les écrans, sa partie du back-office, ses tests et ses 
 |---|---|
 | Composants | Reka UI habillé, en Vue seul, avec nos couleurs |
 | Langue | français, textes rangés à part pour ajouter une langue plus tard |
-| Thèmes | clair et sombre, selon le téléphone |
+| Thèmes | clair pour tous, sombre au choix ([décision 22](decisions/22-accueil-et-fond-clair.md)) |
 | FedaPay | clé de test (sandbox) en local ; paiement simulé dans les tests automatiques, pour réussir, échouer, tarder ou arriver deux fois |
 | Emails et SMS | faux envois en local ; vrai fournisseur branché à la mise en ligne |
 | Photos sans Cloudflare | stockage local compatible, même code |

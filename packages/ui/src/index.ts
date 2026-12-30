@@ -5,7 +5,7 @@
  * @ Description: Porte d'entrée des composants communs.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 22:25
+ * @ Modified time: Mercredi 30 Décembre 2026 07:57
  */
 
 export { cx } from './cx.ts'
@@ -21,7 +21,9 @@ export { default as UiCard } from './components/UiCard.vue'
 export { default as UiChoice } from './components/UiChoice.vue'
 export { default as UiCodeInput } from './components/UiCodeInput.vue'
 export { default as UiCounter } from './components/UiCounter.vue'
+export { default as UiDayPicker } from './components/UiDayPicker.vue'
 export { default as UiDialog } from './components/UiDialog.vue'
+export { default as UiDishCard } from './components/UiDishCard.vue'
 export { default as UiDishRow } from './components/UiDishRow.vue'
 export { default as UiEmpty } from './components/UiEmpty.vue'
 export { default as UiField } from './components/UiField.vue'

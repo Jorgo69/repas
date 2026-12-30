@@ -11,7 +11,7 @@
 | un grand service | commande non modifiable | Le client change son lieu, son créneau ou ses options **au même prix** jusqu'à l'heure limite. Si le prix change : il annule et recommande |
 | un grand service | plaintes : prix final différent | Le total complet, livraison et frais compris, est affiché avant de payer et ne bouge plus |
 | un grand service | plaintes : service client muet | Bouton « Besoin d'aide » partout, délai de réponse affiché, demandes en retard en haut de la liste de l'équipe |
-| services à une seule cuisine | menu de la semaine | Page d'accueil « Cette semaine » : les plats rangés par jour de livraison, toutes vendeuses confondues |
+| services à une seule cuisine | menu de la semaine | Page d'accueil « Cette semaine » : les plats rangés par jour de livraison, toutes vendeuses confondues. Affichage remplacé par la [décision 22](22-accueil-et-fond-clair.md) |
 | un service étranger | liste d'attente | Plat épuisé : « Prévenez-moi ». Si une place se libère, un email part ; le premier qui paie l'obtient |
 | un service étranger | limite par client | La vendeuse peut fixer un maximum par numéro de téléphone |
 | un service étranger | étiquettes | Une page à imprimer ou à recopier : prénom, plat, options, référence |

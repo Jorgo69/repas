@@ -75,3 +75,4 @@
 | 2026-12-30 | 12 | Limite d'appels des pages publiques | comptée par visiteur, même quand le site rend la page | sinon tous partagent la même limite |
 | 2026-12-30 | 12 | Vente ou boutique introuvable | vraie page 404 | Google n'enregistre pas nos erreurs |
 | 2026-12-30 | 12 | Alertes npm restantes | dans les outils de construction seulement, absents de l'image du site | à relire à chaque mise à jour de Nuxt |
+| 2026-12-30 | 12 | Photos des plats d'essai | 25 photos libres de Wikimedia Commons, presque toutes de plats béninois, auteurs cités | juger les écrans comme en vrai |

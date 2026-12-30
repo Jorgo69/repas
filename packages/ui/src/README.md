@@ -15,7 +15,7 @@ Code des composants.
 | `shrink.ts` | Réduit une photo sur le téléphone avant l'envoi : moins de données et moins d'attente. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `states.ts` | Les états d'une commande, d'un compte et d'un retrait : leur mot, leur couleur et leur icône, à un seul endroit. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `style.css` | Jetons de couleur et de texte communs, en clair et en sombre. Aucun écran n'écrit une couleur en dur. | Ibra Le Jorgo | 29 Décembre 2026 |
-| `theme.ts` | Thème clair ou sombre : suit le téléphone, sauf si la personne a choisi. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `theme.ts` | Thème clair pour tout le monde, même si le téléphone est en sombre : la nourriture se montre sur fond clair. Sombre seulement si la personne l'a choisi. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `toast.ts` | Notifications courtes, avec une action possible comme « Annuler ». Une seule à la fois. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `values.test.ts` | Montants, numéros, semaine, et contraste des couleurs dans les deux thèmes. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `week.ts` | Les jours de la semaine, du lundi au dimanche, et leurs deux rôles : commander, recevoir. | Ibra Le Jorgo | 29 Décembre 2026 |
