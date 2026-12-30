@@ -5,7 +5,8 @@ Fonctions partagées par les pages.
 <!-- inventaire : écrit par scripts/readmes.mjs -->
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
-| `cart.ts` | Panier d'une vente, gardé dans le téléphone jusqu'au paiement. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `cart.ts` | Le panier : les plats de toutes les vendeuses, gardés dans le téléphone jusqu'au paiement. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `city.ts` | Ville choisie dans l'en-tête, retenue d'une visite à l'autre. Un lien partagé peut en imposer une autre. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `debounce.ts` | Attend la fin de la frappe avant de chercher. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `draft.ts` | Garde une saisie en cours sur le téléphone : une coupure ou un appel ne fait rien perdre. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `offline.ts` | Travailler sans réseau : garder la dernière lecture, faire attendre les actions, ouvrir la page. | Ibra Le Jorgo | 29 Décembre 2026 |

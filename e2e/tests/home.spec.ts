@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mercredi 30 Décembre 2026 08:55
  * @ Description: L'accueil : clair partout, un jour à la fois, liste courte, et chaque bouton fait ce qu'il dit.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 08:43
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
@@ -37,31 +40,29 @@ test('montre les plats d’un jour, puis la suite à la demande', async ({ page 
 test('cherche, filtre par ville et trie par distance', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
   const dishes = page.getByRole('main').getByRole('listitem')
-  await page.getByLabel('Quel plat ?').fill('igname')
-  await page.getByRole('button', { name: 'Chercher' }).click()
+  await page.getByRole('searchbox', { name: 'Chercher un plat ou une vendeuse' }).fill('igname')
+  await page.getByRole('button', { name: 'Chercher', exact: true }).click()
   await expect(page).toHaveURL(/q=igname/)
   await expect.poll(async () => (await dishes.allInnerTexts()).every((text) => /igname/i.test(text))).toBe(true)
 
-  await page.getByRole('button', { name: 'Filtrer' }).click()
-  const sheet = page.getByRole('dialog', { name: 'Filtrer les plats' })
-  await expect(sheet).toBeVisible()
-  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([])
-  await page.screenshot({ path: `test-results/accueil-filtre-${test.info().project.name}.png` })
-  await sheet.getByRole('button', { name: 'Près de moi' }).click()
-  await expect(sheet.getByRole('button', { name: 'Ne plus trier par distance' })).toBeVisible()
-  await sheet.getByRole('radio', { name: 'Cotonou' }).check()
-  await sheet.getByRole('button', { name: 'Voir les plats' }).click()
-  await expect(page).toHaveURL(/ville=/)
-  await expect(page.getByRole('button', { name: 'Filtrer (2)' })).toBeVisible()
+  await page.getByRole('button', { name: 'Près de moi' }).click()
   await expect(dishes.first()).toContainText(/à [\d,]+ km/)
   // La position ne se retrouve jamais dans l'adresse
   expect(page.url()).not.toContain('6.37')
-
-  // Le tri par distance s'annule
-  await page.getByRole('button', { name: 'Filtrer (2)' }).click()
-  await sheet.getByRole('button', { name: 'Ne plus trier par distance' }).click()
-  await sheet.getByRole('button', { name: 'Voir les plats' }).click()
+  await page.getByRole('button', { name: 'Ne plus trier par distance' }).click()
   await expect(dishes.first()).toContainText('Cotonou')
+
+  // La ville est retenue, même sur une autre page puis au retour
+  await page.getByRole('button', { name: /^Ville/ }).click()
+  const sheet = page.getByRole('dialog', { name: 'Où êtes-vous ?' })
+  await expect(sheet).toBeVisible()
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([])
+  await sheet.getByRole('radio', { name: 'Cotonou' }).click()
+  await expect(page).toHaveURL(/ville=/)
+  await page.goto('/vendre')
+  await expect(page.getByRole('button', { name: 'Ville : Cotonou' })).toBeVisible()
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await expect(page.getByRole('button', { name: 'Ville : Cotonou' })).toBeVisible()
 
   // La carte mène à la vente
   await dishes.first().getByRole('link').click()
@@ -72,7 +73,6 @@ test('cherche, filtre par ville et trie par distance', async ({ page }) => {
 test('explique quand la position est refusée', async ({ page, context }) => {
   await context.clearPermissions()
   await page.goto('/', { waitUntil: 'networkidle' })
-  await page.getByRole('button', { name: 'Filtrer' }).click()
   await page.getByRole('button', { name: 'Près de moi' }).click()
-  await expect(page.getByText('Position introuvable. Choisissez plutôt une ville.')).toBeVisible()
+  await expect(page.getByText(/^Position introuvable/)).toBeVisible()
 })

@@ -77,3 +77,5 @@
 | 2026-12-30 | 12 | Alertes npm restantes | dans les outils de construction seulement, absents de l'image du site | à relire à chaque mise à jour de Nuxt |
 | 2026-12-30 | 12 | Photos des plats d'essai | 25 photos libres de Wikimedia Commons, presque toutes de plats béninois, auteurs cités | juger les écrans comme en vrai |
 | 2026-12-30 | 12 | Choix des plats d'essai | différents pour chaque plat et chaque vendeuse, aucun pour certains | les mêmes partout faisaient croire que le site les imposait |
+| 2026-12-30 | 13 | Vente finie, plats encore au panier | ils en sortent seuls, avec un message | on ne laisse pas espérer un plat impossible |
+| 2026-12-30 | 13 | Ville choisie | retenue dans un cookie du site, un an | l'accueil arrive déjà trié, sans demander à nouveau |

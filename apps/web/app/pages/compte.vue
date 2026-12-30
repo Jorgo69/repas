@@ -5,11 +5,12 @@
   @ Description: Compte de la personne : son contact, sa boutique, se déconnecter.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 23:28
+  @ Modified time: Mercredi 30 Décembre 2026 08:43
 -->
 <script setup lang="ts">
 import { sessionsDestroy, useAction, useMeShow } from '@repas/contracts'
 import { UiButton, UiCard, UiNotice, readablePhone } from '@repas/ui'
+import { CircleUser, LogOut, ReceiptText, ShieldCheck, Store } from '@lucide/vue'
 
 definePageMeta({ middleware: 'connecte' })
 const { data: me, isPending, error, refetch } = useMeShow()
@@ -26,10 +27,10 @@ const leave = useAction(async () => {
 <template>
   <PageTitle title="Mon compte" />
   <QueryState :pending="isPending" :error @retry="refetch()">
-    <UiCard><b>{{ me?.phone ? readablePhone(me.phone) : me?.email }}</b><p class="text-help text-soft">Jamais montré au public.</p></UiCard>
-    <UiCard href="/mes-commandes"><b>Mes commandes</b><p class="text-help text-soft">Suivre et retrouver</p></UiCard>
-    <UiCard href="/ma-boutique"><b>Ma boutique</b><p class="text-help text-soft">Vendre vos plats</p></UiCard>
+    <UiCard class="grid gap-1.5"><IconLine :icon="CircleUser"><b>{{ me?.phone ? readablePhone(me.phone) : me?.email }}</b></IconLine><IconLine :icon="ShieldCheck" class="text-soft">Jamais montré au public.</IconLine></UiCard>
+    <EntryCard href="/mes-commandes" :icon="ReceiptText" title="Mes commandes" text="Suivre et retrouver" />
+    <EntryCard href="/ma-boutique" :icon="Store" title="Ma boutique" text="Vendre vos plats" />
     <UiNotice v-if="leave.message.value" tone="error">{{ leave.message.value }}</UiNotice>
-    <UiButton variant="secondary" :pending="leave.pending.value" @click="leave.run()">Se déconnecter</UiButton>
+    <UiButton variant="secondary" :pending="leave.pending.value" @click="leave.run()"><LogOut :size="20" aria-hidden="true" />Se déconnecter</UiButton>
   </QueryState>
 </template>

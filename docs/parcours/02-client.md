@@ -92,6 +92,11 @@ sequenceDiagram
 - **Il fait :** ajoute, retire, choisit sa portion. Le prix change sous ses yeux.
 - **Ça tourne mal :** choix obligatoire oublié, on l'amène dessus ; option épuisée, elle est grisée avec le mot « épuisé » ; plat épuisé, « Prévenez-moi » ; maximum par client atteint, on le lui dit.
 
+### Le panier
+- **Il voit partout :** le nombre de plats choisis. Le panier range les plats par vendeuse, et chacune se paie à part ([décision 23](../decisions/23-une-vraie-boutique.md)).
+- **Il fait :** change une quantité, enlève un plat, peut l'annuler.
+- **Ça tourne mal :** vente finie, ses plats sortent du panier et on le lui dit.
+
 ### 4. Où et quand
 - **Il voit :** seulement les jours prévus par la vendeuse.
 - **Il écrit toujours une indication :** « portail bleu, en face de la pharmacie ».

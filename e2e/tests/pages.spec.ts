@@ -3,13 +3,16 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mercredi 30 Décembre 2026 00:49
  * @ Description: Chaque page, claire et sombre : lisible par un lecteur d'écran, sans débordement ni erreur cachée.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 08:43
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { send, signIn } from './person.ts'
 import { openTeam } from './team.ts'
 
-const OPEN = ['/', '/vendre', '/connexion', '/conditions-client', '/conditions-vendeur', '/vente/essai-2', '/vente/essai-2/commander', '/vente/inconnue', '/page-inconnue']
+const OPEN = ['/', '/vendre', '/connexion', '/panier', '/conditions-client', '/conditions-vendeur', '/vente/essai-2', '/vente/essai-2/commander', '/vente/inconnue', '/page-inconnue']
 const PERSONAL = ['/compte', '/mes-commandes', '/ma-boutique', '/ma-boutique/avis', '/ma-boutique/fiche', '/ma-boutique/gains', '/ma-boutique/livraison', '/ma-boutique/plats', '/ma-boutique/plats/nouveau', '/ma-boutique/problemes', '/ma-boutique/ventes', '/ma-boutique/ventes/nouvelle']
 const TEAM = ['/', '/comptes', '/boutiques', '/commandes', '/reclamations', '/aide', '/remboursements', '/retraits', '/paiements', '/caisse', '/a-verifier', '/catalogue', '/villes', '/mots', '/reglages', '/equipe', '/journal', '/technique']
 
