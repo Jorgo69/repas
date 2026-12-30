@@ -5,12 +5,12 @@
   @ Description: Prix de livraison : les nôtres ou les siens, et jusqu'où elle livre.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 22:52
+  @ Modified time: Mercredi 30 Décembre 2026 14:08
 -->
 <script setup lang="ts">
 import { myShopDeliveryPricesDestroy, myShopDeliveryPricesUpdate, myShopUpdate, useAction, useMyShopDeliveryPricesShow } from '@repas/contracts'
 import { UiButton, UiCard, UiInput, UiMoneyInput, UiNotice, UiSegmented, money, showToast } from '@repas/ui'
-import { Trash2 } from '@lucide/vue'
+import { Plus, Store, Trash2, Wallet } from '@lucide/vue'
 
 definePageMeta({ middleware: 'connecte', layout: 'seller' })
 const { data, isPending, error, refetch } = useMyShopDeliveryPricesShow()
@@ -44,8 +44,8 @@ const save = useAction(async () => {
 <template>
   <PageTitle title="Livraison" back="/ma-boutique/fiche" text="Le client paie la livraison avec sa commande, selon la distance." />
   <QueryState :pending="isPending" :error @retry="refetch()">
-    <form class="grid gap-5" @submit.prevent="save.run()">
-      <UiSegmented v-model="source" label="Prix utilisés" :options="[{ value: 'platform', label: 'Nos modèles' }, { value: 'own', label: 'Mes prix' }]" />
+    <form class="grid max-w-2xl gap-5" @submit.prevent="save.run()">
+      <UiSegmented v-model="source" label="Prix utilisés" :options="[{ value: 'platform', label: 'Nos modèles', icon: Store }, { value: 'own', label: 'Mes prix', icon: Wallet }]" />
       <UiCard v-if="source === 'platform'" flush>
         <dl><div v-for="tier in data?.models" :key="tier.max_distance_m" class="flex min-h-12 items-center justify-between border-b border-line px-3.5 last:border-0"><dt>Jusqu’à {{ km(tier.max_distance_m) }} km</dt><dd class="font-bold tabular-nums">{{ money(tier.price) }}</dd></div></dl>
       </UiCard>
@@ -56,7 +56,7 @@ const save = useAction(async () => {
           <UiMoneyInput v-model="tier.price" :label="`Prix, ligne ${i + 1}`" :error="save.field(`tiers.${i}.price`)" />
           <UiButton variant="quiet" icon :label="`Enlever la ligne ${i + 1}`" :disabled="tiers.length === 1" @click="tiers.splice(i, 1)"><Trash2 :size="20" aria-hidden="true" /></UiButton>
         </div>
-        <UiButton variant="secondary" :disabled="tiers.length >= 12" @click="tiers.push({ km: '', price: null })">Ajouter une distance</UiButton>
+        <UiButton variant="secondary" :disabled="tiers.length >= 12" @click="tiers.push({ km: '', price: null })"><Plus :size="20" aria-hidden="true" />Ajouter une distance</UiButton>
       </fieldset>
       <UiInput v-model="limit" label="Je livre jusqu’à" inputmode="decimal" optional help="Vide : aussi loin que les prix ci-dessus." :error="save.field('max_delivery_distance_m')"><template #after>km</template></UiInput>
       <UiNotice v-if="save.message.value" tone="error">{{ save.message.value }}</UiNotice>

@@ -5,11 +5,12 @@
   @ Description: Une vente : où elle en est, la partager, l'arrêter, la changer seulement cette semaine.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 00:30
+  @ Modified time: Mercredi 30 Décembre 2026 14:08
 -->
 <script setup lang="ts">
 import { myShopSalesOpen, myShopSalesPause, myShopSalesSoldOutOptions, myShopSalesUpdate, myShopWeeklyPlansSkip, useAction, type MyShopSalesStoreBody } from '@repas/contracts'
 import { UiButton, UiCard, UiChoice, UiDishRow, UiEmpty, UiNotice, UiPill, showToast } from '@repas/ui'
+import { CalendarX, Clock, CookingPot, DoorOpen, MessageCircle, Pause, Pencil, Play, Share2, SlidersHorizontal, SquarePen, Store, Truck, UtensilsCrossed } from '@lucide/vue'
 import type { SaleValues } from '~/components/shop/SaleForm.vue'
 
 definePageMeta({ middleware: 'connecte', layout: 'seller' })
@@ -67,37 +68,42 @@ async function submit(body: MyShopSalesStoreBody): Promise<void> {
       <ShopSaleForm v-model="values" :submit label="Enregistrer" :dishes-only="live" :taken />
       <UiButton variant="quiet" @click="values = null">Ne rien changer</UiButton>
     </template>
-    <template v-else>
-      <UiCard class="grid gap-2">
-        <UiPill class="w-fit" :tone="SALE_STATES[sale.status].tone">{{ SALE_STATES[sale.status].label }}</UiPill>
-        <p v-if="upcoming">Ouvre {{ sayMoment(sale.opens_at) }}, toute seule.</p>
-        <p>Commandes jusqu’à <b>{{ sayMoment(sale.closes_at) }}</b></p>
-        <ul><li v-for="slot in sale.slots" :key="slot.id">{{ sale.allows_delivery ? 'Livré' : 'À retirer' }} {{ saySlot(slot) }}<span v-if="slot.is_closed" class="text-soft">, déplacé</span></li></ul>
-        <p v-if="sale.cancel_reason">Raison : {{ sale.cancel_reason }}</p>
-      </UiCard>
-      <UiNotice v-if="problem" tone="error">{{ problem }}</UiNotice>
-      <UiNotice v-if="sale.status === 'draft'" tone="wait">L’heure limite est passée avant l’ouverture. Choisissez de nouvelles dates.</UiNotice>
-      <UiNotice v-else-if="upcoming && shop?.status !== 'approved'" tone="wait">Elle s’ouvrira dès que votre compte est validé.</UiNotice>
-      <UiButton v-if="Object.keys(taken).length && !upcoming" :href="`/ma-boutique/ventes/${id}/commandes`" block>Voir les commandes</UiButton>
-      <UiButton v-if="sale.status === 'open'" variant="secondary" :href="`/ma-boutique/ventes/${id}/saisir`" block>Saisir une commande reçue en privé</UiButton>
-      <ShopShareSale v-if="sale.status === 'open'" :slug="sale.slug" :text="`${sale.dishes.map((dish) => dish.name).join(', ')} : commandez avant ${sayMoment(sale.closes_at)}`" />
-      <section class="grid gap-3">
-        <h2 class="text-sub font-bold">Plats</h2>
-        <UiDishRow v-for="dish in sale.dishes" :key="dish.id" :name="dish.name" :price="dish.price" :photo="dish.photo" :details="`${counted(dish.taken_quantity)} sur ${dish.max_quantity}`" />
-      </section>
-      <div class="grid gap-3">
-        <UiButton v-if="sale.status === 'ready' && shop?.status === 'approved'" block :pending="open.pending.value" @click="open.run()">Ouvrir maintenant</UiButton>
-        <UiButton v-if="sale.status === 'paused'" block :pending="open.pending.value" @click="open.run()">Reprendre les commandes</UiButton>
-        <UiButton v-if="upcoming || live" :variant="sale.status === 'draft' ? 'primary' : 'secondary'" block @click="edit">{{ sale.status === 'draft' ? 'Choisir de nouvelles dates' : live ? 'Changer les plats' : 'Changer seulement cette semaine' }}</UiButton>
-        <UiButton v-if="upcoming && sale.plan && sale.week_start" variant="secondary" block :pending="skip.pending.value" @click="skip.run()">Pas cette semaine</UiButton>
-        <UiButton v-if="sale.status === 'open'" variant="secondary" block :pending="pause.pending.value" @click="pause.run()">Arrêter de prendre des commandes</UiButton>
+    <div v-else class="grid grid-cols-[minmax(0,1fr)] items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-6">
+      <div class="grid gap-5">
+        <UiCard class="grid gap-2 lg:p-5">
+          <UiPill class="w-fit" :tone="SALE_STATES[sale.status].tone">{{ SALE_STATES[sale.status].label }}</UiPill>
+          <IconLine v-if="upcoming" :icon="DoorOpen">Ouvre {{ sayMoment(sale.opens_at) }}, toute seule.</IconLine>
+          <IconLine :icon="Clock">Commandes jusqu’à <b>{{ sayMoment(sale.closes_at) }}</b></IconLine>
+          <ul class="grid gap-2"><li v-for="slot in sale.slots" :key="slot.id"><IconLine :icon="sale.allows_delivery ? Truck : Store">{{ sale.allows_delivery ? 'Livré' : 'À retirer' }} {{ saySlot(slot) }}<span v-if="slot.is_closed" class="text-soft">, déplacé</span></IconLine></li></ul>
+          <IconLine v-if="sale.cancel_reason" :icon="MessageCircle">Raison : {{ sale.cancel_reason }}</IconLine>
+        </UiCard>
+        <UiNotice v-if="problem" tone="error">{{ problem }}</UiNotice>
+        <UiNotice v-if="sale.status === 'draft'" tone="wait">L’heure limite est passée avant l’ouverture. Choisissez de nouvelles dates.</UiNotice>
+        <UiNotice v-else-if="upcoming && shop?.status !== 'approved'" tone="wait">Elle s’ouvrira dès que votre compte est validé.</UiNotice>
+        <div v-if="sale.status === 'open' || (Object.keys(taken).length && !upcoming)" class="grid gap-3 lg:auto-cols-fr lg:grid-flow-col">
+          <UiButton v-if="Object.keys(taken).length && !upcoming" :href="`/ma-boutique/ventes/${id}/commandes`" block><CookingPot :size="20" aria-hidden="true" />Voir les commandes</UiButton>
+          <UiButton v-if="sale.status === 'open'" variant="secondary" :href="`/ma-boutique/ventes/${id}/saisir`" block><SquarePen :size="20" class="shrink-0" aria-hidden="true" />Saisir une commande reçue en privé</UiButton>
+        </div>
+        <UiCard v-if="sale.status === 'open'" class="grid gap-3 lg:p-5"><IconTitle :icon="Share2">Partager</IconTitle><ShopShareSale :slug="sale.slug" :text="`${sale.dishes.map((dish) => dish.name).join(', ')} : commandez avant ${sayMoment(sale.closes_at)}`" /></UiCard>
+        <section class="grid gap-3">
+          <IconTitle :icon="UtensilsCrossed">Plats</IconTitle>
+          <UiDishRow v-for="dish in sale.dishes" :key="dish.id" :name="dish.name" :price="dish.price" :photo="dish.photo" :details="`${counted(dish.taken_quantity)} sur ${dish.max_quantity}`" />
+        </section>
       </div>
-      <details v-if="live && choices.length">
-        <summary class="min-h-12 cursor-pointer content-center font-semibold text-link">Un choix est épuisé</summary>
-        <UiChoice v-for="choice in choices" :key="choice.id" type="switch" :label="choice.label" :help="choice.dish" :model-value="!sale.sold_out_options.includes(choice.id)" @update:model-value="soldOut.run(choice.id, !$event)" />
-      </details>
-      <ShopMoveSlot v-if="(live || sale.status === 'closed') && movable.length" :sale-id="id" :slots="movable" :refresh="reload" />
-      <ShopCancelSale v-if="live || sale.status === 'closed' || (upcoming && !sale.plan)" :sale-id="id" :refresh="reload" />
-    </template>
+      <section v-if="!['done', 'cancelled'].includes(sale.status)" aria-label="Gérer cette vente" class="grid gap-3 xl:sticky xl:top-8 xl:rounded-card xl:border xl:border-line xl:p-5">
+        <IconTitle :icon="SlidersHorizontal">Gérer cette vente</IconTitle>
+        <UiButton v-if="sale.status === 'ready' && shop?.status === 'approved'" block :pending="open.pending.value" @click="open.run()"><DoorOpen :size="20" aria-hidden="true" />Ouvrir maintenant</UiButton>
+        <UiButton v-if="sale.status === 'paused'" block :pending="open.pending.value" @click="open.run()"><Play :size="20" aria-hidden="true" />Reprendre les commandes</UiButton>
+        <UiButton v-if="upcoming || live" :variant="sale.status === 'draft' ? 'primary' : 'secondary'" block @click="edit"><Pencil :size="20" class="shrink-0" aria-hidden="true" />{{ sale.status === 'draft' ? 'Choisir de nouvelles dates' : live ? 'Changer les plats' : 'Changer seulement cette semaine' }}</UiButton>
+        <UiButton v-if="upcoming && sale.plan && sale.week_start" variant="secondary" block :pending="skip.pending.value" @click="skip.run()"><CalendarX :size="20" aria-hidden="true" />Pas cette semaine</UiButton>
+        <UiButton v-if="sale.status === 'open'" variant="secondary" block :pending="pause.pending.value" @click="pause.run()"><Pause :size="20" class="shrink-0" aria-hidden="true" />Arrêter de prendre des commandes</UiButton>
+        <ShopMoveSlot v-if="(live || sale.status === 'closed') && movable.length" :sale-id="id" :slots="movable" :refresh="reload" />
+        <details v-if="live && choices.length">
+          <summary class="min-h-12 cursor-pointer content-center font-semibold text-link">Un choix est épuisé</summary>
+          <UiChoice v-for="choice in choices" :key="choice.id" type="switch" :label="choice.label" :help="choice.dish" :model-value="!sale.sold_out_options.includes(choice.id)" @update:model-value="soldOut.run(choice.id, !$event)" />
+        </details>
+        <ShopCancelSale v-if="live || sale.status === 'closed' || (upcoming && !sale.plan)" :sale-id="id" :refresh="reload" />
+      </section>
+    </div>
   </QueryState>
 </template>

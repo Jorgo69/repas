@@ -3,10 +3,14 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:38
   @ Description: Nouvelle vente : chaque semaine, déjà remplie avec les habitudes, ou juste une fois.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 14:08
 -->
 <script setup lang="ts">
 import { myShopSalesStore, myShopWeeklyPlansStore, type MyShopSalesStoreBody, type MyShopWeeklyPlansStoreBody } from '@repas/contracts'
 import { UiSegmented, showToast, type DayRole } from '@repas/ui'
+import { CalendarDays, Repeat } from '@lucide/vue'
 import type { PlanValues } from '~/components/shop/PlanForm.vue'
 import type { SaleValues } from '~/components/shop/SaleForm.vue'
 
@@ -34,7 +38,7 @@ async function saveSale(body: MyShopSalesStoreBody): Promise<void> { await mySho
 
 <template>
   <PageTitle title="Nouvelle vente" back="/ma-boutique/ventes" />
-  <UiSegmented v-model="form.kind" label="Rythme" :options="[{ value: 'week', label: 'Chaque semaine' }, { value: 'once', label: 'Juste une fois' }]" />
+  <UiSegmented v-model="form.kind" class="lg:max-w-md" label="Rythme" :options="[{ value: 'week', label: 'Chaque semaine', icon: Repeat }, { value: 'once', label: 'Juste une fois', icon: CalendarDays }]" />
   <ShopPlanForm v-if="form.kind === 'week'" v-model="form.plan" :submit="savePlan" label="Enregistrer ma semaine" />
   <ShopSaleForm v-else v-model="form.sale" :submit="saveSale" label="Enregistrer cette vente" />
 </template>

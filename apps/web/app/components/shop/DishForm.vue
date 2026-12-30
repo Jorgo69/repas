@@ -5,11 +5,12 @@
   @ Description: Fiche d'un plat, pour l'ajouter ou le changer. Demande confirmation quand le prix surprend.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mardi 29 Décembre 2026 22:52
+  @ Modified time: Mercredi 30 Décembre 2026 14:08
 -->
 <script setup lang="ts">
 import { contactWarning, useAction, useCategoriesIndex, type MyShopDishesStoreBody } from '@repas/contracts'
-import { UiButton, UiDialog, UiInput, UiMoneyInput, UiNotice, UiPhotoPicker, UiSelect, money } from '@repas/ui'
+import { UiButton, UiCard, UiDialog, UiInput, UiMoneyInput, UiNotice, UiPhotoPicker, UiSelect, money } from '@repas/ui'
+import { ListChecks } from '@lucide/vue'
 import type { Group } from './OptionGroups.vue'
 
 export interface DishValues { name: string; category_id: string; price: number | null; description: string; photo_file_id: string | null; option_groups: Group[] }
@@ -38,20 +39,24 @@ function check(): void {
 </script>
 
 <template>
-  <form class="grid gap-5" @submit.prevent="check">
-    <UiPhotoPicker v-model="dish.photo_file_id" v-model:sending="sending" label="Votre photo" help="Votre vrai plat, sans numéro dessus." :current="photo" :send="picker.send" :follow="picker.follow" :error="save.field('photo_file_id') ?? photoProblem" />
-    <UiInput v-model="dish.name" label="Nom du plat" :maxlength="80" :error="save.field('name') ?? contactWarning(dish.name)" />
-    <UiMoneyInput v-model="dish.price" label="Votre prix" :error="save.field('price')" />
-    <UiSelect v-model="dish.category_id" label="Catégorie" :options :error="save.field('category_id')" />
-    <ShopCategoryProposal />
-    <UiInput v-model="dish.description" label="Description" multiline optional :maxlength="500" :error="save.field('description') ?? contactWarning(dish.description)" />
-    <section class="grid gap-3">
-      <h2 class="text-sub font-bold">Choix du client</h2>
-      <p class="text-soft">Gardez ce que vous proposez, enlevez le reste.</p>
-      <ShopOptionGroups v-model="dish.option_groups" :field="save.field" />
-    </section>
-    <UiNotice v-if="save.message.value" tone="error">{{ save.message.value }}</UiNotice>
-    <UiButton type="submit" block :pending="save.pending.value" :disabled="sending">{{ sending ? 'Envoi de la photo…' : label }}</UiButton>
+  <form class="grid grid-cols-[minmax(0,1fr)] items-start gap-5 xl:grid-cols-2 xl:gap-6" @submit.prevent="check">
+    <UiCard class="grid gap-5 lg:p-5">
+      <UiPhotoPicker v-model="dish.photo_file_id" v-model:sending="sending" label="Votre photo" help="Votre vrai plat, sans numéro dessus." :current="photo" :send="picker.send" :follow="picker.follow" :error="save.field('photo_file_id') ?? photoProblem" />
+      <UiInput v-model="dish.name" label="Nom du plat" :maxlength="80" :error="save.field('name') ?? contactWarning(dish.name)" />
+      <UiMoneyInput v-model="dish.price" label="Votre prix" :error="save.field('price')" />
+      <UiSelect v-model="dish.category_id" label="Catégorie" :options :error="save.field('category_id')" />
+      <ShopCategoryProposal />
+      <UiInput v-model="dish.description" label="Description" multiline optional :maxlength="500" :error="save.field('description') ?? contactWarning(dish.description)" />
+    </UiCard>
+    <div class="grid gap-5">
+      <UiCard class="grid gap-3 lg:p-5">
+        <IconTitle :icon="ListChecks">Choix du client</IconTitle>
+        <p class="text-soft">Gardez ce que vous proposez, enlevez le reste.</p>
+        <ShopOptionGroups v-model="dish.option_groups" :field="save.field" />
+      </UiCard>
+      <UiNotice v-if="save.message.value" tone="error">{{ save.message.value }}</UiNotice>
+      <UiButton type="submit" block :pending="save.pending.value" :disabled="sending">{{ sending ? 'Envoi de la photo…' : label }}</UiButton>
+    </div>
     <UiDialog v-model:open="asking" :title="`C’est bien ${money(dish.price ?? 0)} ?`" text="Ce prix est inhabituel pour un plat.">
       <UiButton block @click="save.run()">Oui, c’est mon prix</UiButton>
       <UiButton variant="secondary" block @click="asking = false">Corriger</UiButton>

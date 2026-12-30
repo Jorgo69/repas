@@ -3,6 +3,9 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mardi 29 Décembre 2026 22:11
   @ Description: Changer un plat, le retirer des prochaines ventes ou l'y remettre.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 14:08
 -->
 <script setup lang="ts">
 import { getMyShopDishesIndexQueryKey, myShopDishesUpdate, useAction, useMyShopDishesIndex, type MyShopDishesStoreBody } from '@repas/contracts'
@@ -49,7 +52,7 @@ const toggle = useAction(async () => {
       <UiNotice v-if="dish.status === 'hidden_by_team'" tone="error">Notre équipe a masqué ce plat. La raison est dans votre message.</UiNotice>
       <ShopDishForm v-model="values" :photo="dish.photo?.medium ?? dish.photo?.small" :photo-problem="dish.own_photo?.state === 'refused' ? dish.own_photo.reason : null" :submit label="Enregistrer" />
       <UiNotice v-if="toggle.message.value" tone="error">{{ toggle.message.value }}</UiNotice>
-      <UiButton v-if="dish.status !== 'hidden_by_team'" variant="quiet" :pending="toggle.pending.value" @click="toggle.run()">{{ dish.status === 'archived' ? 'Remettre dans mes ventes' : 'Retirer de mes ventes' }}</UiButton>
+      <UiButton v-if="dish.status !== 'hidden_by_team'" variant="quiet" class="w-fit justify-self-center" :pending="toggle.pending.value" @click="toggle.run()">{{ dish.status === 'archived' ? 'Remettre dans mes ventes' : 'Retirer de mes ventes' }}</UiButton>
     </template>
   </QueryState>
 </template>

@@ -86,3 +86,5 @@
 | 2026-12-30 | 13 | Ordre des vendeuses | la note est pondérée par le nombre d'avis | un seul 5 sur 5 ne passe pas devant quarante bons avis |
 | 2026-12-30 | 13 | Bouton « Payer » | toujours actif : il nomme ce qui manque au lieu d'être gris | un bouton gris n'explique rien |
 | 2026-12-30 | 13 | « Mes commandes » | « En cours » d'abord, puis « Passées » | on vient surtout voir ce qui arrive |
+| 2026-12-30 | 13 | Accueil vendeuse | quatre chiffres : commandés, disponible, avis, abonnés ; cachés tant que la première vente n'est pas prête | avant, seules les étapes à finir comptent |
+| 2026-12-30 | 13 | Pièce et numéro de retrait | dans l'espace vendeuse, avec son menu | on y revient depuis la boutique sans perdre ses repères |

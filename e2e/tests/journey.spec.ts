@@ -5,7 +5,7 @@
  * @ Description: Le parcours entier sur un petit écran : du compte de la vendeuse à son argent versé, uniquement par les écrans.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 10:25
+ * @ Modified time: Mercredi 30 Décembre 2026 14:08
  */
 import { expect, test } from '@playwright/test'
 import { draw } from './drawing.ts'
@@ -92,7 +92,7 @@ test('du compte de la vendeuse à son argent versé', async ({ page, request, br
   // Elle remet le plat contre le code, puis demande son argent
   await page.reload()
   await page.getByRole('link', { name: 'Voir les commandes' }).click()
-  await page.getByText(/^Remettre \(1\)/).click()
+  await page.getByText(/^Remettre \(1\)/).filter({ visible: true }).click()
   await page.getByRole('button', { name: 'Remettre', exact: true }).click()
   await page.getByLabel('Code du client').fill(code)
   await expect(page.getByRole('dialog')).toBeHidden()

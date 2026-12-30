@@ -126,6 +126,9 @@ Elle la règle **une seule fois** ; elle se répète ensuite toute seule ([déci
 - **Une semaine différente :** elle change ses plats ou ses jours « Seulement cette semaine ».
 - **La veille de l'ouverture :** un rappel avec « C'est bon » et « Pas cette semaine ».
 
+### Sur ordinateur
+Les mêmes pages, avec la largeur en plus : un menu fixe à gauche (avec les avis et les problèmes, rangés ailleurs sur téléphone), et deux colonnes quand elles évitent un aller-retour. Pour les commandes d'un jour, la cuisine et la remise sont côte à côte ; sur téléphone, on passe de l'une à l'autre.
+
 ## États
 
 ### Compte vendeur
