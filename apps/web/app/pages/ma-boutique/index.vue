@@ -5,10 +5,10 @@
   @ Description: Accueil de la vendeuse : où en est son compte, et la seule chose à faire ensuite.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 00:14
+  @ Modified time: Mercredi 30 Décembre 2026 00:30
 -->
 <script setup lang="ts">
-import { useMyShopClaimsIndex, useMyShopDishesIndex } from '@repas/contracts'
+import { useMyShopClaimsIndex, useMyShopDishesIndex, useMyShopFollowersCount } from '@repas/contracts'
 import { UiButton, UiCard, UiNotice, UiPill } from '@repas/ui'
 import { Check, Circle } from '@lucide/vue'
 
@@ -17,6 +17,7 @@ const { data: shop, isPending, error, refetch } = useShop()
 const { data: dishes } = useMyShopDishesIndex()
 const { data: claims } = useMyShopClaimsIndex()
 const toAnswer = computed(() => claims.value?.data.filter((one) => one.status === 'reported').length ?? 0)
+const { data: followers } = useMyShopFollowersCount()
 const { sales, plans } = useSales()
 const sale = computed(() => sales.data.value?.data.find((one) => !['done', 'cancelled'].includes(one.status)))
 const steps = computed(() => (shop.value ? [
@@ -48,6 +49,7 @@ const next = computed(() => steps.value.find((step) => !step.done))
         <span class="flex items-start justify-between gap-3"><b>{{ sale.dishes.map((dish) => dish.name).join(', ') }}</b><UiPill :tone="SALE_STATES[sale.status].tone">{{ SALE_STATES[sale.status].label }}</UiPill></span>
         <span>{{ sale.status === 'ready' ? `Ouvre ${sayMoment(sale.opens_at)}` : `Commandes jusqu’à ${sayMoment(sale.closes_at)}` }}</span>
       </UiCard>
+      <p v-if="followers?.count" class="text-soft"><b>{{ followers.count }}</b> {{ followers.count > 1 ? 'personnes vous suivent. Elles reçoivent' : 'personne vous suit. Elle reçoit' }} un email à chaque vente.</p>
     </template>
   </QueryState>
 </template>

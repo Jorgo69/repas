@@ -8,32 +8,47 @@
  * @ Create Time: Mardi 29 Décembre 2026 23:01
  *
  * @ Description: Payer une commande depuis sa page de suivi.
+ *
+ * @ Modified by: Ibra Le Jorgo
+ *
+ * @ Email: ibralejorgo@gmail.com
+ *
+ * @ Modified time: Mercredi 30 Décembre 2026 00:30
  */
 
 declare(strict_types=1);
 
 namespace App\Modules\Payments\Controllers;
 
+use App\Modules\Identity\Services\Consents;
 use App\Modules\Orders\Services\TrackingLink;
 use App\Modules\Payments\Enums\PaymentStatus;
 use App\Modules\Payments\Models\Payment;
 use App\Modules\Payments\Services\Payments;
+use App\Shared\Errors\ApiException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 final class PaymentController
 {
     public function __construct(private readonly TrackingLink $links, private readonly Payments $payments) {}
 
     /**
-     * Lance ou relance le paiement. Sans adresse : la commande est déjà payée.
+     * Lance ou relance le paiement. Sans adresse : la commande est déjà payée. Saisie par la vendeuse : le client accepte d'abord les conditions.
      *
      * @status 201
      *
      * @response array{url: string|null}
      */
-    public function store(string $token): JsonResponse
+    public function store(Request $request, Consents $consents, string $token): JsonResponse
     {
-        return new JsonResponse(['url' => $this->payments->start($this->links->find($token))], 201);
+        $accepts = $request->validate(['accept_terms' => 'nullable|boolean'])['accept_terms'] ?? false;
+        $order = $this->links->find($token);
+        if ($order->mustAccept()) {
+            $accepts ? $consents->accept('client_terms', null, $order->id) : throw ApiException::field('accept_terms', 'Acceptez les conditions pour payer.');
+        }
+
+        return new JsonResponse(['url' => $this->payments->start($order)], 201);
     }
 
     /**

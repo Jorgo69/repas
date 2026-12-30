@@ -13,6 +13,7 @@ Morceaux de la commande du client.
 | `DeliveryPlace.vue` | Où livrer : une indication toujours, un repère ou la position pour le prix, et le prix tout de suite. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `OrderAmounts.vue` | Détail du total : plats, livraison, frais de paiement. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `RateOrder.vue` | Donner son avis, jamais obligatoire. | Ibra Le Jorgo | 30 Décembre 2026 |
+| `Reorder.vue` | Recommander en un clic : le panier se remplit tout seul, il ne reste qu'à payer. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `ReportProblem.vue` | Signaler un problème : quoi, une photo, et ce que le client veut. | Ibra Le Jorgo | 30 Décembre 2026 |
 <!-- fin inventaire -->
 

@@ -42,6 +42,7 @@ Table orders {
   released_at timestamptz [note: 'argent devenu disponible pour la vendeuse']
   call_requested_at timestamptz [note: 'le client demande à être appelé']
   delivery_proof varchar [note: 'code | declared']
+  is_entered_by_shop boolean [not null, note: 'reçue en privé : le client accepte les conditions avant de payer']
 }
 Table order_items {
   id uuid [pk]

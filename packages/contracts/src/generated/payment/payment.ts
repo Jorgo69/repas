@@ -19,7 +19,9 @@ import type {
   TrackingPaymentCheck200,
   TrackingPaymentCheck429,
   TrackingPaymentsStore200,
-  TrackingPaymentsStore429
+  TrackingPaymentsStore429,
+  TrackingPaymentsStoreBody,
+  ValidationExceptionResponse
 } from '../api.schemas.ts';
 
 import { call } from '../../call.ts';
@@ -27,6 +29,26 @@ import { call } from '../../call.ts';
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
 
 
 export const getTrackingPaymentsStoreUrl = (token: string,) => {
@@ -38,16 +60,17 @@ export const getTrackingPaymentsStoreUrl = (token: string,) => {
 }
 
 /**
- * @summary Lance ou relance le paiement. Sans adresse : la commande est déjà payée
+ * @summary Lance ou relance le paiement. Sans adresse : la commande est déjà payée. Saisie par la vendeuse : le client accepte d'abord les conditions
  */
-export const trackingPaymentsStore = async (token: string, options?: Parameters<typeof call>[1]): Promise<TrackingPaymentsStore200> => {
+export const trackingPaymentsStore = async (token: string,
+    trackingPaymentsStoreBody?: TrackingPaymentsStoreBody, options?: Parameters<typeof call>[1]): Promise<TrackingPaymentsStore200> => {
 
   return call<TrackingPaymentsStore200>(getTrackingPaymentsStoreUrl(token),
   {
     ...options,
-    method: 'POST'
-
-
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(trackingPaymentsStoreBody)
   }
 );}
 
@@ -57,7 +80,7 @@ export const trackingPaymentsStore = async (token: string, options?: Parameters<
 
 export const getTrackingPaymentsStoreMutationKey = () => ['trackingPaymentsStore'] as const;
 
-export const getTrackingPaymentsStoreMutationOptions = <TError = TrackingPaymentsStore429,
+export const getTrackingPaymentsStoreMutationOptions = <TError = ValidationExceptionResponse | TrackingPaymentsStore429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trackingPaymentsStore>>, TError,TrackingPaymentsStoreMutationVariables, TContext>, request?: SecondParameter<typeof call>}
 ): UseMutationOptions<Awaited<ReturnType<typeof trackingPaymentsStore>>, TError,TrackingPaymentsStoreMutationVariables, TContext> => {
 
@@ -72,9 +95,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof trackingPaymentsStore>>, TrackingPaymentsStoreMutationVariables> = (props) => {
-          const {token} = props ?? {};
+          const {token,data} = props ?? {};
 
-          return  trackingPaymentsStore(token,requestOptions)
+          return  trackingPaymentsStore(token,data,requestOptions)
         }
 
 
@@ -85,12 +108,12 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type TrackingPaymentsStoreMutationResult = NonNullable<Awaited<ReturnType<typeof trackingPaymentsStore>>>
+    export type TrackingPaymentsStoreMutationBody = TrackingPaymentsStoreBody | undefined
+    export type TrackingPaymentsStoreMutationError = ValidationExceptionResponse | TrackingPaymentsStore429
+    export type TrackingPaymentsStoreMutationVariables = {token: string;data?: TrackingPaymentsStoreBody}
 
-    export type TrackingPaymentsStoreMutationError = TrackingPaymentsStore429
-    export type TrackingPaymentsStoreMutationVariables = {token: string}
-
-    /** @summary Lance ou relance le paiement. Sans adresse : la commande est déjà payée */
-export const useTrackingPaymentsStore = <TError = TrackingPaymentsStore429,
+    /** @summary Lance ou relance le paiement. Sans adresse : la commande est déjà payée. Saisie par la vendeuse : le client accepte d'abord les conditions */
+export const useTrackingPaymentsStore = <TError = ValidationExceptionResponse | TrackingPaymentsStore429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trackingPaymentsStore>>, TError,TrackingPaymentsStoreMutationVariables, TContext>, request?: SecondParameter<typeof call>}
  , queryClient?: QueryClient): UseMutationReturnType<
         Awaited<ReturnType<typeof trackingPaymentsStore>>,

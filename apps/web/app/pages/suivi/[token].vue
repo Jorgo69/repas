@@ -5,11 +5,11 @@
   @ Description: Suivi d'une commande par son lien secret : payer, montrer le code, savoir où elle en est.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 00:14
+  @ Modified time: Mercredi 30 Décembre 2026 00:30
 -->
 <script setup lang="ts">
 import { trackingCallRequest, trackingPaymentCheck, trackingPaymentsStore, trackingPosition, useAction, useTrackingShow } from '@repas/contracts'
-import { UiButton, UiCard, UiNotice, UiTimeline, showToast, money } from '@repas/ui'
+import { UiButton, UiCard, UiChoice, UiNotice, UiTimeline, showToast, money } from '@repas/ui'
 import type { Position } from '~/components/place/LocateButton.vue'
 
 const token = String(useRoute().params.token)
@@ -30,8 +30,10 @@ async function check(): Promise<void> {
 onMounted(() => { void check(); clock = setInterval(() => { if (!document.hidden) void check() }, 5000) })
 onUnmounted(() => clearInterval(clock))
 
+/** Commande notée par la vendeuse : c'est au client d'accepter */
+const accepted = ref(false)
 const pay = useAction(async () => {
-  const { url } = await trackingPaymentsStore(token)
+  const { url } = await trackingPaymentsStore(token, { accept_terms: accepted.value })
   if (url) location.href = url
   else await refetch()
 })
@@ -49,8 +51,9 @@ const callMe = useAction(async () => { await trackingCallRequest(token); await r
       <header class="grid gap-1"><h1 class="text-title font-bold">{{ ORDER_WORDS[order.status] }}</h1><p class="text-soft">Commande {{ order.reference }}, {{ order.shop.name }}</p></header>
 
       <template v-if="order.status === 'to_pay'">
-        <UiNotice v-if="minutes > 0" tone="wait">Vos plats sont gardés encore {{ minutes }} min.</UiNotice>
-        <UiButton block :pending="pay.pending.value" @click="pay.run()">Payer maintenant</UiButton>
+        <UiNotice v-if="minutes > 0" tone="wait">Vos plats sont gardés {{ minutes > 90 ? `jusqu’à ${sayMoment(order.reserved_until!)}` : `encore ${minutes} min` }}.</UiNotice>
+        <template v-if="order.must_accept"><p>{{ order.shop.name }} a noté cette commande pour vous. Vérifiez-la avant de payer.</p><a href="/conditions-client" target="_blank" class="flex min-h-12 w-fit items-center font-semibold text-link">Lire les conditions, 1 minute</a><UiChoice v-model="accepted" label="J’accepte les conditions" /></template>
+        <UiButton block :disabled="order.must_accept && !accepted" :pending="pay.pending.value" @click="pay.run()">Payer maintenant</UiButton>
         <p class="text-center text-help text-soft">Vous avez déjà payé ? La page se met à jour toute seule.</p>
       </template>
       <template v-else-if="order.status === 'expired'">
@@ -86,6 +89,8 @@ const callMe = useAction(async () => { await trackingCallRequest(token); await r
         <ul class="grid gap-2"><li v-for="(item, i) in order.items" :key="i"><b>{{ item.quantity }} {{ item.name }}</b><p v-if="item.options.length" class="text-soft">{{ item.options.join(', ') }}</p></li></ul>
         <OrderAmounts :dishes="order.amounts.dishes" :delivery="order.mode === 'delivery' ? order.amounts.delivery : null" :payment-fee="order.amounts.payment_fee" />
       </section>
+      <OrderReorder v-if="order.reorder" :reorder="order.reorder" />
+      <SaleFollowShop v-if="!['to_pay', 'expired'].includes(order.status)" :shop="order.shop" />
       <OrderReportProblem v-if="order.claim_types.length" :token :types="order.claim_types" :total="order.amounts.total" :refresh="refetch" />
       <OrderChangeOrder v-if="order.can_change" :token :order :refresh="refetch" />
       <template v-if="isLive">

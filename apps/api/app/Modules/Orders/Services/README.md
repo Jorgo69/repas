@@ -20,6 +20,7 @@ Calculs et règles réutilisés par plusieurs classes du module.
 | `OrderView.php` | Ce que le client voit de sa commande. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `Portions.php` | Prend et rend des portions. La base tranche : jamais plus que le maximum, même à la même seconde. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `Release.php` | Rend l'argent d'une commande disponible pour la vendeuse, une seule fois. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `Reorder.php` | « Recommander » : retrouve les mêmes plats, composés pareil, dans la vente ouverte de la boutique. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `SecretLinks.php` | Fabrique les liens secrets et arrête ceux qui en cherchent au hasard. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `TrackingLink.php` | Lien secret de suivi. Il se recalcule, donc rien de lisible n'est gardé dans la base. | Ibra Le Jorgo | 29 Décembre 2026 |
 <!-- fin inventaire -->
