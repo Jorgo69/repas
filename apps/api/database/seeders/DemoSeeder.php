@@ -75,7 +75,7 @@ final class DemoSeeder extends Seeder
     }
 
     /**
-     * Un plat à composer : une protéine obligatoire, des suppléments au choix.
+     * Un plat, avec les choix propres à sa vendeuse.
      *
      * @param  array{int, string}  $offer  prix et photo
      */
@@ -83,12 +83,11 @@ final class DemoSeeder extends Seeder
     {
         [$price, $photo] = $offer;
         $dish = Dish::query()->create(['shop_id' => $shop->id, 'category_id' => $category->id, 'name' => $name, 'price' => $price, 'status' => 'active', 'photo_file_id' => $this->photo($photo, $shop->user_id)]);
-        if ($position < 4) {
-            foreach (['Protéine' => [1, 1, ['Œuf' => 0, 'Poisson' => 300, 'Poulet' => 500]], 'En plus' => [0, 2, ['Avocat' => 200, 'Piment' => 0, 'Alloco' => 200]]] as $title => [$min, $max, $options]) {
-                $group = $dish->groups()->create(['name' => $title, 'min_choices' => $min, 'max_choices' => $max, 'position' => $min ? 0 : 1, 'is_archived' => false]);
-                foreach (array_keys($options) as $rank => $option) {
-                    $group->options()->create(['name' => $option, 'extra_price' => $options[$option], 'position' => $rank, 'is_archived' => false]);
-                }
+        $rank = 0;
+        foreach (DemoChoices::of($shop->name, $name) as $title => [$min, $max, $options]) {
+            $group = $dish->groups()->create(['name' => $title, 'min_choices' => $min, 'max_choices' => $max, 'position' => $rank++, 'is_archived' => false]);
+            foreach (array_keys($options) as $place => $option) {
+                $group->options()->create(['name' => $option, 'extra_price' => $options[$option], 'position' => $place, 'is_archived' => false]);
             }
         }
         $sale->dishes()->create(['dish_id' => $dish->id, 'price' => $price, 'max_quantity' => 20 + 10 * $position, 'max_per_customer' => $position === 1 ? 2 : null, 'position' => $position]);

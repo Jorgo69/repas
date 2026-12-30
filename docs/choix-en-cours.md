@@ -76,3 +76,4 @@
 | 2026-12-30 | 12 | Vente ou boutique introuvable | vraie page 404 | Google n'enregistre pas nos erreurs |
 | 2026-12-30 | 12 | Alertes npm restantes | dans les outils de construction seulement, absents de l'image du site | à relire à chaque mise à jour de Nuxt |
 | 2026-12-30 | 12 | Photos des plats d'essai | 25 photos libres de Wikimedia Commons, presque toutes de plats béninois, auteurs cités | juger les écrans comme en vrai |
+| 2026-12-30 | 12 | Choix des plats d'essai | différents pour chaque plat et chaque vendeuse, aucun pour certains | les mêmes partout faisaient croire que le site les imposait |
