@@ -3,10 +3,14 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mercredi 30 Décembre 2026 00:01
   @ Description: Changer son jour, son lieu ou ses choix. Seul ce qui a le même prix se propose.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 11:26
 -->
 <script setup lang="ts">
 import { trackingUpdate, useAction, useSalesShow, type TrackingShow200, type TrackingUpdateBody } from '@repas/contracts'
 import { UiButton, UiChoice, UiDialog, UiInput, UiNotice, showToast } from '@repas/ui'
+import { Pencil } from '@lucide/vue'
 import type { Position } from '~/components/place/LocateButton.vue'
 
 const props = defineProps<{ token: string; order: TrackingShow200; refresh: () => Promise<unknown> }>()
@@ -54,7 +58,7 @@ const save = useAction(async () => {
 
 <template>
   <UiDialog v-model:open="open" title="Modifier ma commande" :text="`Au même prix, jusqu’à ${sayMoment(order.closes_at)}.`" sheet>
-    <template #trigger><UiButton variant="secondary" block>Modifier</UiButton></template>
+    <template #trigger><UiButton variant="secondary" block><Pencil :size="20" aria-hidden="true" />Modifier</UiButton></template>
     <form class="grid gap-4" @submit.prevent="save.run()">
       <fieldset v-if="sale && sale.slots.length > 1"><legend class="font-bold">Jour</legend><UiChoice v-for="slot in sale.slots" :key="slot.id" v-model="slotId" type="radio" name="jour" :value="slot.id" :label="saySlot(slot)" /></fieldset>
       <fieldset v-for="line in lines" :key="line.item.id" class="grid gap-2">

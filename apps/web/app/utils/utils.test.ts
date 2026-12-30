@@ -5,11 +5,11 @@
  * @ Description: Dates du Bénin et semaine type.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 10:25
+ * @ Modified time: Mercredi 30 Décembre 2026 11:26
  */
 
 import { describe, expect, it } from 'vitest'
-import { closesSoon, dayChoice, dayOf, fromLocal, sayDay, sayMoment, saySlot, toLocal } from './dates'
+import { capital, closesSoon, dayChoice, dayOf, fromLocal, sayDay, sayMoment, saySlot, toLocal } from './dates'
 import { readWeek, writeWeek } from './week-plan'
 
 describe('dates', () => {
@@ -44,6 +44,11 @@ describe('semaine', () => {
     expect(readWeek([O, null, null, null, null, null, null])).toContain('reçoit')
     expect(readWeek([O, null, O, D, null, null, null])).toContain('se suivre')
   })
+})
+
+it('met la majuscule au début seulement', () => {
+  expect(capital('samedi 9 janvier')).toBe('Samedi 9 janvier')
+  expect(capital('')).toBe('')
 })
 
 it('dit « bientôt fermé » dans les dernières 24 heures seulement', () => {

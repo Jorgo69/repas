@@ -5,7 +5,7 @@
  * @ Description: Parcours du client : composer, commander sans compte, payer (essai), suivre, retrouver ses commandes.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 09:49
+ * @ Modified time: Mercredi 30 Décembre 2026 11:26
  */
 
 import AxeBuilder from '@axe-core/playwright'
@@ -49,10 +49,13 @@ test('compose, commande sans compte, paie et suit', async ({ page, request, brow
 
   await expect(page.getByRole('heading', { name: 'Ma commande' })).toBeVisible()
   await page.getByRole('radiogroup', { name: 'Jour' }).getByRole('radio').first().check()
+  // Sans lieu, le total dit qu'il n'est pas complet
+  await expect(page.getByText('Total sans livraison')).toBeVisible()
   await page.getByLabel('Où livrer ?').fill('Portail vert, après la pharmacie')
   await page.getByLabel(/repère connu/).fill('calavi')
   await page.getByRole('button', { name: 'Marché de Calavi' }).click()
   await expect(page.getByText(/Livraison : /)).toBeVisible()
+  await expect(page.getByText('Total sans livraison')).toBeHidden()
   await page.getByLabel('Votre nom').fill('Koffi')
   await page.getByLabel('Votre numéro').fill(phone)
   await page.getByLabel('J’accepte les conditions').check()
@@ -100,6 +103,17 @@ test('vient chercher, avec un maximum par personne', async ({ page }) => {
   await page.getByRole('link', { name: /^Commander/ }).click()
   await page.getByText('Je viens chercher').click()
   await expect(page.getByText('L’adresse s’affiche après le paiement.')).toBeVisible()
-  await expect(page.getByText('Choisissez un jour.')).toBeVisible()
+  // Le bouton dit ce qui manque et y amène, sans rien envoyer
+  await page.getByRole('button', { name: 'Choisissez un jour' }).click()
+  const day = page.getByRole('radiogroup', { name: 'Jour' }).getByRole('radio').first()
+  await expect(day).toBeFocused()
+  await day.check()
+  await page.getByRole('button', { name: 'Donnez votre nom et votre numéro' }).click()
+  await expect(page.getByLabel('Votre nom')).toBeFocused()
+  await page.getByLabel('Votre nom').fill('Koffi')
+  await page.getByLabel('Votre numéro').fill(newPhone())
+  await page.getByRole('button', { name: 'Acceptez les conditions' }).click()
+  await page.getByLabel('J’accepte les conditions').check()
+  await expect(page.getByRole('button', { name: /^Payer \d/ })).toBeVisible()
   await sound(page, 'retrait')
 })
