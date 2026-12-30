@@ -5,7 +5,7 @@
   @ Description: Où livrer : une indication toujours, un repère ou la position pour le prix, et le prix tout de suite.
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 00:30
+  @ Modified time: Mercredi 30 Décembre 2026 15:08
 -->
 <script setup lang="ts">
 import { errorMessage, useDeliveryQuotesStore } from '@repas/contracts'
@@ -29,10 +29,12 @@ watch(() => [place.value.position, place.value.landmark?.id], () => {
 
 <template>
   <div class="grid gap-4">
-    <UiInput v-model="place.description" label="Où livrer ?" help="Portail bleu, en face de la pharmacie…" multiline :maxlength="300" :error="field('place.description')" />
-    <!-- Saisi par la vendeuse : sa position n'est pas celle du client -->
-    <PlaceLocateButton v-if="!byShop" v-model="place.position" />
-    <PlaceLandmarkPicker v-if="!place.position" v-model="place.landmark" :label="byShop ? 'Un repère connu, tout près' : 'Ou un repère connu, tout près'" :error="field('place.landmark_id')" />
+    <UiInput v-model="place.description" label="Où livrer ?" help="Portail bleu, en face de la pharmacie…" multiline required data-champ="place.description" :maxlength="300" :error="field('place.description')" />
+    <div class="grid gap-4" data-champ="place.landmark_id">
+      <!-- Saisi par la vendeuse : sa position n'est pas celle du client -->
+      <PlaceLocateButton v-if="!byShop" v-model="place.position" />
+      <PlaceLandmarkPicker v-if="!place.position" v-model="place.landmark" :label="byShop ? 'Un repère connu, tout près' : 'Ou un repère connu, tout près'" :error="field('place.landmark_id')" />
+    </div>
     <div role="status">
       <p v-if="isPending" class="text-soft">Calcul du prix…</p>
       <UiNotice v-else-if="error" tone="error">{{ errorMessage(error) }}</UiNotice>
@@ -41,8 +43,8 @@ watch(() => [place.value.position, place.value.landmark?.id], () => {
     </div>
     <UiChoice v-if="!byShop" v-model="place.for_other" type="switch" label="C’est pour une autre personne" />
     <template v-if="place.for_other">
-      <UiInput v-model="place.receiver_name" label="Son nom" :maxlength="80" :error="field('receiver.name')" />
-      <UiPhoneInput v-model="place.receiver_phone" label="Son numéro" :error="field('receiver.phone')" />
+      <UiInput v-model="place.receiver_name" label="Son nom" required data-champ="receiver.name" :maxlength="80" :error="field('receiver.name')" />
+      <UiPhoneInput v-model="place.receiver_phone" label="Son numéro" required data-champ="receiver.phone" :error="field('receiver.phone')" />
     </template>
   </div>
 </template>

@@ -5,7 +5,7 @@
  * @ Description: Parcours du client : composer, commander sans compte, payer (essai), suivre, retrouver ses commandes.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 11:26
+ * @ Modified time: Mercredi 30 Décembre 2026 15:08
  */
 
 import AxeBuilder from '@axe-core/playwright'
@@ -103,17 +103,38 @@ test('vient chercher, avec un maximum par personne', async ({ page }) => {
   await page.getByRole('link', { name: /^Commander/ }).click()
   await page.getByText('Je viens chercher').click()
   await expect(page.getByText('L’adresse s’affiche après le paiement.')).toBeVisible()
-  // Le bouton dit ce qui manque et y amène, sans rien envoyer
-  await page.getByRole('button', { name: 'Choisissez un jour' }).click()
+  await expect(page.getByText('Ajouté au panier')).toBeHidden({ timeout: 1000 })
+  // Sauter le jour ou quitter un champ vide : c'est dit tout de suite, sans attendre « Payer »
+  await expect(page.getByText('Choisissez un jour.')).toBeHidden()
+  await page.getByLabel('Votre nom').focus()
+  await expect(page.getByText('Choisissez un jour.')).toBeVisible()
+  await expect(page.getByText('Donnez votre nom.')).toBeHidden()
+  await page.getByLabel('Votre email').fill('afi@')
+  await expect(page.getByText('Donnez votre nom.')).toBeVisible()
+  await page.getByLabel('Votre email').blur()
+  await expect(page.getByText(/^Cet email n’est pas complet/)).toBeVisible()
+  await page.getByLabel('Votre email').fill('')
+  // Appuyer trop tôt : le bouton reste « Payer », la page montre tout ce qui manque et va au premier
+  const pay = page.getByRole('button', { name: /^Payer \d/ })
+  const alert = page.getByRole('alert').filter({ hasText: 'Il manque' })
+  await pay.click()
+  await expect(alert).toHaveText('Il manque : le jour, votre nom, votre numéro, les conditions.')
+  await expect(alert).toBeInViewport()
+  await expect(page.getByText('Choisissez un jour.')).toBeInViewport()
   const day = page.getByRole('radiogroup', { name: 'Jour' }).getByRole('radio').first()
   await expect(day).toBeFocused()
+  await sound(page, 'ce-qui-manque')
   await day.check()
-  await page.getByRole('button', { name: 'Donnez votre nom et votre numéro' }).click()
+  // Ce qui est rempli quitte l'alerte tout de suite
+  await expect(alert).toHaveText('Il manque : votre nom, votre numéro, les conditions.')
+  await pay.click()
   await expect(page.getByLabel('Votre nom')).toBeFocused()
   await page.getByLabel('Votre nom').fill('Koffi')
   await page.getByLabel('Votre numéro').fill(newPhone())
-  await page.getByRole('button', { name: 'Acceptez les conditions' }).click()
+  await pay.click()
+  await expect(page.getByLabel('J’accepte les conditions')).toBeFocused()
   await page.getByLabel('J’accepte les conditions').check()
+  await expect(alert).toBeHidden()
   await expect(page.getByRole('button', { name: /^Payer \d/ })).toBeVisible()
   await sound(page, 'retrait')
 })
