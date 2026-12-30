@@ -3,10 +3,14 @@
   @ Email: ibralejorgo@gmail.com
   @ Create Time: Mercredi 30 Décembre 2026 00:01
   @ Description: Signaler un problème : quoi, une photo, et ce que le client veut.
+  @ Modified by: Ibra Le Jorgo
+  @ Email: ibralejorgo@gmail.com
+  @ Modified time: Mercredi 30 Décembre 2026 11:26
 -->
 <script setup lang="ts">
 import { trackingClaimsStore, trackingPhotosStore, useAction, type TrackingShow200 } from '@repas/contracts'
 import { UiButton, UiChoice, UiDialog, UiInput, UiMoneyInput, UiNotice, UiPhotoPicker, money } from '@repas/ui'
+import { CircleAlert } from '@lucide/vue'
 
 type Kind = TrackingShow200['claim_types'][number]
 const props = defineProps<{ token: string; types: readonly Kind[]; total: number; refresh: () => Promise<unknown> }>()
@@ -31,7 +35,7 @@ const ready = computed(() => form.value.type && form.value.wish && form.value.de
 
 <template>
   <UiDialog v-model:open="open" :title="types.length === 1 ? 'Je n’ai pas reçu mon plat' : 'Signaler un problème'" text="La vendeuse répond d’abord. Sinon, notre équipe décide." sheet>
-    <template #trigger><UiButton variant="secondary" block>{{ types.length === 1 ? 'Je n’ai pas reçu mon plat' : 'J’ai un problème' }}</UiButton></template>
+    <template #trigger><UiButton variant="secondary" block><CircleAlert :size="20" aria-hidden="true" />{{ types.length === 1 ? 'Je n’ai pas reçu mon plat' : 'J’ai un problème' }}</UiButton></template>
     <form class="grid gap-4" @submit.prevent="send.run()">
       <fieldset v-if="types.length > 1"><legend class="font-bold">Que s’est-il passé ?</legend><UiChoice v-for="kind in types" :key="kind" v-model="form.type" type="radio" name="probleme" :value="kind" :label="CLAIM_WORDS[kind]" /></fieldset>
       <UiNotice v-if="form.type === 'food_poisoning'" tone="error">Vous allez mal ? Voyez vite un médecin. Nous arrêtons cette boutique le temps de vérifier.</UiNotice>

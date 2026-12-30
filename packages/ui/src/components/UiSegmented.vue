@@ -5,7 +5,7 @@
   @ Description: Choix entre deux ou trois vues voisines, comme « Samedi / Dimanche ».
   @ Modified by: Ibra Le Jorgo
   @ Email: ibralejorgo@gmail.com
-  @ Modified time: Mercredi 30 Décembre 2026 08:43
+  @ Modified time: Mercredi 30 Décembre 2026 11:26
 -->
 <script setup lang="ts" generic="T extends string">
 import type { Component } from 'vue'
@@ -21,7 +21,7 @@ const model = defineModel<T>()
       :key="option.value"
       type="button"
       :aria-pressed="model === option.value"
-      class="flex min-h-12 items-center justify-center gap-2 rounded-[9px] px-2 aria-pressed:bg-action aria-pressed:font-semibold aria-pressed:text-on-action"
+      class="flex min-h-12 flex-col items-center justify-center rounded-[9px] px-2 sm:flex-row sm:gap-2 aria-pressed:bg-action aria-pressed:font-semibold aria-pressed:text-on-action"
       @click="model = option.value"
     >
       <component :is="option.icon" v-if="option.icon" :size="20" class="shrink-0" aria-hidden="true" />{{ option.label }}

@@ -5,7 +5,7 @@
  * @ Description: Dates en français, toujours à l'heure du Bénin, même si le téléphone est ailleurs.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 10:25
+ * @ Modified time: Mercredi 30 Décembre 2026 11:26
  */
 
 const ZONE = 'Africa/Porto-Novo'
@@ -49,6 +49,11 @@ export function closesSoon(iso: string, now = Date.now()): boolean {
 /** « samedi 9 janvier, 12 h à 15 h ». */
 export function saySlot(slot: { starts_at: string; ends_at: string }): string {
   return `${sayDay(slot.starts_at)}, ${sayHour(slot.starts_at)} à ${sayHour(slot.ends_at)}`
+}
+
+/** Majuscule au début : « Samedi 9 janvier ». */
+export function capital(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
 /** Jour au Bénin, « 2027-01-09 ». */

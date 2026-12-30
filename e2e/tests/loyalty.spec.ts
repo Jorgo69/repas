@@ -5,7 +5,7 @@
  * @ Description: Fidélité jouée en entier : suivre, arrêter, attendre un plat, commande reçue en privé, recommander.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 01:39
+ * @ Modified time: Mercredi 30 Décembre 2026 11:26
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
@@ -101,7 +101,7 @@ test('commande reçue en privé, payée par le client, puis recommandée', async
   await page.getByRole('button', { name: 'Recommander la même chose' }).click()
   await expect(page).toHaveURL(/\/commander$/)
   await expect(page.getByText('Votre panier est vide')).toBeHidden()
-  await expect(page.getByRole('region', { name: 'Mes plats' }).getByText(sale.dishes[0].name)).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Mes plats' }).getByText(sale.dishes[0].name)).toBeVisible()
 })
 
 test('attend un plat épuisé, prévenu dès qu’il revient', async ({ page, request, isMobile }) => {

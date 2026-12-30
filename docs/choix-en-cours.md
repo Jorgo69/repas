@@ -84,3 +84,5 @@
 | 2026-12-30 | 13 | « Bientôt fermé » | moins de 24 heures avant la fin des commandes | assez court pour décider, assez long pour être vu |
 | 2026-12-30 | 13 | « Vendeuses bien notées » | 4 sur 5 ou plus, s'il y en a au moins trois ; sinon « Les vendeuses » | au lancement, personne n'a encore d'avis |
 | 2026-12-30 | 13 | Ordre des vendeuses | la note est pondérée par le nombre d'avis | un seul 5 sur 5 ne passe pas devant quarante bons avis |
+| 2026-12-30 | 13 | Bouton « Payer » | toujours actif : il nomme ce qui manque au lieu d'être gris | un bouton gris n'explique rien |
+| 2026-12-30 | 13 | « Mes commandes » | « En cours » d'abord, puis « Passées » | on vient surtout voir ce qui arrive |

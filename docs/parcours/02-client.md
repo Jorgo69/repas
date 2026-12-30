@@ -107,14 +107,15 @@ sequenceDiagram
 
 ### 5. Payer
 - **Il donne :** nom, numéro, email facultatif (« pour recevoir votre reçu et votre suivi »).
-- **Il voit :** plats, livraison, frais de paiement, règle d'annulation, et le total complet, qui ne bougera plus.
+- **Il voit :** plats, livraison, frais de paiement, règle d'annulation, et le total complet, qui ne bougera plus. Tant que le lieu manque, le total dit « sans livraison ».
+- **Il sait ce qui reste :** chaque partie remplie porte « Fait » ; le bouton nomme ce qui manque et y amène. Sur ordinateur, le récapitulatif reste fixe à droite.
 - **Ça tourne mal :**
   - paiement refusé, son panier est gardé et il réessaie ;
   - réseau coupé après le paiement, la page retrouve l'état réel : il ne paie jamais deux fois ;
   - paiement confirmé après les 10 minutes, la commande passe s'il reste des plats, sinon l'équipe est prévenue et s'occupe de le rembourser.
 
 ### 6. Suivre
-- **Il voit :** où en est sa commande, le lieu, l'heure prévue, son code de remise.
+- **Il voit :** où en est sa commande, en une phrase et étape par étape, le lieu, l'heure prévue, son code de remise.
 - **Il fait :** annule avant l'heure limite (remboursé sauf les frais de paiement, comme annoncé avant de payer), ou demande à être appelé par la vendeuse. Il ne voit jamais son numéro.
 - **Il modifie :** lieu, créneau ou options, au même prix, jusqu'à l'heure limite. Si le prix change, il annule et recommande.
 - **Besoin d'aide :** un bouton présent partout, avec le délai de réponse affiché.
