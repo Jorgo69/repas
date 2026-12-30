@@ -92,3 +92,5 @@
 | 2026-12-30 | 13 | Numéro ou email | deux boutons, puis un seul champ fait pour ce choix, à la connexion et dans l'aide | un champ qui accepte les deux n'aide ni le clavier ni la personne |
 | 2026-12-30 | 13 | Numéro reçu par l'API | refusé s'il contient une lettre | la librairie change les lettres en chiffres : `0197abc000` devenait un vrai numéro |
 | 2026-12-30 | 13 | Numéros acceptés | du Bénin seulement, validé par Jorgo ; un client à l'étranger se connecte par email | Mobile Money paie au Bénin, et un SMS vers l'étranger coûte plus cher |
+| 2026-12-30 | 13 | Bouton de commande | toujours « Payer », jamais « Choisissez un jour » ; trop tôt, tout ce qui manque passe en rouge et une alerte reste près du bouton | demande de Jorgo : on appuie sur un bouton connu sans le lire (loi de Jakob) |
+| 2026-12-30 | 13 | Moment de l'erreur | dès qu'on quitte un champ vide ou qu'on le saute, pas à la fin ; « Obligatoire » se voit au départ | demande de Jorgo : ne pas laisser faire tout le parcours pour dire non ensuite |

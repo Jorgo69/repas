@@ -5,7 +5,7 @@
  * @ Description: Fidélité jouée en entier : suivre, arrêter, attendre un plat, commande reçue en privé, recommander.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mercredi 30 Décembre 2026 11:26
+ * @ Modified time: Mercredi 30 Décembre 2026 15:08
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
@@ -64,6 +64,10 @@ test('commande reçue en privé, payée par le client, puis recommandée', async
   const sale = (await (await send(shop.request, 'GET', '/my-shop/sales')).json()).data.find((one: { status: string }) => one.status === 'open')
   await shop.goto(`/ma-boutique/ventes/${sale.id}`)
   await shop.getByRole('link', { name: 'Saisir une commande reçue en privé' }).click()
+  // Trop tôt : rien ne part, et tout ce qui manque est dit
+  await shop.getByRole('button', { name: 'Envoyer le lien pour payer' }).click()
+  await expect(shop.getByRole('alert').filter({ hasText: /^Il manque : un plat, .*son nom, son numéro\.$/ })).toBeVisible()
+  await expect(shop.getByText('Ajoutez un plat.')).toBeInViewport()
   await shop.getByRole('button', { name: /^Ajouter / }).first().click()
   const dialog = shop.getByRole('dialog')
   await dialog.locator('input[type=radio], input[type=checkbox]').first().check()

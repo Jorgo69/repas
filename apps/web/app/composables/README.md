@@ -9,6 +9,8 @@ Fonctions partagées par les pages.
 | `city.ts` | Ville choisie dans l'en-tête, retenue d'une visite à l'autre. Un lien partagé peut en imposer une autre. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `debounce.ts` | Attend la fin de la frappe avant de chercher. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `draft.ts` | Garde une saisie en cours sur le téléphone : une coupure ou un appel ne fait rien perdre. | Ibra Le Jorgo | 29 Décembre 2026 |
+| `needs.test.ts` | Ce qui manque : silence au départ, message en quittant ou en sautant un champ, résumé à l'envoi. | Ibra Le Jorgo | 30 Décembre 2026 |
+| `needs.ts` | Dit ce qui manque dans un formulaire dès qu'on passe à côté, sans attendre l'envoi. | Ibra Le Jorgo | 30 Décembre 2026 |
 | `offline.ts` | Travailler sans réseau : garder la dernière lecture, faire attendre les actions, ouvrir la page. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `orders.ts` | Commandes payées d'une vente, gardées dans le téléphone de la vendeuse. | Ibra Le Jorgo | 29 Décembre 2026 |
 | `photo.ts` | Envoi d'une photo et suivi de son contrôle, pour UiPhotoPicker. | Ibra Le Jorgo | 29 Décembre 2026 |
