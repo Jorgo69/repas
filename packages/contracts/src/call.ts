@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 21:24
  * @ Description: Le seul endroit qui appelle l'API : identifiants de l'appel, nouvel essai sans double action, erreurs lisibles (décision 19).
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 01:39
  */
 
 const DEVICE_KEY = 'device_id'
@@ -10,6 +13,8 @@ const RETRY_AFTER_MS = [600, 2000]
 
 let baseUrl = ''
 let fixedDeviceId: string | null = null
+/** En-têtes ajoutés à chaque appel ; sert au serveur du site à dire pour qui il appelle. */
+let extraHeaders: () => Record<string, string> = () => ({})
 /** Clés des actions sans réponse : le même contenu renvoyé garde la même clé. */
 const waitingKeys = new Map<string, string>()
 
@@ -22,9 +27,10 @@ export class ApiError extends Error {
 }
 
 /** Donne l'adresse de l'API, et l'appareil du serveur quand la page est rendue par lui. */
-export function configureApi(options: { baseUrl: string; deviceId?: string }): void {
+export function configureApi(options: { baseUrl: string; deviceId?: string; headers?: () => Record<string, string> }): void {
   baseUrl = options.baseUrl.replace(/\/$/, '')
   fixedDeviceId = options.deviceId ?? null
+  extraHeaders = options.headers ?? (() => ({}))
 }
 
 /** Phrase à montrer pour n'importe quelle erreur. */
@@ -95,6 +101,7 @@ export async function call<T>(url: string, options: RequestInit = {}): Promise<T
     headers.set('X-Device-Id', deviceId())
     headers.set('X-Request-Id', uuid())
     if (key) headers.set('Idempotency-Key', key)
+    for (const [name, value] of Object.entries(extraHeaders())) headers.set(name, value)
     // Un formulaire avec fichiers écrit lui-même son type
     if (options.body instanceof FormData) headers.delete('Content-Type')
     let response: Response

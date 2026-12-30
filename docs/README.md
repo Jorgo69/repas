@@ -9,6 +9,7 @@ Documents de cadrage du projet.
 | `principes-ux.md` | Lois UX et règles d'écran | 2026-12-29 |
 | `parcours/` | Ce que chacun voit et fait, avec diagrammes | 2026-12-29 |
 | `donnees/` | Schéma des données et exemple d'argent | 2026-12-29 |
+| `mise-en-ligne.md` | guide pas à pas, réglages, sauvegardes, mesures |
 | `plan-general.md` | Plan de construction complet, lot par lot | 2026-12-29 |
 | `choix-en-cours.md` | Choix faits pendant la construction | Ibra Le Jorgo | 2026-12-29 |
 | `design-system.md` | Couleurs, textes, composants | 2026-12-29 |

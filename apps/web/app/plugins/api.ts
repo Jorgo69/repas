@@ -5,7 +5,7 @@
  * @ Description: Prépare les appels à l'API et la mémoire des données, sur le serveur comme dans le navigateur.
  * @ Modified by: Ibra Le Jorgo
  * @ Email: ibralejorgo@gmail.com
- * @ Modified time: Mardi 29 Décembre 2026 22:25
+ * @ Modified time: Mercredi 30 Décembre 2026 01:39
  */
 
 import { ApiError, configureApi, uuid } from '@repas/contracts'
@@ -14,9 +14,16 @@ import { QueryClient, VueQueryPlugin, dehydrate, hydrate, type DehydratedState }
 // Le serveur du site a son propre identifiant d'appareil (décision 19)
 const serverDevice = import.meta.server ? uuid() : undefined
 
+/** Adresse du visiteur : sans elle, tous partageraient la même limite d'appels, celle du serveur du site. */
+function visitor(): Record<string, string> {
+  const request = tryUseNuxtApp()?.ssrContext?.event.node.req
+  const chain = [request?.headers['x-forwarded-for'], request?.socket.remoteAddress].flat().filter(Boolean).join(', ')
+  return chain ? { 'X-Forwarded-For': chain } : {}
+}
+
 export default defineNuxtPlugin((nuxt) => {
   const config = useRuntimeConfig()
-  configureApi(import.meta.server ? { baseUrl: config.apiUrl, deviceId: serverDevice } : { baseUrl: config.public.apiUrl })
+  configureApi(import.meta.server ? { baseUrl: config.apiUrl, deviceId: serverDevice, headers: visitor } : { baseUrl: config.public.apiUrl })
 
   const state = useState<DehydratedState | null>('requetes', () => null)
   const queryClient = new QueryClient({

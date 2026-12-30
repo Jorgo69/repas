@@ -4,7 +4,7 @@
 #   Ports en 57xxx, ouverts sur ce poste seulement, pour ne gêner aucun autre projet.
 # @ Modified by: Ibra Le Jorgo
 # @ Email: ibralejorgo@gmail.com
-# @ Modified time: Mardi 29 Décembre 2026 21:55
+# @ Modified time: Mercredi 30 Décembre 2026 01:39
 name: repas
 
 x-api: &api
@@ -28,6 +28,7 @@ services:
     <<: *api
     networks: [default, interne]
     command: ["php", "artisan", "horizon"]
+    restart: on-failure
     healthcheck: { disable: true }
 
   # Lit les photos : numéro, QR code, nudité. Aucun port ouvert, aucun secret
@@ -42,6 +43,7 @@ services:
   scheduler:
     <<: *api
     command: ["php", "artisan", "schedule:work"]
+    restart: on-failure
     healthcheck: { disable: true }
 
   postgres:

@@ -3,6 +3,9 @@
  * @ Email: ibralejorgo@gmail.com
  * @ Create Time: Mardi 29 Décembre 2026 21:24
  * @ Description: Appel commun : identifiants, nouvel essai avec la même clé, erreurs lisibles.
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: ibralejorgo@gmail.com
+ * @ Modified time: Mercredi 30 Décembre 2026 01:39
  */
 
 import { beforeEach, expect, it, vi } from 'vitest'
@@ -27,6 +30,16 @@ it('envoie les identifiants, et la clé seulement pour une action', async () => 
   expect(header(0, 'X-Request-Id')).not.toBe(header(1, 'X-Request-Id'))
   expect(header(0, 'Idempotency-Key')).toBeNull()
   expect(header(1, 'Idempotency-Key')).toMatch(isUuid)
+})
+
+it('ajoute les en-têtes du serveur du site, relus à chaque appel', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => answer(200, {})))
+  let address = '41.85.0.1'
+  configureApi({ baseUrl: 'http://api.test', headers: () => ({ 'X-Forwarded-For': address }) })
+  await call('/me')
+  address = '41.85.0.2'
+  await call('/me')
+  expect([header(0, 'X-Forwarded-For'), header(1, 'X-Forwarded-For')]).toEqual(['41.85.0.1', '41.85.0.2'])
 })
 
 it('réessaie avec la même clé après une coupure, même si la personne rappuie', async () => {

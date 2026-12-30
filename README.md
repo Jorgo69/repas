@@ -2,7 +2,7 @@
 
 Plateforme béninoise où l'on commande, à l'avance ou pour tout de suite, des plats faits maison auprès de vendeuses indépendantes. « Wadu » est un nom de travail, réglable.
 
-**Phase actuelle : construction, lot par lot. Voir le [plan général](docs/plan-general.md).**
+**Phase actuelle : les 12 lots sont construits. Suite : la [mise en ligne](docs/mise-en-ligne.md).**
 
 ## Démarrer
 Il faut Docker et Node 22.22 ou plus.

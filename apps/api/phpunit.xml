@@ -19,6 +19,8 @@
         <env name="LOG_STACK" value="single" force="true"/>
         <!-- Jamais de vrai paiement dans un test -->
         <env name="FEDAPAY_MODE" value="simule" force="true"/>
+        <env name="MIN_FREE_PERCENT" value="0" force="true"/>
+        <env name="BACKUP_KEY" value="cle-d-essai" force="true"/>
         <env name="FEDAPAY_SECRET_KEY" value="" force="true"/>
     </php>
 </phpunit>

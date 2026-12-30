@@ -32,6 +32,7 @@ import type {
 
 import type {
   AuthenticationExceptionResponse,
+  FilesPrivate429,
   FilesShow200,
   FilesStore200,
   FilesStore429,
@@ -83,11 +84,11 @@ export const getFilesPrivateQueryKey = (id: MaybeRefOrGetter<string>,
     const queryKey = [
     'private-files',id,size
     ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof filesPrivate>>, unknown>;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof filesPrivate>>, FilesPrivate429>;
     }
 
 
-export const getFilesPrivateQueryOptions = <TData = Awaited<ReturnType<typeof filesPrivate>>, TError = unknown>(id: MaybeRefOrGetter<string>,
+export const getFilesPrivateQueryOptions = <TData = Awaited<ReturnType<typeof filesPrivate>>, TError = FilesPrivate429>(id: MaybeRefOrGetter<string>,
     size: MaybeRefOrGetter<string>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof filesPrivate>>, TError, TData>>, request?: SecondParameter<typeof call>}
 ) => {
 
@@ -107,11 +108,11 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type FilesPrivateQueryResult = NonNullable<Awaited<ReturnType<typeof filesPrivate>>>
-export type FilesPrivateQueryError = unknown
+export type FilesPrivateQueryError = FilesPrivate429
 
 
 /** @summary Image fermée, ouverte par un lien signé de quelques minutes */
-export function useFilesPrivate<TData = Awaited<ReturnType<typeof filesPrivate>>, TError = unknown>(
+export function useFilesPrivate<TData = Awaited<ReturnType<typeof filesPrivate>>, TError = FilesPrivate429>(
  id: MaybeRefOrGetter<string>,
     size: MaybeRefOrGetter<string>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof filesPrivate>>, TError, TData>>, request?: SecondParameter<typeof call>}
  , queryClient?: QueryClient

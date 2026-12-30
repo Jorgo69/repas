@@ -73,6 +73,7 @@ return [
     'trusted_proxies' => array_values(array_filter(explode(',', (string) env('TRUSTED_PROXIES', '')))),
 
     'web_url' => env('WEB_URL', 'http://localhost:3000'),
+    'admin_url' => env('ADMIN_URL', 'http://localhost:3001'),
 
     /*
     |--------------------------------------------------------------------------

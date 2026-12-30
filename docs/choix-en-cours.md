@@ -67,3 +67,11 @@
 | 2026-12-29 | 11 | Déjà abonné | même réponse à l'écran que pour un nouveau | on ne peut pas savoir qui suit qui |
 | 2026-12-29 | 11 | Vieux lien de confirmation | ne marche plus après un arrêt | un arrêt reste un arrêt |
 | 2026-12-29 | 11 | Recommander | les plats encore au menu, composés pareil ; prix du jour | un choix épuisé écarte le plat, et on le dit |
+| 2026-12-30 | 12 | Sauvegardes | toutes les 15 min, chiffrées avec une clé à part ; 2 jours complets, puis une par jour pendant 30 jours | perdre au plus 15 minutes |
+| 2026-12-30 | 12 | Restauration | toujours dans une base neuve, la bascule se fait à la main | rien n'est jamais écrasé |
+| 2026-12-30 | 12 | Ménage de nuit | photos jamais utilisées après 2 jours, traces d'envoi après 180 jours | ne garder que ce qui sert |
+| 2026-12-30 | 12 | Alertes techniques | dans « À faire », et un email par panne et par jour aux administrateurs | être prévenu sans être noyé |
+| 2026-12-30 | 12 | SMS en ligne sans fournisseur | l'envoi échoue et se voit | un SMS perdu en silence serait pire |
+| 2026-12-30 | 12 | Limite d'appels des pages publiques | comptée par visiteur, même quand le site rend la page | sinon tous partagent la même limite |
+| 2026-12-30 | 12 | Vente ou boutique introuvable | vraie page 404 | Google n'enregistre pas nos erreurs |
+| 2026-12-30 | 12 | Alertes npm restantes | dans les outils de construction seulement, absents de l'image du site | à relire à chaque mise à jour de Nuxt |

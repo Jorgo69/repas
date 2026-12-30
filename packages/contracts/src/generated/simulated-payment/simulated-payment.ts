@@ -17,6 +17,7 @@ import type {
 
 import type {
   SimulatedPaymentsStore200,
+  SimulatedPaymentsStore429,
   SimulatedPaymentsStoreBody,
   ValidationExceptionResponse
 } from '../api.schemas.ts';
@@ -77,7 +78,7 @@ export const simulatedPaymentsStore = async (reference: string,
 
 export const getSimulatedPaymentsStoreMutationKey = () => ['simulatedPaymentsStore'] as const;
 
-export const getSimulatedPaymentsStoreMutationOptions = <TError = ValidationExceptionResponse,
+export const getSimulatedPaymentsStoreMutationOptions = <TError = ValidationExceptionResponse | SimulatedPaymentsStore429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof simulatedPaymentsStore>>, TError,SimulatedPaymentsStoreMutationVariables, TContext>, request?: SecondParameter<typeof call>}
 ): UseMutationOptions<Awaited<ReturnType<typeof simulatedPaymentsStore>>, TError,SimulatedPaymentsStoreMutationVariables, TContext> => {
 
@@ -106,11 +107,11 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type SimulatedPaymentsStoreMutationResult = NonNullable<Awaited<ReturnType<typeof simulatedPaymentsStore>>>
     export type SimulatedPaymentsStoreMutationBody = SimulatedPaymentsStoreBody
-    export type SimulatedPaymentsStoreMutationError = ValidationExceptionResponse
+    export type SimulatedPaymentsStoreMutationError = ValidationExceptionResponse | SimulatedPaymentsStore429
     export type SimulatedPaymentsStoreMutationVariables = {reference: string;data: SimulatedPaymentsStoreBody}
 
     /** @summary Réussit, refuse, ou se trompe de somme */
-export const useSimulatedPaymentsStore = <TError = ValidationExceptionResponse,
+export const useSimulatedPaymentsStore = <TError = ValidationExceptionResponse | SimulatedPaymentsStore429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof simulatedPaymentsStore>>, TError,SimulatedPaymentsStoreMutationVariables, TContext>, request?: SecondParameter<typeof call>}
  , queryClient?: QueryClient): UseMutationReturnType<
         Awaited<ReturnType<typeof simulatedPaymentsStore>>,
